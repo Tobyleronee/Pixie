@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b3o8w0np83884"]
+
+[ext_resource type="Script" uid="uid://d31dtksxk4wvt" path="res://Scripts/row_icon.gd" id="1_0vb4v"]
+[ext_resource type="Texture2D" uid="uid://dawaneor35jj2" path="res://icon.svg" id="1_ytgks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7vyp"]
+size = Vector2(30, 100000000)
+
+[node name="RowArea" type="Area2D" unique_id=1770497272]
+script = ExtResource("1_0vb4v")
+Pos = null
+
+[node name="RowCollision" type="CollisionShape2D" parent="." unique_id=1442508160]
+shape = SubResource("RectangleShape2D_r7vyp")
+
+[node name="RowIcon" type="Sprite2D" parent="." unique_id=1134833204]
+visible = false
+texture = ExtResource("1_ytgks")
+
+[node name="Line" type="ColorRect" parent="." unique_id=1194618146]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -50000000.0
+offset_right = 4.0
+offset_bottom = 50000000.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(1, 1, 1, 0.3137255)
+
+[node name="Line2" type="ColorRect" parent="." unique_id=1578045425]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -50000000.0
+offset_right = 4.0
+offset_bottom = 50000000.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(1, 1, 1, 0.3137255)

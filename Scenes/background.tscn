@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b2mdim6xtjsyw"]
+
+[ext_resource type="Texture2D" uid="uid://d3wrbinrx7i17" path="res://Assets/SunsetBackgroundPix.jpg" id="1_4aqey"]
+[ext_resource type="Script" uid="uid://dkuv86bnluat5" path="res://Scripts/texture_rect_2.gd" id="2_xgxeb"]
+[ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_ltlj5"]
+
+[sub_resource type="Gradient" id="Gradient_45kqk"]
+offsets = PackedFloat32Array(0, 0.084980235, 0.756917, 1)
+colors = PackedColorArray(0.4666667, 0, 1, 0, 0.4666667, 0, 1, 1, 0.8613334, 0.74, 1, 1, 1, 1, 1, 0)
+
+[node name="BackgroundImage" type="TextureRect" unique_id=827189351]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2732.0
+offset_top = -3440.0
+offset_right = 2732.0
+offset_bottom = 3440.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(2732, 3440)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_4aqey")
+stretch_mode = 6
+script = ExtResource("2_xgxeb")
+
+[node name="BackgroundParticles" type="CPUParticles2D" parent="." unique_id=1444648974]
+position = Vector2(2732, 3440)
+amount = 30
+texture = ExtResource("3_ltlj5")
+lifetime = 19.12
+preprocess = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(1080, 1920)
+spread = 94.47
+gravity = Vector2(0, 0)
+initial_velocity_max = 291.39
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+orbit_velocity_max = 0.01
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.1
+scale_amount_max = 3.0
+color = Color(1, 0.050000012, 0.47749984, 0.6)
+color_ramp = SubResource("Gradient_45kqk")
+hue_variation_min = -1.0
+hue_variation_max = 1.0

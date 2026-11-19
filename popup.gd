@@ -1,11 +1,28 @@
 extends Control
 @onready var panel: Panel = $Panel
 @onready var blur: ColorRect = $Panel/Blur
+@onready var content: Label = $Panel/Content
+@onready var header: Label = $Panel/Header
+
+@export var Header: String = "Header"
+@export var Content: String = "Content"
+
 
 
 
 func _ready() -> void:
+	header.text = Header
+	content.text = Content
 	panel.scale = Vector2(0.2, 0.2)
 	var tween := get_tree().create_tween()
-	tween.tween_property(panel, "scale", Vector2(1, 1), .25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(blur.material, "shader_parameters/blur_amount", 0, .25)#.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	panel.modulate.a = 0
+	tween.tween_property(panel, "scale", Vector2(1, 1), 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+	tween.parallel().tween_property(panel, "modulate:a", 1, 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+	#tween.parallel().tween_method(set_shader_value, 2, 0, 1).set_trans(Tween.TRANS_QUART)
+	await get_tree().create_timer(5).timeout
+	tween = get_tree().create_tween()
+	tween.tween_property(panel, "scale", Vector2(.1, .1), 1).set_trans(Tween.TRANS_QUART)
+	tween.parallel().tween_property(panel, "modulate:a", 0, 1).set_trans(Tween.TRANS_QUART)
+	#tween.parallel().tween_method(set_shader_value, 0, 2, 1).set_trans(Tween.TRANS_QUART)
+func set_shader_value(value: float):
+	blur.material.set_shader_parameter("blur_amount", value)

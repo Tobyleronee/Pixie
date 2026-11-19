@@ -1,0 +1,761 @@
+[gd_scene format=3 uid="uid://csaugf70qvcdq"]
+
+[ext_resource type="Texture2D" uid="uid://cfqdh3ei7bb5h" path="res://Assets/PixieAssets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="1_48m6c"]
+[ext_resource type="Script" uid="uid://df1gf2m38weg7" path="res://Scripts/TrackController.gd" id="1_dxngn"]
+[ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="2_d3d13"]
+[ext_resource type="Script" uid="uid://c4mgqef3egfrp" path="res://Scripts/detached.gd" id="2_ewq3g"]
+[ext_resource type="Texture2D" uid="uid://dprchw34ysrhp" path="res://Assets/PixieAssets/Arrow.png" id="3_dya4i"]
+[ext_resource type="Script" uid="uid://w7s1e7mb40hj" path="res://FollowMouseDebug.gd" id="3_kapmf"]
+[ext_resource type="Texture2D" uid="uid://c4ugy88xfdbjm" path="res://Assets/PixieAssets/PauseButtonNoBG.png" id="4_4gmyw"]
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="5_d3d13"]
+[ext_resource type="Script" uid="uid://b5byjc5m7vtx4" path="res://Scripts/customize_layer.gd" id="7_4gmyw"]
+[ext_resource type="Script" uid="uid://bqacvtb8mgl2f" path="res://Scripts/properties.gd" id="8_1cyln"]
+[ext_resource type="Texture2D" uid="uid://dhnwluyatu58s" path="res://Assets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="9_1rakx"]
+[ext_resource type="Script" uid="uid://brf63h6gp2x3j" path="res://scripts/position_scroll.gd" id="9_335ng"]
+[ext_resource type="Script" uid="uid://beuepql0c8rt7" path="res://Scripts/editor_hotbar.gd" id="10_3rvno"]
+[ext_resource type="Texture2D" uid="uid://dhbtkl375pbil" path="res://Assets/PixieAssets/TileNoBG.png" id="10_6y374"]
+[ext_resource type="Script" uid="uid://d1kfp8keohg1g" path="res://place_tile.gd" id="10_8hvu4"]
+[ext_resource type="Shader" uid="uid://b8aeqifyx2wfi" path="res://Glass.gdshader" id="10_ks3oq"]
+[ext_resource type="Script" uid="uid://bxbkimorthik8" path="res://Scripts/TileSelect.gd" id="12_iap02"]
+[ext_resource type="Texture2D" uid="uid://d22bverbsvw2" path="res://Assets/PixieAssets/SliderTile.png" id="13_xpp4g"]
+[ext_resource type="Texture2D" uid="uid://b6wnkosgdfbst" path="res://Assets/FlickTileStatic.png" id="14_kapmf"]
+[ext_resource type="Texture2D" uid="uid://dnynuuj1qbxte" path="res://Assets/PixieAssets/EndTile.png" id="15_pe04i"]
+[ext_resource type="Texture2D" uid="uid://dpgp3b2svj7ij" path="res://Assets/PixieAssets/TileSpeedUp.png" id="16_ewq3g"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Blur.gdshader" id="16_pe04i"]
+[ext_resource type="Script" uid="uid://dkb0i288bhrb8" path="res://Scripts/song_select.gd" id="19_k7y2u"]
+[ext_resource type="Script" uid="uid://bo7m6u8khm2ur" path="res://Scripts/upload_you_tube.gd" id="20_ne5we"]
+[ext_resource type="Script" uid="uid://mkkt51belnw3" path="res://Scripts/editor_cam.gd" id="23_nyeq5"]
+[ext_resource type="Script" uid="uid://djcbqvoqg7amf" path="res://Scripts/debug_snap_pos.gd" id="24_1hhiy"]
+[ext_resource type="Script" uid="uid://qw3fveycd86p" path="res://Scripts/row_layer.gd" id="25_335ng"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c261t"]
+shader = ExtResource("10_ks3oq")
+shader_parameter/blur = 3.5
+shader_parameter/warp_intensity = 0.4
+shader_parameter/strength_x = 12.0
+shader_parameter/strength_y = 12.0
+shader_parameter/offset_x = 0.0
+shader_parameter/offset_y = 0.0
+shader_parameter/corner_radius = 0.0
+shader_parameter/edge_smoothness = 1.0
+shader_parameter/tint = Color(0.95, 0.97, 1, 0.12)
+shader_parameter/edge_highlight = Color(1, 1, 1, 0.3)
+shader_parameter/edge_width = 1.5
+shader_parameter/chromatic_strength = 5.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_00t7n"]
+font_size = 48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ks3oq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7vyp"]
+shader = ExtResource("16_pe04i")
+shader_parameter/blur_amount = 1.50000007125
+
+[sub_resource type="LabelSettings" id="LabelSettings_r7vyp"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_7gsq2"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_pe04i"]
+font_size = 32
+
+[node name="TrackEditor" type="Node2D" unique_id=166133882]
+editor_description = "This is the new and (hopefully!) improved track editor, to replace the outdated editor."
+script = ExtResource("1_dxngn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1280305967]
+layer = 0
+
+[node name="Detached" type="Control" parent="CanvasLayer" unique_id=806232886]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -540.0
+offset_right = 540.0
+offset_bottom = 1920.0
+grow_horizontal = 2
+mouse_filter = 1
+script = ExtResource("2_ewq3g")
+
+[node name="EditorGUI" type="Control" parent="CanvasLayer" unique_id=1224528662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Options" type="TextureButton" parent="CanvasLayer/EditorGUI" unique_id=366712839]
+layout_mode = 1
+offset_right = 150.0
+offset_bottom = 150.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("9_1rakx")
+script = ExtResource("2_d3d13")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="LayerHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI" unique_id=882111523]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -242.0
+offset_top = 40.0
+offset_right = 242.0
+offset_bottom = 123.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="GameplayToggle" type="Button" parent="CanvasLayer/EditorGUI/LayerHbox" unique_id=1377636224]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+toggle_mode = true
+button_pressed = true
+text = "Gameplay"
+
+[node name="EffectToggle" type="Button" parent="CanvasLayer/EditorGUI/LayerHbox" unique_id=1744247556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+toggle_mode = true
+text = "Effects"
+
+[node name="BottomBar" type="Panel" parent="CanvasLayer/EditorGUI" unique_id=986723431]
+material = SubResource("ShaderMaterial_c261t")
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -227.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BarHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI/BottomBar" unique_id=219614042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="HotbarShow" type="TextureButton" parent="CanvasLayer/EditorGUI/BottomBar/BarHbox" unique_id=365461013]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_rotation = -1.5707964
+texture_normal = ExtResource("3_dya4i")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_d3d13")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Options" type="TextureButton" parent="CanvasLayer/EditorGUI/BottomBar/BarHbox" unique_id=793316658]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_pivot_ratio = Vector2(0, 0)
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("1_48m6c")
+ignore_texture_size = true
+stretch_mode = 5
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Play" type="TextureButton" parent="CanvasLayer/EditorGUI/BottomBar/BarHbox" unique_id=719061184]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("3_dya4i")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_d3d13")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Pause" type="TextureButton" parent="CanvasLayer/EditorGUI/BottomBar/BarHbox" unique_id=1936590634]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("4_4gmyw")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_d3d13")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Properties" type="Control" parent="CanvasLayer/EditorGUI/BottomBar" unique_id=1972037798]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_1cyln")
+
+[node name="PropertiesHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=303874946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TileScale" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=1287278575]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "1"
+placeholder_text = "Scale"
+alignment = 1
+max_length = 3
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+
+[node name="Rotation" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=235073944]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Rotation"
+alignment = 1
+max_length = 3
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+
+[node name="VPos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=2087739635]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Vertical Position"
+alignment = 1
+max_length = 10
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+
+[node name="Hpos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=1287656161]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Horizontal Position"
+alignment = 1
+max_length = 5
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+
+[node name="PropLabel" type="Label" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=181166984]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+text = "Tile Properties for "
+label_settings = SubResource("LabelSettings_00t7n")
+
+[node name="Back" type="TextureButton" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=1722272898]
+layout_mode = 0
+offset_left = 10.694824
+offset_top = -130.69482
+offset_right = 132.19482
+offset_bottom = 12.194824
+rotation = 1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_dya4i")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_d3d13")
+Custom = true
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="PositionScroll" type="VScrollBar" parent="CanvasLayer/EditorGUI" unique_id=1763189307]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_bottom = -227.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_default_cursor_shape = 2
+max_value = 200.0
+allow_greater = true
+custom_step = -0.1
+script = ExtResource("9_335ng")
+
+[node name="EditorHotbar" type="Panel" parent="CanvasLayer/EditorGUI" unique_id=1290246818]
+material = SubResource("ShaderMaterial_ks3oq")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -493.0
+offset_top = -393.0
+offset_right = 493.0
+offset_bottom = -248.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("10_3rvno")
+
+[node name="HotBarScroll" type="ScrollContainer" parent="CanvasLayer/EditorGUI/EditorHotbar" unique_id=1255389825]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HotBarHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll" unique_id=1566142574]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HotbarTileItem01" type="TextureButton" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox" unique_id=1208313016]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_6y374")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_iap02")
+metadata/_custom_type_script = "uid://bxbkimorthik8"
+
+[node name="HotbarTileItem02" type="TextureButton" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox" unique_id=181565228]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_xpp4g")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_iap02")
+TileID = 1
+TileName = "SlideTile"
+metadata/_custom_type_script = "uid://bxbkimorthik8"
+
+[node name="HotbarTileItem03" type="TextureButton" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox" unique_id=551732902]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("14_kapmf")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_iap02")
+TileID = 2
+TileName = "FlickTile"
+metadata/_custom_type_script = "uid://bxbkimorthik8"
+
+[node name="HotbarTileItem04" type="TextureButton" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox" unique_id=1211828484]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_pe04i")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_iap02")
+TileID = 3
+TileName = "EndTile"
+metadata/_custom_type_script = "uid://bxbkimorthik8"
+
+[node name="HotbarTileItem05" type="TextureButton" parent="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox" unique_id=284304873]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_ewq3g")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_iap02")
+metadata/_custom_type_script = "uid://bxbkimorthik8"
+
+[node name="CustomizeLayerNode" type="Control" parent="CanvasLayer/EditorGUI" unique_id=918416614]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CustomizeLayerBlur" type="ColorRect" parent="CanvasLayer/EditorGUI/CustomizeLayerNode" unique_id=1354447440]
+material = SubResource("ShaderMaterial_r7vyp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CustomizeLayer" type="Panel" parent="CanvasLayer/EditorGUI/CustomizeLayerNode" unique_id=1405077018]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.0
+offset_top = -756.5
+offset_right = 442.0
+offset_bottom = 756.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_d3d13")
+script = ExtResource("7_4gmyw")
+
+[node name="CustomizeLayerMargins" type="MarginContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" unique_id=358594428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="CustomizeLayerVbox" type="VBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins" unique_id=167121388]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="CustomizeTrackLabel" type="Label" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1117431689]
+layout_mode = 2
+text = "Customize Track"
+label_settings = SubResource("LabelSettings_r7vyp")
+horizontal_alignment = 1
+
+[node name="Sep 1" type="VSeparator" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1749383071]
+custom_minimum_size = Vector2(50, 5)
+layout_mode = 2
+
+[node name="TrackName" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1924594116]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+placeholder_text = "Track Name"
+alignment = 1
+max_length = 32
+
+[node name="TrackDescription" type="TextEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=699611484]
+custom_minimum_size = Vector2(750, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Track Description"
+wrap_mode = 1
+
+[node name="Sep 2" type="VSeparator" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=2072900008]
+custom_minimum_size = Vector2(50, 5)
+layout_mode = 2
+
+[node name="HBox 1" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1361710164]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DifficultySelect" type="OptionButton" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/HBox 1" unique_id=945832345]
+custom_minimum_size = Vector2(372.5, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+selected = 0
+item_count = 7
+popup/item_0/text = "Select Difficulty"
+popup/item_0/id = 6
+popup/item_1/text = "Easy"
+popup/item_1/id = 0
+popup/item_2/text = "Medium"
+popup/item_2/id = 1
+popup/item_3/text = "Hard"
+popup/item_3/id = 2
+popup/item_4/text = "Insane"
+popup/item_4/id = 3
+popup/item_5/text = "Brutal"
+popup/item_5/id = 4
+popup/item_6/text = "Extreme"
+popup/item_6/id = 5
+
+[node name="TagSelect" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/HBox 1" unique_id=1242202497]
+custom_minimum_size = Vector2(372.5, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "#Type, #Tags, #Here"
+
+[node name="Sep 3" type="VSeparator" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=937397556]
+custom_minimum_size = Vector2(50, 5)
+layout_mode = 2
+
+[node name="Hbox 2" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=233525183]
+layout_mode = 2
+alignment = 1
+
+[node name="SongSelect" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=453417006]
+custom_minimum_size = Vector2(247, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Song:
+Not Selected"
+script = ExtResource("19_k7y2u")
+
+[node name="BackgroundSelect" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=1338230298]
+custom_minimum_size = Vector2(247, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Background:
+Not Selected"
+
+[node name="ColorSelect" type="ColorPickerButton" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=1741847545]
+custom_minimum_size = Vector2(247, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+edit_alpha = false
+edit_intensity = false
+
+[node name="Hbox 3" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=947669301]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SongName" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3" unique_id=66516822]
+custom_minimum_size = Vector2(372.5, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Song Name"
+
+[node name="SongArtist" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3" unique_id=1239353544]
+custom_minimum_size = Vector2(372.5, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Song Artist"
+
+[node name="Sep 4" type="VSeparator" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=500475098]
+custom_minimum_size = Vector2(50, 5)
+layout_mode = 2
+
+[node name="Hbox 4" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=618747879]
+layout_mode = 2
+alignment = 1
+
+[node name="Speed" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4" unique_id=1056047277]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Speed (500 Default)"
+
+[node name="BPM" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4" unique_id=292368716]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "BPM"
+
+[node name="Rows" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4" unique_id=1938639773]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Rows"
+max_length = 1
+
+[node name="ApplyButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins" unique_id=1494104148]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 64
+text = "Apply"
+
+[node name="SongUploadPanel" type="Panel" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" unique_id=741020444]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.0
+offset_top = -77.0
+offset_right = 442.0
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FileLabel" type="Label" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=765133718]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 19.0
+grow_horizontal = 2
+text = "Choose File Type"
+label_settings = SubResource("LabelSettings_7gsq2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=925284252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 43.0
+offset_right = -10.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer" unique_id=1042728369]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="YouTubeLink" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer" unique_id=1406416908]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "https://youtu.be/dQw4w9WgXcQ?si=_xlCPq9KXSiGRK5J"
+
+[node name="FileName" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer" unique_id=1958221635]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "File Name"
+alignment = 1
+
+[node name="UploadYouTube" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer" unique_id=1275866677]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Upload From YouTube"
+script = ExtResource("20_ne5we")
+
+[node name="SystemUpload" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer" unique_id=857781363]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Upload From System"
+
+[node name="CancelButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1123079430]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.5
+offset_top = -23.0
+offset_right = 26.5
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Cancel"
+
+[node name="Progress" type="ProgressBar" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1018849704]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 52.5
+offset_bottom = 75.5
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.2
+rounded = true
+show_percentage = false
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=2032588232]
+layer = -1
+
+[node name="BackgroundColor" type="ColorRect" parent="BackgroundLayer" unique_id=1847991945]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundVideo" type="VideoStreamPlayer" parent="BackgroundLayer" unique_id=1048478709]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layer01" type="Node2D" parent="." unique_id=1448640721]
+unique_name_in_owner = true
+z_index = 1
+
+[node name="Layer02" type="Node2D" parent="." unique_id=1812445729]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+
+[node name="PlaceTile" type="Node2D" parent="." unique_id=88679834]
+script = ExtResource("10_8hvu4")
+
+[node name="MouseFollowDebug" type="Node2D" parent="." unique_id=1776758319]
+script = ExtResource("3_kapmf")
+
+[node name="Label" type="Label" parent="MouseFollowDebug" unique_id=942922424]
+offset_left = 40.0
+offset_top = -32.0
+offset_right = 207.0
+offset_bottom = 24.0
+text = "Position"
+label_settings = SubResource("LabelSettings_pe04i")
+
+[node name="EditorCam" type="Camera2D" parent="." unique_id=272496739]
+unique_name_in_owner = true
+offset = Vector2(540, 960)
+script = ExtResource("23_nyeq5")
+
+[node name="RowLayer" type="Node2D" parent="." unique_id=1527849735]
+script = ExtResource("25_335ng")
+
+[node name="DebugSnapPos" type="ColorRect" parent="." unique_id=1387827004]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+color = Color(1, 1, 1, 0.41568628)
+script = ExtResource("24_1hhiy")
+
+[connection signal="TS" from="." to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_track_editor_ts"]
+[connection signal="toggled" from="CanvasLayer/EditorGUI/LayerHbox/GameplayToggle" to="." method="_on_gameplay_toggle_toggled"]
+[connection signal="toggled" from="CanvasLayer/EditorGUI/LayerHbox/EffectToggle" to="." method="_on_effect_toggle_toggled"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/BottomBar/BarHbox/HotbarShow" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_show_pressed"]
+[connection signal="toggled" from="CanvasLayer/EditorGUI/BottomBar/BarHbox/Options" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_options_toggled"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/TileScale" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_tile_scale_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/Rotation" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_rotation_text_changed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/BottomBar/Properties/Back" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem01" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem02" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem03" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem04" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem05" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/SongSelect" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/SongSelect" method="_on_pressed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Rows" to="RowLayer" method="_on_rows_text_changed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/ApplyButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_apply_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/CancelButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_cancel_button_pressed"]

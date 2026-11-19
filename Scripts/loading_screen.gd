@@ -1,19 +1,32 @@
 extends Control
 @export var scene_loading = false
 @onready var loading_blur: ColorRect = $CanvasLayer/LoadingBlur
-
+@export var SceneHistory: Array[String]
 @export var progress: Array
 var time_elapsed = 0.0
 signal scene_loaded
 var scene_to_be_loaded = ""
 var Path = ""
-func LoadScene(PathToScene: String) -> void:
-	get_tree().change_scene_to_file("res://loading_screen.tscn")
+func LoadScene(PathToScene: String, Synchronous = false) -> void:
+	SceneHistory.append(get_tree().current_scene.scene_file_path)
+	print(SceneHistory)
+	if not Synchronous:
+		get_tree().change_scene_to_file("res://loading_screen.tscn")
 	Path = PathToScene
 	time_elapsed = Time.get_ticks_msec()
 	ResourceLoader.load_threaded_request(Path)
 	scene_loading = true
-	
+
+func Refresh() -> void: ## Very simple script that may be useful for debugging
+	var SceneToReload = get_tree().current_scene.scene_file_path
+	LoadScene(SceneToReload)
+func Back() -> void:
+	if SceneHistory.size() > 0:
+		Load.LoadScene(SceneHistory[0])
+		SceneHistory.erase(0)
+	else:
+		Load.LoadScene("res://Scenes/home_page.tscn")
+
 func _process(delta: float) -> void:
 	if scene_loading:
 		progress = []
@@ -27,3 +40,10 @@ func _process(delta: float) -> void:
 			scene_loading = false
 			get_tree().change_scene_to_packed(scene_to_be_loaded)
 			print("Good evning")
+
+
+func _on_return_home_pressed() -> void:
+	### This is a fail safe! If the path doesn't exist, or
+	### an error occurs when loading, this will allow the user
+	### to return home.
+	get_tree().change_scene_to_file("res://Scenes/home_page.tscn")

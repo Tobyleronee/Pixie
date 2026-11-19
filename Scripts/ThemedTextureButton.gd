@@ -1,5 +1,6 @@
 extends TextureButton
 class_name ThemedTextureButton
+
 ## Used only to load a scene on button press. 
 @export var SceneToLoad: String
 ## The "Custom" bool overrides the SceneToLoad variable. This
@@ -10,8 +11,13 @@ class_name ThemedTextureButton
 ## button is an options button (does it open the options
 ## menu?)
 @export var Options: bool
+## When you press the back button, it'll load the last opened menu.
+@export var Back: bool
 ## Required for options buttons.
 @export var Canvas: CanvasLayer
+## If "Custom" is selected, this option will allow the user to open a link on button pressed.
+## This is useful to remove the need for many custom scripts per button.
+@export var OpenLink: String
 var tween := Tween.new()
 
 func _ready() -> void:
@@ -24,11 +30,24 @@ func _ready() -> void:
 		
 func on_pressed():
 	if Options:
-		var OptionsMenu = preload("uid://rx3yg8kvrsic").instantiate()
+		
+		var OptionsMenu = load("res://Scenes/options.tscn").instantiate()
 		Canvas.add_child(OptionsMenu)
 		print("Opening Options")
+	elif OpenLink:
+		OS.shell_open(OpenLink)
 	elif !Custom:
 		Load.LoadScene(self.SceneToLoad)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		Load.Back()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Back"):
+		print("Back!")
+		Load.Back()
 
 ## Button effects, these are here to make it consistant.
 func _on_mouse_entered() -> void:

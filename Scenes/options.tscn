@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://rx3yg8kvrsic"]
 
-[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="1_663nc"]
 [ext_resource type="Script" uid="uid://c6pwapdov4rfl" path="res://Scenes/optionsscene.gd" id="1_fpdr8"]
 [ext_resource type="Script" uid="uid://bmp6dx8y4idvr" path="res://Scenes/options_panel.gd" id="2_hvj8k"]
 [ext_resource type="Script" uid="uid://1et8w8q8jco3" path="res://Scenes/music_volume.gd" id="3_38txh"]
@@ -8,13 +7,19 @@
 [ext_resource type="Script" uid="uid://c483750yx2ira" path="res://Scenes/sfx_volume.gd" id="4_033dp"]
 [ext_resource type="Script" uid="uid://bhjwo8nw0pc1w" path="res://Scripts/vsync_sel.gd" id="5_g5vgl"]
 [ext_resource type="Script" uid="uid://bprayjpkkffrj" path="res://Scripts/window.gd" id="6_srb65"]
+[ext_resource type="Script" uid="uid://bywfpqiyvrt8o" path="res://Scripts/output_device_options.gd" id="6_sut4s"]
 [ext_resource type="Script" uid="uid://dpu6ehg03qtsc" path="res://Scripts/background_blur.gd" id="7_5a0sy"]
 [ext_resource type="Script" uid="uid://bdc7xwr2inqpu" path="res://Scenes/follow_sync_bar.gd" id="7_aag3x"]
 [ext_resource type="Script" uid="uid://d1q8bmexs7aw4" path="res://Scenes/scroll_strength.gd" id="7_g5vgl"]
 [ext_resource type="Script" uid="uid://evygff3g02pb" path="res://Scripts/updated_row_calculation.gd" id="7_hvj8k"]
+[ext_resource type="Script" uid="uid://d3n5cvdsjghic" path="res://Scripts/audio_delay.gd" id="7_o88n5"]
 [ext_resource type="Script" uid="uid://bp0bvxecvs11o" path="res://Scenes/smooth_drag.gd" id="7_qcivb"]
 [ext_resource type="Script" uid="uid://cxnbcqlstwnrc" path="res://Scripts/snap_y.gd" id="7_srb65"]
 [ext_resource type="Script" uid="uid://dlu64ol86skr0" path="res://Scripts/snap_bpm.gd" id="8_g5vgl"]
+[ext_resource type="Script" uid="uid://ue83ro7w1vwo" path="res://Scripts/ThemeUpload.gd" id="10_mgjjt"]
+[ext_resource type="Script" uid="uid://bca6becyjn3bi" path="res://Scripts/parental_button.gd" id="16_r103k"]
+[ext_resource type="Script" uid="uid://jsw6nijufmwm" path="res://Scripts/changelog.gd" id="19_mgjjt"]
+[ext_resource type="Script" uid="uid://0vyv0gjurekm" path="res://Scripts/checkfor_updates.gd" id="19_ywsft"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qcivb"]
 font_size = 128
@@ -28,14 +33,30 @@ font_size = 32
 [sub_resource type="LabelSettings" id="LabelSettings_fpdr8"]
 font_size = 32
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgjjt"]
+bg_color = Color(0.28650004, 0.25500003, 0.3, 0.9372549)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [node name="Options" type="Control" unique_id=1233972882]
 z_index = 50
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_fpdr8")
 
 [node name="OptionsPanel" type="Panel" parent="." unique_id=1292662545]
@@ -51,7 +72,6 @@ offset_right = 476.0
 offset_bottom = 816.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_663nc")
 script = ExtResource("2_hvj8k")
 
 [node name="Header" type="Label" parent="OptionsPanel" unique_id=1167711542]
@@ -85,6 +105,7 @@ layout_mode = 2
 text = "Global"
 label_settings = SubResource("LabelSettings_aag3x")
 horizontal_alignment = 1
+script = ExtResource("1_fpdr8")
 
 [node name="MusicVolumeHBox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=10505035]
 layout_mode = 2
@@ -127,6 +148,28 @@ text = "SFX Volume"
 label_settings = SubResource("LabelSettings_fpdr8")
 horizontal_alignment = 1
 
+[node name="AudioExtrasHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1212513599]
+layout_mode = 2
+alignment = 1
+
+[node name="OutputDeviceOptions" type="OptionButton" parent="OptionsPanel/OptionsVBox/AudioExtrasHbox" unique_id=1331032687]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Select what device you would like to play audio through.
+(Speakers, headphones, etc.)"
+theme_override_font_sizes/font_size = 32
+search_bar_enabled = true
+script = ExtResource("6_sut4s")
+
+[node name="AudioDelay" type="LineEdit" parent="OptionsPanel/OptionsVBox/AudioExtrasHbox" unique_id=316734407]
+custom_minimum_size = Vector2(259, 0)
+layout_mode = 2
+tooltip_text = "Typically useful only when you have wireless speakers, headphones, or something with a delay."
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Audio Delay"
+max_length = 4
+script = ExtResource("7_o88n5")
+
 [node name="VideoOptionsHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1505084600]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -147,7 +190,7 @@ script = ExtResource("4_5a0sy")
 [node name="VsyncSel" type="OptionButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=1355602886]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-tooltip_text = "Vsync. Defaults to enabled however it is based on your needs alone."
+tooltip_text = "Vsync matches the framerate to your device. May cause or fix screen tearing issues."
 theme_override_font_sizes/font_size = 32
 item_count = 4
 popup/item_0/text = "Disabled"
@@ -201,6 +244,59 @@ popup/item_2/id = 2
 popup/item_3/text = "Minimal"
 popup/item_3/id = 3
 
+[node name="VideoOptionsHbox2" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=693625380]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Dark Theme" type="CheckButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox2" unique_id=1624475872]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+tooltip_text = "Enable or disable the dark theme.
+Note: In the future I hope to add custom themes!"
+theme_override_font_sizes/font_size = 32
+text = "Dark Theme"
+
+[node name="ThemeUpload" type="Button" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox2" unique_id=286659736]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Upload a theme to use in Pixie."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Upload Theme"
+script = ExtResource("10_mgjjt")
+
+[node name="ThemeUpload" type="FileDialog" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox2/ThemeUpload" unique_id=1920012837]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.tres")
+use_native_dialog = true
+
+[node name="CustomTheme" type="CheckButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox2" unique_id=572595228]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+tooltip_text = "Enable the custom theme you have selected.
+NOTE: do not blindly trust themes! Bad actors may hide malicious code."
+theme_override_font_sizes/font_size = 32
+text = "Custom Theme"
+
+[node name="RandHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1708003671]
+layout_mode = 2
+alignment = 1
+
+[node name="DisableSplash" type="CheckButton" parent="OptionsPanel/OptionsVBox/RandHbox" unique_id=133069318]
+layout_mode = 2
+tooltip_text = "Disable the splash texts on the homescreen.
+Freak."
+theme_override_font_sizes/font_size = 32
+text = "Disable Splash Text"
+
+[node name="DisableBGParticle" type="CheckButton" parent="OptionsPanel/OptionsVBox/RandHbox" unique_id=489073350]
+layout_mode = 2
+tooltip_text = "Disables the particles in the background of certain menus. Can help with lag or visibility."
+theme_override_font_sizes/font_size = 32
+text = "Disable Background Particles"
+
 [node name="EditorSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=685932017]
 layout_mode = 2
 
@@ -215,20 +311,26 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="FollowSyncBar" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=1552437093]
-z_index = 50
 layout_mode = 2
+tooltip_text = "Locks the camera to the position of the sync bar.
+Can be useful when syncing parts of a track."
 theme_override_font_sizes/font_size = 32
 text = "Follow Sync Bar"
 script = ExtResource("7_aag3x")
 
 [node name="SmoothDrag" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=1028160713]
 layout_mode = 2
+tooltip_text = "Smooths the movement of dragging tiles. Disabling this will cause dragging tiles to automatically snap their position.
+This can make dragging tiles jittery or otherwise awkward."
 theme_override_font_sizes/font_size = 32
 text = "Smooth Drag"
 script = ExtResource("7_qcivb")
 
 [node name="SnapX" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=37464833]
 layout_mode = 2
+tooltip_text = "Snaps a tiles position to the given row.
+Disabling this option will allow tiles to exist anywhere along the X-axis.
+Typically not recommended as it makes tile positions less uniform."
 theme_override_font_sizes/font_size = 32
 text = "Snap Tiles on X"
 
@@ -238,6 +340,8 @@ size_flags_horizontal = 4
 
 [node name="SnapY" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox2" unique_id=796404885]
 layout_mode = 2
+tooltip_text = "Rounds Y-position of tiles. Allows less precise positions of tiles,
+however causes aligning to be simpler."
 theme_override_font_sizes/font_size = 32
 text = "Snap Tiles on Y"
 script = ExtResource("7_srb65")
@@ -246,7 +350,7 @@ script = ExtResource("7_srb65")
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 0
-tooltip_text = "Max Framerate. Set to 0 to sync to your monitor."
+tooltip_text = "Changes the camera scroll strength. Does not effect the scroll bar."
 theme_override_font_sizes/font_size = 28
 placeholder_text = "Scroll Strength"
 alignment = 1
@@ -258,6 +362,7 @@ script = ExtResource("7_g5vgl")
 [node name="BackgroundBlur" type="HSlider" parent="OptionsPanel/OptionsVBox/EditorHbox2" unique_id=1469032512]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+tooltip_text = "Blur of the background video in the editor."
 max_value = 5.0
 step = 0.1
 value = 5.0
@@ -279,6 +384,32 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 20
 text = "Background Blur"
 
+[node name="EditorHbox3" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1486645142]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LegacyEditor" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox3" unique_id=289204897]
+layout_mode = 2
+tooltip_text = "The new, modern editor was released in 0.1.2.
+Enable this option to revert to the 0.1.1 editor."
+theme_override_font_sizes/font_size = 32
+text = "Enable Legacy Editor"
+
+[node name="ShowTileIDs" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox3" unique_id=1338727149]
+layout_mode = 2
+tooltip_text = "Shows the IDs of tiles in the top left corner of their respective texture.
+Allows for debugging and keeping track of tiles."
+theme_override_font_sizes/font_size = 32
+text = "Show TileIDs"
+
+[node name="MathematicalSnap" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox3" unique_id=362945964]
+layout_mode = 2
+tooltip_text = "Uses a mathematical equation for tile snapping on the X-axis.
+The default value snaps tiles to a specific Area2D on the track editor, while this negates that point and uses a seperate system entirely.
+Useful if you're having problems with positioning or lag."
+theme_override_font_sizes/font_size = 32
+text = "Use Mathematical Snap"
+
 [node name="ExperimentalSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=521293925]
 layout_mode = 2
 
@@ -294,48 +425,334 @@ size_flags_horizontal = 4
 
 [node name="SnapBPM" type="CheckButton" parent="OptionsPanel/OptionsVBox/ExperimentalHBox" unique_id=1503260734]
 layout_mode = 2
+tooltip_text = "Experimental feature that attempts to snap tiles to the nearest beat.
+Very unstable and may not work properly."
 theme_override_font_sizes/font_size = 32
 text = "Snap Tiles on BPM"
 script = ExtResource("8_g5vgl")
 
 [node name="UpdatedRowCalculation" type="CheckButton" parent="OptionsPanel/OptionsVBox/ExperimentalHBox" unique_id=143004388]
 layout_mode = 2
+tooltip_text = "Legacy feature that snaps tiles based on a math equation rather than based on a horizontal container.
+May be buggy and not properly work."
 theme_override_font_sizes/font_size = 32
-text = "Updated Row Calculation"
+text = "Legacy Updated Row Calculation"
 script = ExtResource("7_hvj8k")
 
-[node name="ApplyChanges" type="Button" parent="OptionsPanel" unique_id=511496634]
-custom_minimum_size = Vector2(150, 50)
+[node name="ParentalButton" type="Button" parent="OptionsPanel/OptionsVBox" unique_id=92917607]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Parental"
+script = ExtResource("16_r103k")
+
+[node name="MiscSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=1650417424]
+layout_mode = 2
+
+[node name="MiscLabel" type="Label" parent="OptionsPanel/OptionsVBox" unique_id=385588272]
+layout_mode = 2
+text = "Miscellaneous"
+label_settings = SubResource("LabelSettings_aag3x")
+horizontal_alignment = 1
+
+[node name="MiscHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1956958485]
+layout_mode = 2
+alignment = 1
+
+[node name="Changelog" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox" unique_id=1229194304]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "View the latest updates changelog."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Changelog"
+script = ExtResource("19_mgjjt")
+
+[node name="CheckforUpdates" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox" unique_id=882915548]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Checks Pixie's GitHub and verifies whether or not you are on the latest release."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Check for Update"
+text_overrun_behavior = 1
+script = ExtResource("19_ywsft")
+
+[node name="UpdateHTTP" type="HTTPRequest" parent="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" unique_id=1564190623]
+
+[node name="OutdatedDialog" type="ConfirmationDialog" parent="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" unique_id=1883098700]
+oversampling_override = 1.0
+title = "Outdated!"
+initial_position = 1
+size = Vector2i(820, 116)
+force_native = true
+ok_button_text = "Open GitHub"
+dialog_text = "Your installation of Pixie is currently outdated!
+Please download the latest update to gain access to all its new features.
+"
+dialog_autowrap = true
+cancel_button_text = "Continue Without Updating"
+
+[node name="UpToDate" type="ConfirmationDialog" parent="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" unique_id=1272776648]
+oversampling_override = 1.0
+title = "Up-To-Date!"
+initial_position = 1
+size = Vector2i(820, 116)
+force_native = true
+ok_button_text = "Yay :)"
+dialog_text = "You're all set! It looks like you're on the latest version of Pixie :)"
+dialog_close_on_escape = false
+dialog_autowrap = true
+cancel_button_text = "Check Again"
+
+[node name="DebugInfo" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox" unique_id=1638213519]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Displays some debug info about your session. 
+Can be useful for developers, however may not make sense to everyone else."
+theme_override_font_sizes/font_size = 32
+text = "Debug Info"
+
+[node name="MiscHbox2" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=868380634]
+layout_mode = 2
+alignment = 1
+
+[node name="GitHub" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox2" unique_id=1680737030]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Visit Pixie's GitHub to view files and other useful info"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "GitHub"
+
+[node name="Feedback" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox2" unique_id=1505809866]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Opens a form in which you can submit feedback directly to the developer of Pixie."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Submit Feedback"
+
+[node name="OpenUserFolder" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox2" unique_id=1545597758]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "Opens the User:// directory."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Open User Folder"
+
+[node name="MiscHbox3" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=913922013]
+layout_mode = 2
+alignment = 1
+
+[node name="Credits" type="Button" parent="OptionsPanel/OptionsVBox/MiscHbox3" unique_id=682516691]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "View the credits for the game and who made this possible :)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsPanel" unique_id=1535303706]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -77.0
-offset_top = -135.0
-offset_right = 77.0
-offset_bottom = -56.0
+offset_left = -416.0
+offset_top = -119.0
+offset_right = 416.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
+alignment = 1
+
+[node name="ApplyChanges" type="Button" parent="OptionsPanel/HBoxContainer" unique_id=511496634]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 64
 text = "Apply Changes"
+
+[node name="ResetOptions" type="Button" parent="OptionsPanel/HBoxContainer" unique_id=464475204]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+tooltip_text = "Resets all options to their default values."
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.098479755, 0.06548806, 1)
+theme_override_font_sizes/font_size = 64
+text = "Reset to Default"
+
+[node name="Changelog" type="Panel" parent="OptionsPanel" unique_id=1509071104]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mgjjt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel/Changelog" unique_id=1041390569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="OptionsPanel/Changelog/VBoxContainer" unique_id=2115787591]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Changelog"
+label_settings = SubResource("LabelSettings_qcivb")
+
+[node name="ChangelogText" type="RichTextLabel" parent="OptionsPanel/Changelog/VBoxContainer" unique_id=899281914]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "This will display the changelog."
+selection_enabled = true
+
+[node name="Hide" type="Button" parent="OptionsPanel/Changelog/VBoxContainer" unique_id=1554496102]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Hide"
+
+[node name="Credits" type="Panel" parent="OptionsPanel" unique_id=1703439151]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mgjjt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel/Credits" unique_id=1158754460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 1.0
+offset_right = -24.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="OptionsPanel/Credits/VBoxContainer" unique_id=1943957079]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Game Credits"
+label_settings = SubResource("LabelSettings_qcivb")
+
+[node name="ChangelogText" type="RichTextLabel" parent="OptionsPanel/Credits/VBoxContainer" unique_id=275340530]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Game Programmed, designed, and published  by [rainbow speed=0.1] [u]Tobylerone [/u] [/rainbow]
+
+Game built with [wave][rainbow speed=0.1]Godot[/rainbow][/wave]
+
+Blur shader by [wave]Kanaverum[/wave]
+
+Glass shader by [wave]Sentinelcmd[/wave]
+
+SFX from [wave]Pixabay[/wave]
+
+Special Thanks:
+[wave] Althello, Curnox57, Meloncholy,  Toblerone💞[/wave]
++ You!"
+horizontal_alignment = 1
+selection_enabled = true
+
+[node name="Hide" type="Button" parent="OptionsPanel/Credits/VBoxContainer" unique_id=678420923]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Hide"
+
+[node name="ParentalWindow" type="Window" parent="." unique_id=209431666]
+oversampling_override = 1.0
+title = "Solve This Equation"
+initial_position = 1
+size = Vector2i(500, 100)
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ParentalWindow" unique_id=1228698273]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="hehefunnynumbere" type="Label" parent="ParentalWindow/HBoxContainer" unique_id=816934242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "67 x 67 = "
+
+[node name="LineEdit" type="LineEdit" parent="ParentalWindow/HBoxContainer" unique_id=1647675094]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+placeholder_text = "uhhhhhhhhhhhhh"
+
+[node name="Submit" type="Button" parent="ParentalWindow/HBoxContainer" unique_id=597956533]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = ">"
 
 [connection signal="changed" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_changed"]
 [connection signal="drag_ended" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_drag_ended"]
 [connection signal="drag_ended" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" method="_on_drag_ended"]
 [connection signal="value_changed" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_value_changed"]
 [connection signal="drag_ended" from="OptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" to="OptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" method="_on_drag_ended"]
+[connection signal="item_selected" from="OptionsPanel/OptionsVBox/AudioExtrasHbox/OutputDeviceOptions" to="OptionsPanel/OptionsVBox/AudioExtrasHbox/OutputDeviceOptions" method="_on_item_selected"]
+[connection signal="text_changed" from="OptionsPanel/OptionsVBox/AudioExtrasHbox/AudioDelay" to="OptionsPanel/OptionsVBox/AudioExtrasHbox/AudioDelay" method="_on_text_changed"]
 [connection signal="text_submitted" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" method="_on_text_submitted"]
 [connection signal="item_selected" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" method="_on_item_selected"]
 [connection signal="item_selected" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/Window" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/Window" method="_on_item_selected"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/VideoOptionsHbox2/Dark Theme" to="." method="_on_dark_theme_toggled"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/VideoOptionsHbox2/ThemeUpload" to="OptionsPanel/OptionsVBox/VideoOptionsHbox2/ThemeUpload" method="_on_pressed"]
+[connection signal="file_selected" from="OptionsPanel/OptionsVBox/VideoOptionsHbox2/ThemeUpload/ThemeUpload" to="OptionsPanel/OptionsVBox/VideoOptionsHbox2/ThemeUpload" method="_on_theme_upload_file_selected"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/VideoOptionsHbox2/CustomTheme" to="." method="_on_custom_theme_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/RandHbox/DisableSplash" to="." method="_on_disable_splash_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/RandHbox/DisableBGParticle" to="." method="_on_disable_bg_particle_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/FollowSyncBar" to="OptionsPanel/OptionsVBox/EditorHbox/FollowSyncBar" method="_on_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/SmoothDrag" to="OptionsPanel/OptionsVBox/EditorHbox/SmoothDrag" method="_on_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/SnapX" to="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_snap_x_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" to="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_toggled"]
 [connection signal="text_changed" from="OptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" to="OptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" method="_on_text_changed"]
 [connection signal="drag_ended" from="OptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" to="OptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" method="_on_drag_ended"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox3/LegacyEditor" to="." method="_on_legacy_editor_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" to="OptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" method="_on_toggled"]
 [connection signal="toggled" from="OptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" to="OptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" method="_on_toggled"]
-[connection signal="pressed" from="OptionsPanel/ApplyChanges" to="OptionsPanel" method="_on_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/ParentalButton" to="OptionsPanel/OptionsVBox/ParentalButton" method="_on_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox/Changelog" to="OptionsPanel/OptionsVBox/MiscHbox/Changelog" method="_on_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" to="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_pressed"]
+[connection signal="confirmed" from="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates/OutdatedDialog" to="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_outdated_dialog_confirmed"]
+[connection signal="canceled" from="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates/UpToDate" to="OptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_up_to_date_canceled"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox/DebugInfo" to="." method="_on_debug_info_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox2/GitHub" to="." method="_on_git_hub_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox2/Feedback" to="." method="_on_feedback_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox2/OpenUserFolder" to="." method="_on_open_user_folder_pressed"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/MiscHbox3/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="OptionsPanel/HBoxContainer/ApplyChanges" to="OptionsPanel" method="_on_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/HBoxContainer/ResetOptions" to="." method="_on_reset_options_pressed"]
+[connection signal="pressed" from="OptionsPanel/Changelog/VBoxContainer/Hide" to="OptionsPanel/OptionsVBox/MiscHbox/Changelog" method="_on_hide_pressed"]
+[connection signal="pressed" from="OptionsPanel/Credits/VBoxContainer/Hide" to="." method="_on_hide_pressed"]
+[connection signal="pressed" from="ParentalWindow/HBoxContainer/Submit" to="OptionsPanel/OptionsVBox/ParentalButton" method="_on_submit_pressed"]

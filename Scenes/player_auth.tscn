@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://dy80loutvust5"]
+
+[ext_resource type="Texture2D" uid="uid://d3wrbinrx7i17" path="res://Assets/SunsetBackgroundPix.jpg" id="1_0nqt1"]
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="1_bnybr"]
+[ext_resource type="Script" uid="uid://cf8jes8m7aaqt" path="res://Scenes/player_auth.gd" id="1_pjlkt"]
+[ext_resource type="Script" uid="uid://dkuv86bnluat5" path="res://Scripts/texture_rect_2.gd" id="2_pjlkt"]
+[ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_vxbxk"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Blur.gdshader" id="4_ut10i"]
+
+[sub_resource type="Gradient" id="Gradient_68rf6"]
+offsets = PackedFloat32Array(0, 0.084980235, 0.756917, 1)
+colors = PackedColorArray(0.4666667, 0, 1, 0, 0.4666667, 0, 1, 1, 0.8613334, 0.74, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uheod"]
+shader = ExtResource("4_ut10i")
+shader_parameter/blur_amount = 5.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_r7vyp"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_7gsq2"]
+font_color = Color(1, 0, 0, 1)
+
+[node name="PlayerAuth" type="Control" unique_id=1443181859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pjlkt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1666677770]
+
+[node name="BackgroundImage2" type="TextureRect" parent="CanvasLayer" unique_id=870051287]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2732.0
+offset_top = -3440.0
+offset_right = 2732.0
+offset_bottom = 3440.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(2732, 3440)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_0nqt1")
+stretch_mode = 6
+script = ExtResource("2_pjlkt")
+
+[node name="BackgroundParticles" type="CPUParticles2D" parent="CanvasLayer/BackgroundImage2" unique_id=1842128187]
+position = Vector2(2732, 3440)
+amount = 30
+texture = ExtResource("3_vxbxk")
+lifetime = 19.12
+randomness = 1.0
+lifetime_randomness = 1.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(1080, 1920)
+spread = 94.47
+gravity = Vector2(0, 0)
+initial_velocity_max = 291.39
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+orbit_velocity_max = 0.01
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.1
+scale_amount_max = 3.0
+color = Color(1, 0.050000012, 0.47749984, 0.6)
+color_ramp = SubResource("Gradient_68rf6")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=308328431]
+material = SubResource("ShaderMaterial_uheod")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1591903055]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -208.0
+offset_right = 412.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("1_bnybr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1568283480]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoginLabel" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=548174196]
+layout_mode = 2
+text = "Create your Pixie Account"
+label_settings = SubResource("LabelSettings_r7vyp")
+horizontal_alignment = 1
+
+[node name="User" type="LineEdit" parent="CanvasLayer/Panel/VBoxContainer" unique_id=601351378]
+custom_minimum_size = Vector2(750, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Username"
+alignment = 1
+
+[node name="Email" type="LineEdit" parent="CanvasLayer/Panel/VBoxContainer" unique_id=713901990]
+custom_minimum_size = Vector2(750, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Email"
+alignment = 1
+
+[node name="Pass" type="LineEdit" parent="CanvasLayer/Panel/VBoxContainer" unique_id=572073782]
+custom_minimum_size = Vector2(750, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Password"
+alignment = 1
+secret = true
+secret_character = "✧"
+
+[node name="PassConfirm" type="LineEdit" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1791284066]
+custom_minimum_size = Vector2(750, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Confirm Password"
+alignment = 1
+secret = true
+secret_character = "✧"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel/VBoxContainer" unique_id=547517106]
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+alignment = 1
+
+[node name="Login" type="Button" parent="CanvasLayer/Panel/VBoxContainer/HBoxContainer" unique_id=1977285811]
+custom_minimum_size = Vector2(372.5, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Login"
+
+[node name="Sign Up" type="Button" parent="CanvasLayer/Panel/VBoxContainer/HBoxContainer" unique_id=149783602]
+custom_minimum_size = Vector2(372.5, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Sign Up"
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1427380853]
+modulate = Color(1, 1, 1, 0.3647059)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Forgot username or password?"
+
+[node name="ErrorLabel" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=525075009]
+layout_mode = 2
+text = "Error: hi"
+label_settings = SubResource("LabelSettings_7gsq2")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/Panel/VBoxContainer/HBoxContainer/Login" to="." method="_on_login_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/VBoxContainer/HBoxContainer/Sign Up" to="." method="_on_sign_up_pressed"]

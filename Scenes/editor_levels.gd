@@ -4,6 +4,12 @@ extends Control
 
 
 func _ready() -> void:
+	var Options = ConfigFile.new()
+	var er = Options.load("user://options.cfg")
+	if er != 0: print("err: ", er)
+	if Options.get_value("Global", "DarkTheme") == true:
+		#$CanvasLayer/Panel.theme = load("res://DarkTheme.tres")
+		pass
 	var MusicFolder = "user://music"
 	DirAccess.make_dir_absolute(MusicFolder)
 	print("Created Folder: MusicFolder 'user://music'")
@@ -12,6 +18,8 @@ func _ready() -> void:
 	var err = Config.load("user://SavedLevels.cfg")
 	print("err: ", err)
 	var i = 0
+	
+
 	for section in Config.get_sections():
 		var Dupe = level_det_container.duplicate()
 		
@@ -21,7 +29,7 @@ func _ready() -> void:
 		#if "Version" not in NM["Level Info"] or NM["Level Info"]["Version"] != "0.1.1b":
 		#	Dupe.get_child(0).modulate = Color(1.0, 0.84, 0.877, 0.478)
 		
-		Dupe.get_child(0).text = SectionNames[i]
+		Dupe.get_child(0).text = SectionNames[i].replacen("_", " ")
 		Dupe.get_child(1) ## DeleteTrack
 		Dupe.get_child(2).ID = i
 		#Dupe.get_child(3).ID = i ## Such that you can edit tracks I think

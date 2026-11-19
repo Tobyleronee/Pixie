@@ -1,10 +1,15 @@
 extends TextureButton
 
 func _on_pressed() -> void:
-	LevelController.LevelData = LevelController.DefaultLevelData
-	LevelController.SavedLevelData = LevelController.DefaultLevelData
-	print("Reset LevelData & SavedLevelData")
-	Load.LoadScene("res://Scenes/editor.tscn")
+	var Config = ConfigFile.new()
+	var err = Config.load("user://options.cfg")
+	if Config.get_value("Editor", "LegacyEditor"):
+		LevelController.LevelData = LevelController.DefaultLevelData
+		LevelController.SavedLevelData = LevelController.DefaultLevelData
+		print("Reset LevelData & SavedLevelData")
+		Load.LoadScene("res://Scenes/editor.tscn")
+	else:
+		Load.LoadScene("res://track_editor.tscn")
 @onready var editor: TextureButton = $"."
 
 var tween := Tween.new()

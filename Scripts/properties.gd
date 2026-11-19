@@ -1,0 +1,56 @@
+extends Control
+@onready var bar_hbox: HBoxContainer = $"../BarHbox"
+@onready var prop_label: Label = $PropLabel
+@onready var tile_scale: LineEdit = $PropertiesHbox/TileScale
+@onready var _rotation: LineEdit = $PropertiesHbox/Rotation
+@onready var v_pos: LineEdit = $PropertiesHbox/VPos
+@onready var hpos: LineEdit = $PropertiesHbox/Hpos
+@onready var properties_hbox: HBoxContainer = $PropertiesHbox
+
+func _ready() -> void:
+	Trackcontroller.TS.connect(_on_track_editor_ts)
+	_rotation.text_changed.connect(_set_rotation)
+	v_pos.text_changed.connect(_set_pos)
+	hpos.text_changed.connect(_set_pos)
+func _on_track_editor_ts() -> void:
+	if not Trackcontroller.SelectedTile == null:
+		tile_scale.text = str(Trackcontroller._selected_tile.Scale.x)
+		_rotation.text = str(Trackcontroller._selected_tile.Rotation)
+		self.show()
+		bar_hbox.hide()
+		prop_label.text = "Tile Properties of " + Trackcontroller._selected_tile.name
+		#print(Trackcontroller.SelectedTile.name)
+	else:
+		hide()
+		bar_hbox.show()
+
+func _set_rotation(val: float):
+	print("Changed Rotation...")
+	Trackcontroller.SelectedTile.rotation = float(_rotation.text)
+	Trackcontroller.SelectedTile.UpdateVars()
+
+func _set_pos(val: float):
+	print("Changed Position...")
+	Trackcontroller.SelectedTile.global_position = Vector2(val, val)
+	Trackcontroller.SelectedTile.UpdateVars()
+
+
+func _on_tile_scale_text_changed(new_text: String) -> void:
+	print("Changed Scale...")
+	Trackcontroller._selected_tile.scale = clamp(Vector2(float(new_text), float(new_text)), Vector2(0.2, 0.2), Vector2(5,5))
+	Trackcontroller._selected_tile.UpdateVars()
+
+
+func _on_rotation_text_changed(new_text: String) -> void:
+	print("Changed Rotation...")
+	Trackcontroller._selected_tile.rotation_degrees = float(new_text)
+	Trackcontroller._selected_tile.UpdateVars()
+
+
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("Escape"):
+		hide()
+		bar_hbox.show()
+func _on_back_pressed() -> void:
+	hide()
+	bar_hbox.show()

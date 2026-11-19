@@ -1,0 +1,395 @@
+[gd_scene format=3 uid="uid://rx3yg8kvrsic"]
+
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="1_663nc"]
+[ext_resource type="Script" uid="uid://c6pwapdov4rfl" path="res://Scenes/optionsscene.gd" id="1_fpdr8"]
+[ext_resource type="Script" uid="uid://bmp6dx8y4idvr" path="res://Scenes/options_panel.gd" id="2_hvj8k"]
+[ext_resource type="Script" uid="uid://1et8w8q8jco3" path="res://Scenes/music_volume.gd" id="3_38txh"]
+[ext_resource type="Script" uid="uid://dxvk4v62if4jd" path="res://Scenes/max_framerate.gd" id="4_5a0sy"]
+[ext_resource type="Script" uid="uid://c483750yx2ira" path="res://Scenes/sfx_volume.gd" id="4_033dp"]
+[ext_resource type="Script" uid="uid://bhjwo8nw0pc1w" path="res://Scripts/vsync_sel.gd" id="5_g5vgl"]
+[ext_resource type="Script" uid="uid://bprayjpkkffrj" path="res://Scripts/window.gd" id="6_srb65"]
+[ext_resource type="Script" uid="uid://dpu6ehg03qtsc" path="res://Scripts/background_blur.gd" id="7_5a0sy"]
+[ext_resource type="Script" uid="uid://bdc7xwr2inqpu" path="res://Scenes/follow_sync_bar.gd" id="7_aag3x"]
+[ext_resource type="Script" uid="uid://d1q8bmexs7aw4" path="res://Scenes/scroll_strength.gd" id="7_g5vgl"]
+[ext_resource type="Script" uid="uid://evygff3g02pb" path="res://Scripts/updated_row_calculation.gd" id="7_hvj8k"]
+[ext_resource type="Script" uid="uid://bp0bvxecvs11o" path="res://Scenes/smooth_drag.gd" id="7_qcivb"]
+[ext_resource type="Script" uid="uid://cxnbcqlstwnrc" path="res://Scripts/snap_y.gd" id="7_srb65"]
+[ext_resource type="Script" uid="uid://dlu64ol86skr0" path="res://Scripts/snap_bpm.gd" id="8_g5vgl"]
+[ext_resource type="Texture2D" uid="uid://c4fgxfhqehwme" path="res://Assets/FileBright.png" id="16_o88n5"]
+[ext_resource type="Script" uid="uid://dasgtcce2dvby" path="res://Scenes/hi.gd" id="16_ywsft"]
+[ext_resource type="Script" uid="uid://p7dim5e8pym2" path="res://Scenes/save_to_cloud.gd" id="17_o88n5"]
+[ext_resource type="Texture2D" uid="uid://dex87x572pl3g" path="res://Assets/PixieAssets/ImportButton.png" id="18_mgjjt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qcivb"]
+font_size = 128
+
+[sub_resource type="LabelSettings" id="LabelSettings_aag3x"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_033dp"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_fpdr8"]
+font_size = 32
+
+[node name="Options" type="Control" unique_id=1233972882]
+z_index = 50
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fpdr8")
+
+[node name="OptionsPanel" type="Panel" parent="." unique_id=1292662545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -476.0
+offset_top = -816.0
+offset_right = 476.0
+offset_bottom = 816.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_663nc")
+script = ExtResource("2_hvj8k")
+
+[node name="Header" type="Label" parent="OptionsPanel" unique_id=1167711542]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_right = 109.0
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "Options"
+label_settings = SubResource("LabelSettings_qcivb")
+
+[node name="OptionsVBox" type="VBoxContainer" parent="OptionsPanel" unique_id=726941922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 176.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GlobalSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=1857739240]
+layout_mode = 2
+
+[node name="GlobalLabel" type="Label" parent="OptionsPanel/OptionsVBox" unique_id=33356840]
+layout_mode = 2
+text = "Global"
+label_settings = SubResource("LabelSettings_aag3x")
+horizontal_alignment = 1
+
+[node name="MusicVolumeHBox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=10505035]
+layout_mode = 2
+
+[node name="MusicVolume" type="HSlider" parent="OptionsPanel/OptionsVBox/MusicVolumeHBox" unique_id=1202331275]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -72.0
+max_value = 0.0
+script = ExtResource("3_38txh")
+
+[node name="MusicVolumeLabel" type="Label" parent="OptionsPanel/OptionsVBox/MusicVolumeHBox" unique_id=415786840]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -15)
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_033dp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXVolumeHBox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1837987433]
+layout_mode = 2
+
+[node name="SFXVolume" type="HSlider" parent="OptionsPanel/OptionsVBox/SFXVolumeHBox" unique_id=616076569]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -72.0
+max_value = 0.0
+script = ExtResource("4_033dp")
+
+[node name="SFXVolumeLabel" type="Label" parent="OptionsPanel/OptionsVBox/SFXVolumeHBox" unique_id=1536049617]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -15)
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_fpdr8")
+horizontal_alignment = 1
+
+[node name="VideoOptionsHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1505084600]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MaxFramerate" type="LineEdit" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=834548735]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Max Framerate. Set to 0 to sync to your monitor."
+theme_override_font_sizes/font_size = 28
+placeholder_text = "Max Framerate"
+alignment = 1
+max_length = 4
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+script = ExtResource("4_5a0sy")
+
+[node name="VsyncSel" type="OptionButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=1355602886]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+tooltip_text = "Vsync. Defaults to enabled however it is based on your needs alone."
+theme_override_font_sizes/font_size = 32
+item_count = 4
+popup/item_0/text = "Disabled"
+popup/item_0/id = 0
+popup/item_1/text = "Enabled"
+popup/item_1/id = 1
+popup/item_2/text = "Adaptive"
+popup/item_2/id = 2
+popup/item_3/text = "Mailbox"
+popup/item_3/id = 3
+script = ExtResource("5_g5vgl")
+
+[node name="Vsync" type="CheckButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=289806534]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Vertical Sync"
+
+[node name="Window" type="OptionButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=136062248]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+tooltip_text = "Window options. Will not work on mobile or while debugging."
+theme_override_font_sizes/font_size = 32
+selected = 0
+item_count = 4
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Maximized"
+popup/item_1/id = 2
+popup/item_2/text = "Fullscreen"
+popup/item_2/id = 3
+popup/item_3/text = "Exclusive"
+popup/item_3/id = 4
+script = ExtResource("6_srb65")
+
+[node name="Graphics" type="OptionButton" parent="OptionsPanel/OptionsVBox/VideoOptionsHbox" unique_id=1688551766]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+tooltip_text = "Graphics options will be added in a future update. As of right now, I believe there is no optimization-related reason to need to lower your graphics."
+theme_override_font_sizes/font_size = 32
+disabled = true
+selected = 0
+item_count = 4
+popup/item_0/text = "High"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Low"
+popup/item_2/id = 2
+popup/item_3/text = "Minimal"
+popup/item_3/id = 3
+
+[node name="EditorSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=685932017]
+layout_mode = 2
+
+[node name="EditorLabel" type="Label" parent="OptionsPanel/OptionsVBox" unique_id=1997153063]
+layout_mode = 2
+text = "Editor"
+label_settings = SubResource("LabelSettings_aag3x")
+horizontal_alignment = 1
+
+[node name="EditorHbox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=543943053]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="FollowSyncBar" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=1552437093]
+z_index = 50
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Follow Sync Bar"
+script = ExtResource("7_aag3x")
+
+[node name="SmoothDrag" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=1028160713]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Smooth Drag"
+script = ExtResource("7_qcivb")
+
+[node name="SnapX" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox" unique_id=37464833]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Snap Tiles on X"
+
+[node name="EditorHbox2" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1040298612]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SnapY" type="CheckButton" parent="OptionsPanel/OptionsVBox/EditorHbox2" unique_id=796404885]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Snap Tiles on Y"
+script = ExtResource("7_srb65")
+
+[node name="ScrollStrength" type="LineEdit" parent="OptionsPanel/OptionsVBox/EditorHbox2" unique_id=1747293622]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Max Framerate. Set to 0 to sync to your monitor."
+theme_override_font_sizes/font_size = 28
+placeholder_text = "Scroll Strength"
+alignment = 1
+max_length = 4
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+script = ExtResource("7_g5vgl")
+
+[node name="BackgroundBlur" type="HSlider" parent="OptionsPanel/OptionsVBox/EditorHbox2" unique_id=1469032512]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 5.0
+step = 0.1
+value = 5.0
+script = ExtResource("7_5a0sy")
+
+[node name="BGBLabel" type="Label" parent="OptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" unique_id=2095589605]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = 5.0
+offset_right = 20.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Background Blur"
+
+[node name="ExperimentalSep" type="HSeparator" parent="OptionsPanel/OptionsVBox" unique_id=521293925]
+layout_mode = 2
+
+[node name="ExperimentalLabel" type="Label" parent="OptionsPanel/OptionsVBox" unique_id=1178051553]
+layout_mode = 2
+text = "Experimental"
+label_settings = SubResource("LabelSettings_aag3x")
+horizontal_alignment = 1
+
+[node name="ExperimentalHBox" type="HBoxContainer" parent="OptionsPanel/OptionsVBox" unique_id=1608911681]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SnapBPM" type="CheckButton" parent="OptionsPanel/OptionsVBox/ExperimentalHBox" unique_id=1503260734]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Snap Tiles on BPM"
+script = ExtResource("8_g5vgl")
+
+[node name="UpdatedRowCalculation" type="CheckButton" parent="OptionsPanel/OptionsVBox/ExperimentalHBox" unique_id=143004388]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Updated Row Calculation"
+script = ExtResource("7_hvj8k")
+
+[node name="ThemedButton" type="Button" parent="OptionsPanel/OptionsVBox" unique_id=1757392996]
+layout_mode = 2
+text = "Save to Cloud"
+script = ExtResource("16_ywsft")
+metadata/_custom_type_script = "uid://ux56i1yd4sfu"
+
+[node name="ApplyChanges" type="Button" parent="OptionsPanel" unique_id=511496634]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -135.0
+offset_right = 77.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 64
+text = "Apply Changes"
+
+[node name="SaveToCloud" type="TextureButton" parent="OptionsPanel" unique_id=79244365]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Save to cloud"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_o88n5")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_o88n5")
+Custom = true
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="TextureRect" type="TextureRect" parent="OptionsPanel/SaveToCloud" unique_id=445208399]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("18_mgjjt")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="changed" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_changed"]
+[connection signal="drag_ended" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_drag_ended"]
+[connection signal="drag_ended" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" method="_on_drag_ended"]
+[connection signal="value_changed" from="OptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="drag_ended" from="OptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" to="OptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" method="_on_drag_ended"]
+[connection signal="text_submitted" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" method="_on_text_submitted"]
+[connection signal="item_selected" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" method="_on_item_selected"]
+[connection signal="item_selected" from="OptionsPanel/OptionsVBox/VideoOptionsHbox/Window" to="OptionsPanel/OptionsVBox/VideoOptionsHbox/Window" method="_on_item_selected"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/FollowSyncBar" to="OptionsPanel/OptionsVBox/EditorHbox/FollowSyncBar" method="_on_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/SmoothDrag" to="OptionsPanel/OptionsVBox/EditorHbox/SmoothDrag" method="_on_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox/SnapX" to="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_snap_x_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" to="OptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_toggled"]
+[connection signal="text_changed" from="OptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" to="OptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" method="_on_text_changed"]
+[connection signal="drag_ended" from="OptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" to="OptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" method="_on_drag_ended"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" to="OptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" method="_on_toggled"]
+[connection signal="toggled" from="OptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" to="OptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" method="_on_toggled"]
+[connection signal="pressed" from="OptionsPanel/OptionsVBox/ThemedButton" to="OptionsPanel/OptionsVBox/ThemedButton" method="_on_pressed"]
+[connection signal="pressed" from="OptionsPanel/ApplyChanges" to="OptionsPanel" method="_on_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/SaveToCloud" to="OptionsPanel/SaveToCloud" method="_on_pressed"]

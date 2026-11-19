@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://cfofr66kawvl1"]
+
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="1_y8t04"]
+[ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="2_5va3r"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Blur.gdshader" id="3_5va3r"]
+[ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/EditorButtonBetter.png" id="3_yofxe"]
+[ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="4_o8iqa"]
+[ext_resource type="Texture2D" uid="uid://bkt5luyfpdxyw" path="res://Assets/TrashIcon.png" id="4_trqyb"]
+[ext_resource type="Texture2D" uid="uid://c4md2mvpcdj3w" path="res://Assets/PixieAssets/PlayButton.png" id="5_8poxd"]
+[ext_resource type="Texture2D" uid="uid://deleq87e5pcbd" path="res://Assets/info.png" id="6_tcbbr"]
+[ext_resource type="Texture2D" uid="uid://dua0pydybqfwb" path="res://Assets/ShareButton.png" id="6_trqyb"]
+[ext_resource type="Texture2D" uid="uid://c4fgxfhqehwme" path="res://Assets/FileBright.png" id="7_8frkh"]
+[ext_resource type="Texture2D" uid="uid://dnb4siussyw46" path="res://Assets/Sync.png" id="8_dttuh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yofxe"]
+shader = ExtResource("3_5va3r")
+shader_parameter/blur_amount = 5.0
+
+[node name="PlayTrack" type="Control" unique_id=1748014993]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y8t04")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1271768775]
+
+[node name="BackgroundImage" parent="CanvasLayer" unique_id=827189351 instance=ExtResource("2_5va3r")]
+z_index = -99
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1789207392]
+material = SubResource("ShaderMaterial_yofxe")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1491722237]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1628449441]
+layout_mode = 2
+theme = ExtResource("1_y8t04")
+theme_override_constants/separation = 25
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1018132879]
+custom_minimum_size = Vector2(750, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+placeholder_text = "Track Name"
+alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=564771754]
+custom_minimum_size = Vector2(1000, 250)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Track Description"
+wrap_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=193390536]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1369702950]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+placeholder_text = "#Type, #Tags, #Here"
+alignment = 1
+
+[node name="DifficultySelect" type="OptionButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=456712231]
+z_index = 22
+custom_minimum_size = Vector2(500, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_y8t04")
+theme_override_font_sizes/font_size = 32
+alignment = 1
+selected = 1
+item_count = 6
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+popup/item_3/text = "Insane"
+popup/item_3/id = 3
+popup/item_4/text = "Brutal"
+popup/item_4/id = 4
+popup/item_5/text = "Extreme"
+popup/item_5/id = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1991479730]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TrashButton" type="TextureButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=83070355]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_trqyb")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="TrashButton4" type="TextureButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=162055172]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("6_tcbbr")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="TrashButton2" type="TextureButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1283220048]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("8_dttuh")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="TrashButton3" type="TextureButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1702916314]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("7_8frkh")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=303285758]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -100.0
+offset_right = 490.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ThemedTextureButton3" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=1130665156]
+custom_minimum_size = Vector2(300, 250)
+layout_mode = 2
+texture_normal = ExtResource("3_yofxe")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="ThemedTextureButton2" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=698980159]
+custom_minimum_size = Vector2(300, 250)
+layout_mode = 2
+texture_normal = ExtResource("5_8poxd")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="ThemedTextureButton" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=2094449557]
+custom_minimum_size = Vector2(300, 250)
+layout_mode = 2
+texture_normal = ExtResource("6_trqyb")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="ThemedTextureButton" type="TextureButton" parent="CanvasLayer" unique_id=1115510779]
+offset_right = 40.0
+offset_bottom = 40.0
+rotation = 3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("5_8poxd")
+script = ExtResource("4_o8iqa")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"

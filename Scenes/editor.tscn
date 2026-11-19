@@ -62,6 +62,7 @@
 [ext_resource type="Script" uid="uid://b7bpeeyf18qci" path="res://Scripts/video.gd" id="34_qkq5n"]
 [ext_resource type="Script" uid="uid://ba827vaevqf8f" path="res://Scenes/level_description_label.gd" id="35_sb36i"]
 [ext_resource type="Script" uid="uid://bvxqnpke80rkm" path="res://Scripts/tile_select_slide.gd" id="38_sdqln"]
+[ext_resource type="Shader" uid="uid://b8aeqifyx2wfi" path="res://Glass.gdshader" id="39_27kt4"]
 [ext_resource type="AudioStream" uid="uid://dx0agug4im5mg" path="res://freesound_community-plastic-trash-can-98819.mp3" id="40_1pi8w"]
 [ext_resource type="AudioStream" uid="uid://bldortv6hwqtk" path="res://dragon-studio-pop-402322.mp3" id="40_dmbb2"]
 [ext_resource type="Script" uid="uid://bqea11hvk2yqk" path="res://Scripts/tile_select_flick.gd" id="40_napiy"]
@@ -142,122 +143,6 @@ font_size = 32
 font_size = 32
 
 [sub_resource type="GDScript" id="GDScript_r3d53"]
-script/source = "#
-# © 2024-present https://github.com/cengiz-pz
-#
-
-@tool
-@icon(\"icon.png\")
-extends Node
-
-const PLUGIN_SINGLETON_NAME: String = \"SharePlugin\"
-
-signal share_completed(activity_type: String)
-signal share_failed(error_message: String)
-signal share_canceled()
-
-const MIME_TYPE_TEXT: String = \"text/plain\"
-const MIME_TYPE_IMAGE: String = \"image/*\"
-
-const SIGNAL_NAME_SHARE_COMPLETED: String = \"share_completed\";
-const SIGNAL_NAME_SHARE_FAILED: String = \"share_failed\";
-const SIGNAL_NAME_SHARE_CANCELED: String = \"share_canceled\";
-
-@onready var _temp_image_path: String = OS.get_user_data_dir() + \"/tmp_share_img_path.png\"
-
-var _plugin_singleton: Object
-
-
-func _ready() -> void:
-	_update_plugin()
-
-
-func _notification(a_what: int) -> void:
-	if a_what == NOTIFICATION_APPLICATION_RESUMED:
-		_update_plugin()
-
-
-func _update_plugin() -> void:
-	if _plugin_singleton == null:
-		if Engine.has_singleton(PLUGIN_SINGLETON_NAME):
-			_plugin_singleton = Engine.get_singleton(PLUGIN_SINGLETON_NAME)
-			_connect_signals()
-		elif not OS.has_feature(\"editor_hint\"):
-			log_error(\"%s singleton not found!\" % PLUGIN_SINGLETON_NAME)
-
-
-func _connect_signals() -> void:
-	_plugin_singleton.connect(SIGNAL_NAME_SHARE_COMPLETED, _on_share_completed)
-	_plugin_singleton.connect(SIGNAL_NAME_SHARE_FAILED, _on_share_failed)
-	_plugin_singleton.connect(SIGNAL_NAME_SHARE_CANCELED, _on_share_canceled)
-
-
-func share_text(a_title: String, a_subject: String, a_content: String) -> void:
-	if _plugin_singleton != null:
-		_plugin_singleton.share(
-			SharedData.new()
-				.set_title(a_title)
-				.set_subject(a_subject)
-				.set_content(a_content)
-				.set_mime_type(MIME_TYPE_TEXT)
-				.get_raw_data()
-		)
-	else:
-		log_error(\"%s plugin not initialized\" % PLUGIN_SINGLETON_NAME)
-
-
-func share_image(a_path: String, a_title: String, a_subject: String, a_content: String) -> void:
-	share_file(a_path, MIME_TYPE_IMAGE, a_title, a_subject, a_content)
-
-
-func share_texture(a_texture: Texture2D, a_title: String, a_subject: String, a_content: String) -> void:
-	var __image: Image = a_texture.get_image()
-	__image.save_png(_temp_image_path)
-	share_file(_temp_image_path, MIME_TYPE_IMAGE, a_title, a_subject, a_content)
-
-
-func share_viewport(a_viewport: Viewport, a_title: String, a_subject: String, a_content: String, a_flip_y: bool = false) -> void:
-	var __image: Image = a_viewport.get_texture().get_image()
-	if a_flip_y:
-		__image.flip_y()
-	__image.save_png(_temp_image_path)
-	share_file(_temp_image_path, MIME_TYPE_IMAGE, a_title, a_subject, a_content)
-
-
-func share_file(a_path: String, a_mime_type: String, a_title: String, a_subject: String, a_content: String) -> void:
-	if _plugin_singleton != null:
-		_plugin_singleton.share(
-			SharedData.new()
-				.set_title(a_title)
-				.set_subject(a_subject)
-				.set_content(a_content)
-				.set_mime_type(a_mime_type)
-				.set_file_path(a_path)
-				.get_raw_data()
-		)
-	else:
-		log_error(\"%s plugin not initialized\" % PLUGIN_SINGLETON_NAME)
-
-
-func _on_share_completed(a_activity_type: String) -> void:
-	emit_signal(SIGNAL_NAME_SHARE_COMPLETED, a_activity_type)
-
-
-func _on_share_failed(a_error_message: String) -> void:
-	emit_signal(SIGNAL_NAME_SHARE_FAILED, a_error_message)
-
-
-func _on_share_canceled() -> void:
-	emit_signal(SIGNAL_NAME_SHARE_CANCELED)
-
-
-static func log_error(a_description: String) -> void:
-	push_error(a_description)
-
-
-static func log_info(a_description: String) -> void:
-	print_rich(\"[color=cyan]INFO: %s[/color]\" % a_description)
-"
 
 [sub_resource type="LabelSettings" id="LabelSettings_5lu7h"]
 font_size = 48
@@ -285,8 +170,19 @@ shadow_size = 15
 shadow_color = Color(0, 0, 0, 0.43137255)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nfgmo"]
-shader = ExtResource("10_nfgmo")
-shader_parameter/blur_amount = 4.00000019
+shader = ExtResource("39_27kt4")
+shader_parameter/blur = 3.5
+shader_parameter/warp_intensity = 0.4
+shader_parameter/strength_x = 12.0
+shader_parameter/strength_y = 12.0
+shader_parameter/offset_x = 0.0
+shader_parameter/offset_y = 0.0
+shader_parameter/corner_radius = 0.0
+shader_parameter/edge_smoothness = 1.0
+shader_parameter/tint = Color(0.95, 0.97, 1, 0.12)
+shader_parameter/edge_highlight = Color(1, 1, 1, 0.3)
+shader_parameter/edge_width = 1.5
+shader_parameter/chromatic_strength = 5.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dmbb2"]
 load_path = "res://.godot/imported/PauseButtonNoBG.png-32f21b1fe91d6d17fc4efbdf6b6c0456.ctex"
@@ -806,7 +702,6 @@ stretch_mode = 5
 script = ExtResource("8_5p5qg")
 
 [node name="EditorPauseMenu" type="Node2D" parent="CanvasLayer/PauseMenu/PauseEditorOptions" unique_id=1900256227]
-visible = false
 position = Vector2(-930, 0)
 
 [node name="EditorPauseSettingsPanel" type="Panel" parent="CanvasLayer/PauseMenu/PauseEditorOptions/EditorPauseMenu" unique_id=116617567]
@@ -989,7 +884,6 @@ script = ExtResource("1_b78su")
 
 [node name="OptionsMenu" type="Control" parent="CanvasLayer" unique_id=488756170]
 unique_name_in_owner = true
-visible = false
 z_index = 99
 layout_mode = 3
 anchors_preset = 15
@@ -1448,6 +1342,7 @@ mouse_behavior_recursive = 2
 color = Color(0.47058824, 0.47058824, 0.47058824, 1)
 
 [node name="ButtonHighlight" type="ColorRect" parent="CanvasLayer/ButtonBlur" unique_id=1592108156]
+visible = false
 z_index = 10
 layout_mode = 1
 anchors_preset = 15
@@ -1997,6 +1892,10 @@ z_index = -99
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -355.0
+offset_top = -179.0
+offset_right = 355.0
+offset_bottom = 179.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

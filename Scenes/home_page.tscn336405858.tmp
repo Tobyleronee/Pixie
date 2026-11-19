@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://bptobiae1wckq"]
+
+[ext_resource type="Texture2D" uid="uid://d3hcrw54n06ck" path="res://Assets/PlayButton.png" id="1_sc02a"]
+[ext_resource type="Texture2D" uid="uid://d3wrbinrx7i17" path="res://Assets/SunsetBackgroundPix.jpg" id="1_tjbaj"]
+[ext_resource type="Texture2D" uid="uid://baq0jqdkd2qku" path="res://Assets/NotAtAllStolenOnlineButton.png" id="3_4eu37"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Blur.gdshader" id="3_45kqk"]
+[ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/EditorButtonBetter.png" id="3_k3ry7"]
+[ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_xut5l"]
+[ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/PixieAssets/PixieLogoReducedKerning.png" id="5_6pc04"]
+[ext_resource type="Texture2D" uid="uid://dhnwluyatu58s" path="res://Assets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="10_45kqk"]
+[ext_resource type="Script" uid="uid://knob42qiui0j" path="res://Scenes/play.gd" id="10_w5jns"]
+[ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/DiscordThing.png" id="11_idhnx"]
+[ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Githubthing.png" id="12_0pryr"]
+[ext_resource type="Script" uid="uid://fn4bxim4qjvp" path="res://Scripts/discord_button.gd" id="12_734iq"]
+[ext_resource type="Texture2D" uid="uid://bk2m5x15qlv1o" path="res://Assets/YouTubeThing.png" id="13_6pc04"]
+[ext_resource type="Script" uid="uid://bdj8cf87fcf1e" path="res://Scripts/git_hub_backing.gd" id="13_734iq"]
+[ext_resource type="Script" uid="uid://fnry734esafr" path="res://Scripts/you_tube_button.gd" id="14_guvn3"]
+[ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="17_dxlao"]
+[ext_resource type="Script" uid="uid://bpm34n0rep4gw" path="res://Scripts/splash_label.gd" id="17_w5jns"]
+[ext_resource type="Script" uid="uid://qvnhlpybsaav" path="res://Scenes/accel_test.gd" id="18_fg10g"]
+
+[sub_resource type="Gradient" id="Gradient_45kqk"]
+offsets = PackedFloat32Array(0, 0.084980235, 0.756917, 1)
+colors = PackedColorArray(0.4666667, 0, 1, 0, 0.4666667, 0, 1, 1, 0.8613334, 0.74, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_id0my"]
+shader = ExtResource("3_45kqk")
+shader_parameter/blur_amount = 5.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_fg10g"]
+font_size = 48
+font_color = Color(1, 0.5254902, 1, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 0.54509807)
+
+[sub_resource type="Animation" id="Animation_nwp2f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/HomeButtons/Logo/SplashText/SplashLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ch6sb"]
+resource_name = "SplashTextLoop"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/HomeButtons/Logo/SplashText/SplashLabel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.25, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tp8vw"]
+_data = {
+&"RESET": SubResource("Animation_nwp2f"),
+&"SplashTextLoop": SubResource("Animation_ch6sb")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_734iq"]
+font_size = 32
+
+[node name="HomePage" type="Node2D" unique_id=1687297617]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=704128513]
+
+[node name="BackgroundImage" type="TextureRect" parent="CanvasLayer" unique_id=1528911658]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2732.0
+offset_top = -3440.0
+offset_right = 2732.0
+offset_bottom = 3440.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(2732, 3440)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_tjbaj")
+stretch_mode = 6
+
+[node name="BackgroundParticles" type="CPUParticles2D" parent="CanvasLayer/BackgroundImage" unique_id=1436363629]
+position = Vector2(2732, 3440)
+amount = 30
+texture = ExtResource("3_xut5l")
+lifetime = 19.12
+randomness = 1.0
+lifetime_randomness = 1.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(1080, 1920)
+spread = 94.47
+gravity = Vector2(0, 0)
+initial_velocity_max = 291.39
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+orbit_velocity_max = 0.01
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.1
+scale_amount_max = 3.0
+color = Color(1, 0.050000012, 0.47749984, 0.6)
+color_ramp = SubResource("Gradient_45kqk")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=376485177]
+material = SubResource("ShaderMaterial_id0my")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=93084481]
+propagate_maximum_size = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_bottom = 150.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="Options" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=1144972540 node_paths=PackedStringArray("Canvas")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_45kqk")
+script = ExtResource("17_dxlao")
+Options = true
+Canvas = NodePath("../..")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="HomeButtons" type="VBoxContainer" parent="CanvasLayer" unique_id=700844212]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -364.0
+offset_top = -120.0
+offset_right = 364.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/HomeButtons" unique_id=797450462]
+custom_minimum_size = Vector2(984, 308)
+layout_mode = 2
+texture = ExtResource("5_6pc04")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SplashText" type="Node" parent="CanvasLayer/HomeButtons/Logo" unique_id=1384284921]
+
+[node name="SplashLabel" type="Label" parent="CanvasLayer/HomeButtons/Logo/SplashText" unique_id=490685253]
+custom_minimum_size = Vector2(5, 0)
+anchors_preset = -1
+anchor_left = 0.526
+anchor_top = 0.437
+anchor_right = 0.526
+anchor_bottom = 0.437
+offset_left = -208.07999
+offset_top = -87.04004
+offset_right = 549.92
+offset_bottom = 204.95996
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.17453292
+pivot_offset = Vector2(379, 146)
+text = "This is a Splash Text!"
+label_settings = SubResource("LabelSettings_fg10g")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("17_w5jns")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/HomeButtons/Logo/SplashText" unique_id=28917931]
+root_node = NodePath("../../../../..")
+libraries/ = SubResource("AnimationLibrary_tp8vw")
+
+[node name="MenuButtons" type="HBoxContainer" parent="CanvasLayer/HomeButtons" unique_id=2053486185]
+layout_mode = 2
+alignment = 1
+
+[node name="Online" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=1958204894]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_4eu37")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+SceneToLoad = "res://online_landing.tscn"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Play" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=574557599]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("1_sc02a")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("10_w5jns")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="Editor" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=297861726]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_k3ry7")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+SceneToLoad = "res://Scenes/editor_levels.tscn"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="CornerSocials" type="HBoxContainer" parent="CanvasLayer" unique_id=1423616928]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_right = 320.0
+grow_vertical = 0
+
+[node name="YouTubeButton" type="TextureButton" parent="CanvasLayer/CornerSocials" unique_id=1469863378]
+custom_minimum_size = Vector2(96, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_6pc04")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("14_guvn3")
+
+[node name="GitHubButton" type="TextureButton" parent="CanvasLayer/CornerSocials" unique_id=2029125727]
+z_index = 1
+custom_minimum_size = Vector2(96, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_0pryr")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GitHubBacking" type="TextureRect" parent="CanvasLayer/CornerSocials/GitHubButton" unique_id=689835003]
+z_index = -1
+custom_minimum_size = Vector2(96, 88)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -48.0
+offset_right = 160.0
+offset_bottom = 146.0
+size_flags_stretch_ratio = 0.0
+offset_transform_scale = Vector2(1.19, 1.19)
+texture = ExtResource("3_xut5l")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("13_734iq")
+
+[node name="DiscordButton" type="TextureButton" parent="CanvasLayer/CornerSocials" unique_id=1461385387]
+custom_minimum_size = Vector2(96, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_idhnx")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_734iq")
+
+[node name="VersionLabel" type="Label" parent="CanvasLayer" unique_id=515740514]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.1.2"
+label_settings = SubResource("LabelSettings_734iq")
+horizontal_alignment = 2
+
+[node name="AccelTest" type="Node" parent="." unique_id=1810885974]
+script = ExtResource("18_fg10g")
+
+[connection signal="pressed" from="CanvasLayer/CornerSocials/YouTubeButton" to="CanvasLayer/CornerSocials/YouTubeButton" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/CornerSocials/GitHubButton" to="CanvasLayer/CornerSocials/GitHubButton/GitHubBacking" method="_on_git_hub_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/CornerSocials/DiscordButton" to="CanvasLayer/CornerSocials/DiscordButton" method="_on_pressed"]

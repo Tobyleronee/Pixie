@@ -1,0 +1,36 @@
+Changelog v0.1.2
+Additions:
+	- NEW TRACK EDITOR!
+		-> New "Tile Hotbar", where you can easily find and select tiles
+		-> New "Tile Properties" tab, where you can easily change the properties of tiles, rather than using sliders next to the tiles.
+		-> New Gameplay & Effects layers, to seperate effect & gameplay tiles
+		-> New and improved "track options" menu
+		-> New tags option
+		-> New row feature, takes priority over "updated row calculation"
+		-> New "Upload from YouTube" feature!
+		-> Track length now updates automatically based on the furthest tile from the start
+		-> Removed upwards scroll limits
+	- Added an options button to the created track browser
+	- Added two new audio options: Output device & Audio Delay
+	- Added "Disable Splash Text" & "Disable Background Particles" options
+	- Added new miscellaneous options
+	- Relocated the changelog from the editor to the options menu for ease of use
+	- Added tooltips to every option in the options menu.
+	- New snow particles to the main menu for the Christmas season
+	- New dark theme & custom theme support
+	- New popups for various actions such as loading music, handling errors, etc.
+Bug Fixes & Improvements:
+	- Added a back button to the work in progress online landing page.
+	- Removed arbitrary Y limitations which disallowed users from moving or selecting tiles at certain places.
+	- Fixed a crash when changing track names via the track browser
+	- Removed Firebase. This will be changed in the future
+	- An extensive amount of backend changes to improve file size & optimization
+	- Made buttons all extend the "ThemedTextureButton" class, such that they now all function essentially the same.
+	- Reworked track saving, they no longer saved based on ID.
+	- Updated the theme; the text of highlighted buttons and placeholder texts are now more visible
+	- Fixed Scroll Strength input displaying the FPS tooltip.
+	- Fixed particle flickering in the background of certain menus.
+	- Updated the background layer of various menus, such that they now instantiate from a scene and randomize their rotation.
+	- "Apply Changes" now refreshes the current scene
+	- Added a "Return Home" button to the loading scene as a fail safe in case an error occurs.
+	- Fixed option button item scale and updated their colors to match the theme.
