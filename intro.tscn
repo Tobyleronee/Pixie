@@ -3,21 +3,6 @@
 [sub_resource type="LabelSettings" id="LabelSettings_ayt76"]
 font_size = 64
 
-[sub_resource type="GDScript" id="GDScript_g4887"]
-script/source = "extends Label
-@onready var intro_text: Label = $\".\"
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	var tween := get_tree().create_tween()
-	tween.tween_property(intro_text, \"scale\", Vector2(2, 2), 2).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(intro_text, \"modulate\", Color(1.0, 1.0, 1.0, 0.0), 2).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(queue_free)
-	await get_tree().create_timer(2).timeout
-	get_tree().change_scene_to_file(\"res://Scenes/home_page.tscn\")
-"
-
 [node name="Intro" type="Node2D" unique_id=1944480578]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2058960728]
@@ -38,4 +23,3 @@ scale = Vector2(0.1, 0.1)
 pivot_offset = Vector2(176.5, 39.5)
 text = "Tobylerone"
 label_settings = SubResource("LabelSettings_ayt76")
-script = SubResource("GDScript_g4887")

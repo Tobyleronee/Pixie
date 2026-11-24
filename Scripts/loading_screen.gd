@@ -8,7 +8,8 @@ signal scene_loaded
 var scene_to_be_loaded = ""
 var Path = ""
 func LoadScene(PathToScene: String, Synchronous = false) -> void:
-	SceneHistory.append(get_tree().current_scene.scene_file_path)
+	if get_tree().current_scene.scene_file_path != "res://Scenes/boot_screen.tscn":
+		SceneHistory.append(get_tree().current_scene.scene_file_path)
 	print(SceneHistory)
 	if not Synchronous:
 		get_tree().change_scene_to_file("res://loading_screen.tscn")

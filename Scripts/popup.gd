@@ -8,11 +8,15 @@ extends Control
 @export var Content: String = "Content"
 
 
+func pop(TEXT: String, CONTENT: String, CANVAS: CanvasLayer):
+	var POPUP = load("res://popup.tscn").instantiate()
+	CANVAS.add_child(POPUP)
+	POPUP.ShowPopup(TEXT, CONTENT)
+	CANVAS.move_child(POPUP, 0)
 
-
-func _ready() -> void:
-	header.text = Header
-	content.text = Content
+func ShowPopup(TEXT: String, CONTENT: String):
+	header.text = TEXT
+	content.text = CONTENT
 	panel.scale = Vector2(0.2, 0.2)
 	var tween := get_tree().create_tween()
 	panel.modulate.a = 0
@@ -23,6 +27,7 @@ func _ready() -> void:
 	tween = get_tree().create_tween()
 	tween.tween_property(panel, "scale", Vector2(.1, .1), 1).set_trans(Tween.TRANS_QUART)
 	tween.parallel().tween_property(panel, "modulate:a", 0, 1).set_trans(Tween.TRANS_QUART)
+
 	#tween.parallel().tween_method(set_shader_value, 0, 2, 1).set_trans(Tween.TRANS_QUART)
 func set_shader_value(value: float):
 	blur.material.set_shader_parameter("blur_amount", value)

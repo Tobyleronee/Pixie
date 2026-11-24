@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://bywfpqiyvrt8o" path="res://Scripts/output_device_options.gd" id="6_sut4s"]
 [ext_resource type="Script" uid="uid://dpu6ehg03qtsc" path="res://Scripts/background_blur.gd" id="7_5a0sy"]
 [ext_resource type="Script" uid="uid://bdc7xwr2inqpu" path="res://Scenes/follow_sync_bar.gd" id="7_aag3x"]
-[ext_resource type="Script" uid="uid://d1q8bmexs7aw4" path="res://Scenes/scroll_strength.gd" id="7_g5vgl"]
+[ext_resource type="Script" uid="uid://d1q8bmexs7aw4" path="res://Scripts/scroll_strength.gd" id="7_g5vgl"]
 [ext_resource type="Script" uid="uid://evygff3g02pb" path="res://Scripts/updated_row_calculation.gd" id="7_hvj8k"]
 [ext_resource type="Script" uid="uid://d3n5cvdsjghic" path="res://Scripts/audio_delay.gd" id="7_o88n5"]
 [ext_resource type="Script" uid="uid://bp0bvxecvs11o" path="res://Scenes/smooth_drag.gd" id="7_qcivb"]

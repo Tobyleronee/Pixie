@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3thic317ik6g"
-path="res://.godot/imported/NoTracksYet.png-54cfdca32ee9efdf2584964ca77904c6.ctex"
+uid="uid://cv78usmrt8bc2"
+path="res://.godot/imported/PlayerBrowse.png-10d013c266e22598df9b2957c34e8f84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/NoTracksYet.png"
-dest_files=["res://.godot/imported/NoTracksYet.png-54cfdca32ee9efdf2584964ca77904c6.ctex"]
+source_file="res://Assets/PlayerBrowse.png"
+dest_files=["res://.godot/imported/PlayerBrowse.png-10d013c266e22598df9b2957c34e8f84.ctex"]
 
 [params]
 

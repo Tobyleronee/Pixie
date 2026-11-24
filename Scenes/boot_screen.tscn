@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://dm3afludol5i5" path="res://Scripts/boot_screen.gd" id="1_2jyem"]
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="1_fpji4"]
 [ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/PixieAssets/PixieLogoReducedKerning.png" id="2_2jyem"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_pouvy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yjtq3"]
+shader = ExtResource("3_pouvy")
+shader_parameter/blur_amount = 5.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_r7vyp"]
 font_size = 48
@@ -20,6 +25,17 @@ script = ExtResource("1_2jyem")
 layout_mode = 1
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="Blur" type="ColorRect" parent="." unique_id=59093512]
+material = SubResource("ShaderMaterial_yjtq3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1970743295]
 layout_mode = 1
@@ -46,6 +62,7 @@ stretch_mode = 5
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=1600403922]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+show_percentage = false
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=699190989]
 layout_mode = 2

@@ -13,31 +13,37 @@ class_name ThemedTextureButton
 @export var Options: bool
 ## When you press the back button, it'll load the last opened menu.
 @export var Back: bool
-## Required for options buttons.
+## Required for options buttons and popups.
 @export var Canvas: CanvasLayer
 ## If "Custom" is selected, this option will allow the user to open a link on button pressed.
 ## This is useful to remove the need for many custom scripts per button.
 @export var OpenLink: String
+@export_category("Popup")
+## Does this button show a popup when it's pressed?
+@export var ShowPopup: bool
+## Popup header
+@export var PopupText: String
+## Popup body
+@export var PopupBody: String
 var tween := Tween.new()
 
 func _ready() -> void:
 	self.mouse_entered.connect(_on_mouse_entered)
 	self.mouse_exited.connect(_on_mouse_exited)
-	
-	## Should avoid potential soft-locks.
-	if SceneToLoad != "" or Custom or Options:
-		self.pressed.connect(on_pressed)
-		
+	self.pressed.connect(on_pressed)
+
 func on_pressed():
 	if Options:
-		
 		var OptionsMenu = load("res://Scenes/options.tscn").instantiate()
 		Canvas.add_child(OptionsMenu)
 		print("Opening Options")
+	elif ShowPopup:
+		PopupGlobal.pop(PopupText, PopupBody, Canvas)
 	elif OpenLink:
 		OS.shell_open(OpenLink)
 	elif !Custom:
 		Load.LoadScene(self.SceneToLoad)
+
 
 
 func _notification(what: int) -> void:

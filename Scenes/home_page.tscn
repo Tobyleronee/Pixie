@@ -3,12 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="1_iowc7"]
 [ext_resource type="Texture2D" uid="uid://d3hcrw54n06ck" path="res://Assets/PlayButton.png" id="1_sc02a"]
 [ext_resource type="Texture2D" uid="uid://baq0jqdkd2qku" path="res://Assets/NotAtAllStolenOnlineButton.png" id="3_4eu37"]
-[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Blur.gdshader" id="3_45kqk"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_45kqk"]
 [ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/EditorButtonBetter.png" id="3_k3ry7"]
 [ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_xut5l"]
 [ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/PixieAssets/PixieLogoReducedKerning.png" id="5_6pc04"]
 [ext_resource type="Texture2D" uid="uid://dhnwluyatu58s" path="res://Assets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="10_45kqk"]
-[ext_resource type="Script" uid="uid://knob42qiui0j" path="res://Scenes/play.gd" id="10_w5jns"]
 [ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/DiscordThing.png" id="11_idhnx"]
 [ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Githubthing.png" id="12_0pryr"]
 [ext_resource type="Texture2D" uid="uid://bk2m5x15qlv1o" path="res://Assets/YouTubeThing.png" id="13_6pc04"]
@@ -172,13 +171,17 @@ script = ExtResource("17_dxlao")
 SceneToLoad = "res://online_landing.tscn"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
-[node name="Play" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=574557599]
+[node name="Play" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=574557599 node_paths=PackedStringArray("Canvas")]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 texture_normal = ExtResource("1_sc02a")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("10_w5jns")
+script = ExtResource("17_dxlao")
+Canvas = NodePath("../../..")
+ShowPopup = true
+PopupText = "Coming soon!"
+PopupBody = "Unfortunately, the play menu is not ready yet. Come back soon!"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
 [node name="Editor" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=297861726]
@@ -267,7 +270,8 @@ offset_left = -104.0
 offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "v0.1.2"
+text = "v0.1.2
+Tobylerone"
 label_settings = SubResource("LabelSettings_734iq")
 horizontal_alignment = 2
 

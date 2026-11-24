@@ -35,16 +35,15 @@ buses/default_bus_layout="uid://d2laofv0fsd72"
 LevelController="*uid://dr6mx3kn8dg7b"
 EditorOptionsGlobal="*uid://bykkxn7rr2oty"
 PlayButton="*uid://carvup2f4ru0q"
-EditorOptions="*uid://c8nq0mx8dx5ws"
 TileSnap="*uid://dxcn3rkhis8q3"
 SmoothDrag="*uid://cdpym7hkfa0a2"
-ButtonBlur="*uid://b5h1wdypogl02"
 SelectedTile="*uid://cflf0uyedllxl"
 TileSnapX="*uid://cf7jlh8t0qk0o"
-Alert="*uid://duopwd7q4yy40"
 Load="*uid://b5bhw1ie7q4kc"
 Trackcontroller="*uid://df1gf2m38weg7"
 YtDlp="*uid://dsfv1ee2m4mld"
+MenuMusic="*uid://b0fxgdusknijm"
+PopupGlobal="*uid://okxl21vx1qmf"
 
 [display]
 
@@ -68,7 +67,9 @@ folder_colors={
 "res://Music/": "yellow",
 "res://Resources/": "green",
 "res://Scenes/": "teal",
-"res://Scripts/": "blue"
+"res://Scripts/": "blue",
+"res://Shaders/": "gray",
+"res://Themes/": "purple"
 }
 
 [gui]

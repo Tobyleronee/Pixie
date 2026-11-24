@@ -25,19 +25,10 @@ func _on_pressed() -> void:
 		await download.download_completed
 		print("Download completed !")
 		panel.hide()
-		var popup = preload("uid://c1mubqt6kcegi")
-		var hi = popup.instantiate()
-		hi.Header = "Video Downloaded!"
-		hi.Content = "The video has successfully been downloaded."
-		canvas_layer.add_child(hi)
-		canvas_layer.move_child(hi, 0)
+		PopupGlobal.pop("Video Downloaded!", "The video has successfully been downloaded.", canvas_layer)
 	else:
-		var popup = preload("uid://c1mubqt6kcegi")
-		var hi = popup.instantiate()
-		hi.Header = "Invalid Link!"
-		hi.Content = "That link won't work! If this is an error, contact support."
-		canvas_layer.add_child(hi)
-		canvas_layer.move_child(hi, 0)
+		PopupGlobal.pop("Invalid Link!", "That link won't work! If you believe this is incorrect, please report the issue on GitHub.", canvas_layer)
+
 
 
 func _on_cancel_button_pressed() -> void:

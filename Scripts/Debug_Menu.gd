@@ -8,8 +8,8 @@ func _process(delta: float) -> void:
 	Mouse Position: " + str(get_global_mouse_position()) + "\n
 	Current Scene: " + str(get_tree().current_scene.name) + "\n
 	Delta: " + str(delta) + "\n
-	OS: " + OS.get_name()
-
+	OS: " + OS.get_name() + "\n
+	Scene History: " + str(Load.SceneHistory)
 
 func _on_debug_menu_close_requested() -> void:
 	debug_menu.queue_free()

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw81x0bj1b0lw"]
 
-[ext_resource type="Script" uid="uid://k5nyf60s370m" path="res://scripts/Debug_Menu.gd" id="1_842g3"]
-[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="1_eafuu"]
+[ext_resource type="Script" uid="uid://k5nyf60s370m" path="res://Scripts/Debug_Menu.gd" id="1_842g3"]
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://Themes/BaseTheme.tres" id="1_eafuu"]
 
 [node name="DebugMenu" type="Window" unique_id=130426632]
 oversampling_override = 1.0

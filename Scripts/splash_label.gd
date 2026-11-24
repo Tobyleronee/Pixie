@@ -5,6 +5,7 @@ extends Label
 
 var SplashList = []
 func _ready() -> void:
+	MenuMusic.play_music()
 	if randi_range(1, 50) == 1:
 		logo.texture = preload("uid://b6oab6ehlosg")
 	var time = Time.get_datetime_dict_from_system()

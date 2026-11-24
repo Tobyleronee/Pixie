@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c1mubqt6kcegi"]
 
-[ext_resource type="Script" uid="uid://okxl21vx1qmf" path="res://popup.gd" id="1_6nc67"]
-[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://BaseTheme.tres" id="2_87bur"]
-[ext_resource type="Shader" uid="uid://b8aeqifyx2wfi" path="res://Glass.gdshader" id="3_6nc67"]
+[ext_resource type="Script" uid="uid://okxl21vx1qmf" path="res://Scripts/popup.gd" id="1_kksav"]
+[ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://Themes/BaseTheme.tres" id="2_vjsy5"]
+[ext_resource type="Shader" uid="uid://b8aeqifyx2wfi" path="res://Shaders/Glass.gdshader" id="3_fx8xh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2eskn"]
-shader = ExtResource("3_6nc67")
+shader = ExtResource("3_fx8xh")
 shader_parameter/blur = 3.5
 shader_parameter/warp_intensity = 0.4
 shader_parameter/strength_x = 12.0
@@ -37,7 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_6nc67")
+script = ExtResource("1_kksav")
 
 [node name="Panel" type="Panel" parent="." unique_id=2139449019]
 self_modulate = Color(1, 1, 1, 0)
@@ -54,7 +54,7 @@ offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme = ExtResource("2_87bur")
+theme = ExtResource("2_vjsy5")
 
 [node name="Blur" type="ColorRect" parent="Panel" unique_id=1419435400]
 material = SubResource("ShaderMaterial_2eskn")
