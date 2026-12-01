@@ -63,6 +63,7 @@ enabled=PackedStringArray("res://addons/godot-yt-dlp/plugin.cfg")
 
 folder_colors={
 "res://Assets/": "red",
+"res://Assets/TextFiles/": "gray",
 "res://Lilita_One,Montserrat/": "orange",
 "res://Music/": "yellow",
 "res://Resources/": "green",

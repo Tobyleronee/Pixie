@@ -9,7 +9,7 @@ extends Control
 
 
 func pop(TEXT: String, CONTENT: String, CANVAS: CanvasLayer):
-	var POPUP = load("res://popup.tscn").instantiate()
+	var POPUP = load("res://Scenes/popup.tscn").instantiate()
 	CANVAS.add_child(POPUP)
 	POPUP.ShowPopup(TEXT, CONTENT)
 	CANVAS.move_child(POPUP, 0)

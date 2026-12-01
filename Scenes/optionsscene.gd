@@ -3,6 +3,8 @@ extends Control
 ### on a per-button basis. Cheers
 @onready var changelog: Panel = %Changelog
 @export var TotalOptions: int = 23
+@export var Pages = [%GlobalOptionsPanel, %KeybindOptionsPanel]
+@export var Page: int = 0
 func SaveToOptions(Category: String, Option: String, Value):
 	var Options = ConfigFile.new()
 	var err = Options.load("user://options.cfg")
@@ -118,3 +120,29 @@ func _on_hide_pressed() -> void:
 
 func _on_credits_pressed() -> void:
 	%Credits.show()
+
+func _switch_page(amount: int) -> void:
+	get_node(self.Pages[self.Page]).hide()
+	if self.Page < self.Pages.size():
+		self.Page += 1
+	elif self.Page < 0:
+		self.Page = self.Pages.size()
+	else:
+		self.Page = 0
+	get_node(self.Pages[self.Page]).show()
+	
+
+func _on_right_tab_pressed() -> void:
+	_switch_page(1)
+
+func _on_left_tab_pressed() -> void:
+	_switch_page(-1)
+
+
+func _on_tos_pressed() -> void:
+	%TermsOfService.show()
+	
+
+
+func _on_tos_hide_pressed() -> void:
+	%TermsOfService.hide()

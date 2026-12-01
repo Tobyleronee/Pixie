@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b6bhusc2w1uvx"]
 
-[ext_resource type="Script" uid="uid://dsojehx0o68nw" path="res://Scripts/texture_button.gd" id="1_xsjyq"]
 [ext_resource type="AudioStream" uid="uid://cexhjkvd4obll" path="res://Assets/Button.mp3" id="3_4kj4d"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rvq8p"]
@@ -134,7 +133,6 @@ action_mode = 0
 texture_normal = SubResource("CompressedTexture2D_rvq8p")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("1_xsjyq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=243233303]
 root_node = NodePath("../AudioStreamPlayer2D")

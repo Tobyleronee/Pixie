@@ -12,7 +12,7 @@ func LoadScene(PathToScene: String, Synchronous = false) -> void:
 		SceneHistory.append(get_tree().current_scene.scene_file_path)
 	print(SceneHistory)
 	if not Synchronous:
-		get_tree().change_scene_to_file("res://loading_screen.tscn")
+		get_tree().change_scene_to_file("res://Scenes/loading_screen.tscn")
 	Path = PathToScene
 	time_elapsed = Time.get_ticks_msec()
 	ResourceLoader.load_threaded_request(Path)

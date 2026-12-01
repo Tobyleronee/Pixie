@@ -19,6 +19,7 @@ Additions:
 	- New snow particles to the main menu for the Christmas season
 	- New dark theme & custom theme support
 	- New popups for various actions such as loading music, handling errors, etc.
+	- New menu music! Pixie pulls from the user://music folder and shuffles them when browsing.
 Bug Fixes & Improvements:
 	- Added a back button to the work in progress online landing page.
 	- Removed arbitrary Y limitations which disallowed users from moving or selecting tiles at certain places.

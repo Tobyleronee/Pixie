@@ -9,7 +9,7 @@ func _on_pressed() -> void:
 		print("Reset LevelData & SavedLevelData")
 		Load.LoadScene("res://Scenes/editor.tscn")
 	else:
-		Load.LoadScene("res://track_editor.tscn")
+		Load.LoadScene("res://Scenes/track_editor.tscn")
 @onready var editor: TextureButton = $"."
 
 var tween := Tween.new()

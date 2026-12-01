@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://djbbhi7uek2fo"]
+
+[ext_resource type="Script" uid="uid://cdmvjeyt53tkd" path="res://Scripts/track_editor_options.gd" id="1_eosa3"]
+[ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="1_wakjd"]
+[ext_resource type="Texture2D" uid="uid://cfqdh3ei7bb5h" path="res://Assets/PixieAssets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="2_eosa3"]
+[ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="3_lyuxr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7vyp"]
+shader = ExtResource("1_wakjd")
+shader_parameter/blur_amount = 1.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_r7vyp"]
+font_size = 98
+
+[node name="TrackEditorOptions" type="Control" unique_id=1968599652]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eosa3")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=64775375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8901961)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1245902591]
+material = SubResource("ShaderMaterial_r7vyp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1824532733]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -461.0
+offset_top = -840.0
+offset_right = 461.0
+offset_bottom = 840.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1766209989]
+layout_mode = 2
+text = "Options"
+label_settings = SubResource("LabelSettings_r7vyp")
+horizontal_alignment = 1
+
+[node name="Return" type="Button" parent="VBoxContainer" unique_id=1428815865]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Return"
+
+[node name="Playtest" type="Button" parent="VBoxContainer" unique_id=15704760]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Playtest"
+
+[node name="Save" type="Button" parent="VBoxContainer" unique_id=1782452070]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Save"
+
+[node name="SaveAndQuit" type="Button" parent="VBoxContainer" unique_id=1089065544]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Save and Quit"
+
+[node name="QuitWithoutSaving" type="Button" parent="VBoxContainer" unique_id=1240232174]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit Without Saving"
+
+[node name="DebugSoftSave" type="Button" parent="VBoxContainer" unique_id=1353262738]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Soft Save..."
+
+[node name="Reset" type="Button" parent="VBoxContainer" unique_id=394625410]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Reset"
+
+[node name="ThemedTextureButton" type="TextureButton" parent="." unique_id=1499109857 node_paths=PackedStringArray("Canvas")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("2_eosa3")
+script = ExtResource("3_lyuxr")
+Options = true
+Canvas = NodePath("../CanvasLayer")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=179323154]
+
+[connection signal="pressed" from="VBoxContainer/Return" to="." method="_on_return_pressed"]

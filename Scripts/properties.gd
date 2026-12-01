@@ -6,12 +6,15 @@ extends Control
 @onready var v_pos: LineEdit = $PropertiesHbox/VPos
 @onready var hpos: LineEdit = $PropertiesHbox/Hpos
 @onready var properties_hbox: HBoxContainer = $PropertiesHbox
+@onready var Get: Button = $PropertiesHbox/GET
 
 func _ready() -> void:
 	Trackcontroller.TS.connect(_on_track_editor_ts)
 	_rotation.text_changed.connect(_set_rotation)
 	v_pos.text_changed.connect(_set_pos)
 	hpos.text_changed.connect(_set_pos)
+	Get.pressed.connect(_on_get)
+
 func _on_track_editor_ts() -> void:
 	if not Trackcontroller.SelectedTile == null:
 		tile_scale.text = str(Trackcontroller._selected_tile.Scale.x)
@@ -26,7 +29,7 @@ func _on_track_editor_ts() -> void:
 
 func _set_rotation(val: float):
 	print("Changed Rotation...")
-	Trackcontroller.SelectedTile.rotation = float(_rotation.text)
+	Trackcontroller.SelectedTile.Rotation = _rotation.text
 	Trackcontroller.SelectedTile.UpdateVars()
 
 func _set_pos(val: float):
@@ -54,3 +57,8 @@ func _input(event: InputEvent) -> void:
 func _on_back_pressed() -> void:
 	hide()
 	bar_hbox.show()
+	
+
+func _on_get() -> void:
+	print(Trackcontroller._selected_tile.GetTile())
+	

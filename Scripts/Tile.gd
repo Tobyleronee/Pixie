@@ -17,7 +17,7 @@ class_name Tile
 @export var ID: int ## For selecting logic, may be used later.
 @export var Position: Vector2
 @export var Scale: Vector2 ## If applicable
-@export var Rotation: float
+@export var Rotation: String
 @export var CustomProperties: Dictionary
 
 
@@ -39,12 +39,25 @@ var path = "user://level.json"
 var data = LevelController.DefaultLevelData
 
 
+
+func GetTile():
+	var VarArray = []
+	VarArray.append(self.ID)
+	VarArray.append(self.Position.x)
+	VarArray.append(self.Position.y)
+	VarArray.append(self.Rotation)
+	VarArray.append(self.Scale.x) ## X & Y are always* the same
+	if self.CustomProperties:
+		for item in self.CustomProperties:
+			VarArray.append(item)
+	return VarArray
+
 func UpdateVars():
 	## Can be called outside of this script, can particularly be useful in
 	## saving tracks, or to check precision.
 	self.Position = global_position
 	self.Scale = scale
-	self.Rotation = rotation_degrees
+	#self.Rotation = str(rotation_degrees)
 	self.ID = Trackcontroller.TotalTiles
 	self.Offset = size.x*self.scale.x/2
 
@@ -52,6 +65,10 @@ func UpdateVars():
 func _process(delta: float) -> void:
 	if dragging == true:
 		global_position = get_global_mouse_position() - offset
+	if "+" in self.Rotation:
+		rotation_degrees += float(self.Rotation) * delta
+	elif "-" in self.Rotation:
+		rotation_degrees -= float(self.Rotation) * delta
 
 func closest(my_number:int, my_array:Array)->int:
 	# Initialize

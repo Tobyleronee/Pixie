@@ -59,7 +59,7 @@ func _input(event: InputEvent) -> void:
 func _on_mouse_entered() -> void:
 	tween.kill()
 	var tween := get_tree().create_tween()
-	tween.tween_property(self, "scale", Vector2(1.1, 1.1), .25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2(1.05, 1.05), .25).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_OUT)
 
 func _on_mouse_exited() -> void:
 	tween.kill()
