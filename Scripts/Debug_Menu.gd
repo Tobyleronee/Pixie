@@ -9,7 +9,9 @@ func _process(delta: float) -> void:
 	Current Scene: " + str(get_tree().current_scene.name) + "\n
 	Delta: " + str(delta) + "\n
 	OS: " + OS.get_name() + "\n
-	Scene History: " + str(Load.SceneHistory)
+	Scene History: " + str(Load.SceneHistory) + "\n
+	MUSIC QUEUE: " + str(MenuMusic.QUEUE) + "\n
+	Is Playing:" + str(MenuMusic.IS_PLAYING)
 
 func _on_debug_menu_close_requested() -> void:
 	debug_menu.queue_free()

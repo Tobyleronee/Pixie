@@ -3,6 +3,11 @@ class_name ThemedTextureButton
 
 ## Used only to load a scene on button press. 
 @export var SceneToLoad: String
+## Overlays the SceneToLoad variable on top of the already existing scene.
+## Used in scenarios in which you do not want to switch scenes, but wish
+## to show something useful. E.G: "res://Scenes/music_controller.tscn". 
+## Requires the Canvas variable in order to work properly.
+@export var OverlaySceneToLoad: bool = false
 ## The "Custom" bool overrides the SceneToLoad variable. This
 ## is used for buttons that have a custom script (E.G: the
 ## track delete button)
@@ -31,6 +36,17 @@ func _ready() -> void:
 	self.mouse_entered.connect(_on_mouse_entered)
 	self.mouse_exited.connect(_on_mouse_exited)
 	self.pressed.connect(on_pressed)
+	self.button_down.connect(on_button_down)
+	self.button_up.connect(on_button_up)
+
+func on_button_down():
+	tween.kill()
+	var tween := get_tree().create_tween()
+	tween.tween_property(self, "scale", Vector2(0.95, 0.95), 0.2).set_trans(Tween.TRANS_SPRING)
+func on_button_up():
+	tween.kill()
+	var tween := get_tree().create_tween()
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.2).set_trans(Tween.TRANS_SPRING)
 
 func on_pressed():
 	if Options:
@@ -38,14 +54,22 @@ func on_pressed():
 		Canvas.add_child(OptionsMenu)
 		print("Opening Options")
 	elif ShowPopup:
-		PopupGlobal.pop(PopupText, PopupBody, Canvas)
+		if Canvas:
+			PopupGlobal.pop(PopupText, PopupBody, Canvas)
+		else:
+			print("Canvas cannot be left blank.")
 	elif OpenLink:
 		OS.shell_open(OpenLink)
 	elif !Custom:
-		Load.LoadScene(self.SceneToLoad)
-
-
-
+		if self.SceneToLoad:
+			if !OverlaySceneToLoad:
+				Load.LoadScene(self.SceneToLoad)
+			else:
+				var TODISPLAY = load(self.SceneToLoad).instantiate()
+				Canvas.add_child(TODISPLAY)
+		else:
+			print("Can't load an empty scene!")
+	
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		Load.Back()

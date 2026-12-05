@@ -20,7 +20,7 @@ client_secret=""
 config/name="Pixie"
 config/description="A work in progress mobile game titled \"Pixie\". Inspired by Piano Tiles, this rhythm game will feature elements similar to those of other rhythm games, such as an editor, texture packs, and more!"
 config/version="0.1.1b"
-run/main_scene="uid://bohneq4cqj482"
+run/main_scene="uid://bptobiae1wckq"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.19946826, 0.051528104, 0.29403222, 1)
 boot_splash/show_image=false
@@ -44,6 +44,7 @@ Trackcontroller="*uid://df1gf2m38weg7"
 YtDlp="*uid://dsfv1ee2m4mld"
 MenuMusic="*uid://b0fxgdusknijm"
 PopupGlobal="*uid://okxl21vx1qmf"
+Supabase="*uid://c2jxnerkxxn7h"
 
 [display]
 
@@ -57,7 +58,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-yt-dlp/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot-yt-dlp/plugin.cfg", "res://addons/supabase/plugin.cfg")
 
 [file_customization]
 

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bk8jl75v2s414"]
+
+[ext_resource type="Script" uid="uid://cdm0a7ksw3f04" path="res://Scripts/music_controller.gd" id="1_7bf0p"]
+[ext_resource type="Script" uid="uid://ux56i1yd4sfu" path="res://Scripts/ThemedButton.gd" id="1_o7k1f"]
+[ext_resource type="Script" uid="uid://dj8pnicpd1h06" path="res://Scripts/qi_1.gd" id="2_h107r"]
+
+[sub_resource type="Gradient" id="Gradient_sew5x"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_00t7n"]
+gradient = SubResource("Gradient_sew5x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_r7vyp"]
+font_size = 128
+
+[node name="MusicController" type="Control" unique_id=145392327]
+z_index = 15
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_7bf0p")
+
+[node name="Highlight" type="TextureRect" parent="." unique_id=321055929]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 456.0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_00t7n")
+
+[node name="Header" type="Label" parent="." unique_id=1107960428]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 19.0
+text = "Music Queue"
+label_settings = SubResource("LabelSettings_r7vyp")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=828183760]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 152.0
+offset_right = 1032.0
+grow_vertical = 2
+vertical_scroll_mode = 3
+
+[node name="VBOX" type="VBoxContainer" parent="ScrollContainer" unique_id=2014400361]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="QI1" type="Button" parent="ScrollContainer/VBOX" unique_id=1388058025]
+visible = false
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 64
+toggle_mode = true
+text = "QUEUE ITEM 1"
+alignment = 0
+autowrap_trim_flags = 192
+script = ExtResource("2_h107r")
+Custom = true
+metadata/_custom_type_script = "uid://ux56i1yd4sfu"
+
+[node name="Close" type="Button" parent="." unique_id=981678882]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -68.0
+offset_right = 424.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Close"
+script = ExtResource("1_o7k1f")
+metadata/_custom_type_script = "uid://ux56i1yd4sfu"
+
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]

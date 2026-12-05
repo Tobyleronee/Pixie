@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d3wrbinrx7i17" path="res://Assets/SunsetBackgroundPix.jpg" id="1_0nqt1"]
 [ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://Themes/BaseTheme.tres" id="1_bnybr"]
-[ext_resource type="Script" uid="uid://cf8jes8m7aaqt" path="res://Scenes/player_auth.gd" id="1_pjlkt"]
+[ext_resource type="Script" uid="uid://b4jnrsnwvxsbx" path="res://Scripts/player_auth.gd" id="1_pjlkt"]
 [ext_resource type="Script" uid="uid://dkuv86bnluat5" path="res://Scripts/texture_rect_2.gd" id="2_pjlkt"]
 [ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_vxbxk"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="4_ut10i"]

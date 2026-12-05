@@ -7,11 +7,15 @@
 [ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/EditorButtonBetter.png" id="3_k3ry7"]
 [ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/LiterallyAFuckingCircle.png" id="3_xut5l"]
 [ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/PixieAssets/PixieLogoReducedKerning.png" id="5_6pc04"]
+[ext_resource type="Texture2D" uid="uid://cmgjbuyxbdsl1" path="res://Assets/PixMusicNote.png" id="5_fg10g"]
 [ext_resource type="Texture2D" uid="uid://dhnwluyatu58s" path="res://Assets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="10_45kqk"]
 [ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/DiscordThing.png" id="11_idhnx"]
 [ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Githubthing.png" id="12_0pryr"]
 [ext_resource type="Texture2D" uid="uid://bk2m5x15qlv1o" path="res://Assets/YouTubeThing.png" id="13_6pc04"]
+[ext_resource type="Texture2D" uid="uid://cxo0h5xw46b2j" path="res://Assets/MenuCardspng_2.png" id="14_w5jns"]
 [ext_resource type="Script" uid="uid://cko1hsxcs5wrp" path="res://Scripts/theme_controller.gd" id="15_cdtpw"]
+[ext_resource type="Texture2D" uid="uid://crkc36c3jqlpn" path="res://Assets/MenuCardspng_1.png" id="15_fg10g"]
+[ext_resource type="Texture2D" uid="uid://bgsi0xak0lrui" path="res://Assets/MenuCardspng_3.png" id="16_nwp2f"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="17_dxlao"]
 [ext_resource type="Script" uid="uid://bpm34n0rep4gw" path="res://Scripts/splash_label.gd" id="17_w5jns"]
 
@@ -98,6 +102,19 @@ offset_bottom = 150.0
 grow_horizontal = 0
 alignment = 2
 
+[node name="MusicControl" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=2132460116 node_paths=PackedStringArray("Canvas")]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_fg10g")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+SceneToLoad = "res://music_controller.tscn"
+OverlaySceneToLoad = true
+Canvas = NodePath("../..")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
 [node name="Options" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=1144972540 node_paths=PackedStringArray("Canvas")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -122,7 +139,7 @@ grow_vertical = 2
 alignment = 1
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/HomeButtons" unique_id=797450462]
-custom_minimum_size = Vector2(984, 308)
+custom_minimum_size = Vector2(1000, 350)
 layout_mode = 2
 texture = ExtResource("5_6pc04")
 expand_mode = 1
@@ -137,10 +154,10 @@ anchor_left = 0.526
 anchor_top = 0.437
 anchor_right = 0.526
 anchor_bottom = 0.437
-offset_left = -208.07999
-offset_top = -87.04004
+offset_left = -208.08002
+offset_top = 32.960022
 offset_right = 549.92
-offset_bottom = 204.95996
+offset_bottom = 324.95996
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.17453292
@@ -157,6 +174,7 @@ root_node = NodePath("../../../../..")
 libraries/ = SubResource("AnimationLibrary_tp8vw")
 
 [node name="MenuButtons" type="HBoxContainer" parent="CanvasLayer/HomeButtons" unique_id=2053486185]
+visible = false
 layout_mode = 2
 alignment = 1
 
@@ -266,8 +284,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -104.0
-offset_top = -40.0
+offset_left = -168.0
+offset_top = -95.0
+offset_right = -16.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "v0.1.2
@@ -287,6 +307,62 @@ gravity = Vector2(50, 100)
 scale_amount_min = 0.1
 scale_amount_max = 0.2
 color_ramp = SubResource("Gradient_r7vyp")
+
+[node name="NewMenuButtons" type="HBoxContainer" parent="CanvasLayer" unique_id=307465371]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -96.0
+offset_right = 328.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ThemedTextureButton2" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=502421093]
+custom_minimum_size = Vector2(400, 550)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(150, 0)
+offset_transform_rotation = -0.2617994
+offset_transform_pivot_ratio = Vector2(1, 1)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("14_w5jns")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="ThemedTextureButton" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=1662233388 node_paths=PackedStringArray("Canvas")]
+z_index = 1
+custom_minimum_size = Vector2(500, 750)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_fg10g")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+Canvas = NodePath("../..")
+ShowPopup = true
+PopupText = "Warning"
+PopupBody = "The play menu is currently unfinished. Come back later!"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="ThemedTextureButton3" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=572060863]
+custom_minimum_size = Vector2(400, 550)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-150, 0)
+offset_transform_rotation = 0.2617994
+offset_transform_pivot_ratio = Vector2(0, 1)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_nwp2f")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("17_dxlao")
+SceneToLoad = "res://Scenes/editor_levels.tscn"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
 [node name="ThemeController" type="Node" parent="." unique_id=1942505377]
 script = ExtResource("15_cdtpw")
