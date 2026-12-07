@@ -10,4 +10,4 @@ func _ready() -> void:
 	if Options.get_value("Global", "DisableBGParticles"):
 		$BackgroundParticles.queue_free()
 	if Options.get_value("Global", "DarkTheme"):
-		texture = load("res://Assets/darkPurblePackground.jpg")
+		texture = load("res://Assets/Textures/darkPurblePackground.jpg")

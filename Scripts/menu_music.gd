@@ -49,3 +49,10 @@ func skip():
 func _on_finished() -> void:
 	MenuMusic.IS_PLAYING = false
 	play_music()
+	
+func Fade(val: float):
+	if MenuMusic.IS_PLAYING:
+		print("Fading Audio")
+		var tween = get_tree().create_tween()
+		tween.tween_property(MenuMusic, "volume_linear", val, 1).set_ease(Tween.EASE_OUT)
+		

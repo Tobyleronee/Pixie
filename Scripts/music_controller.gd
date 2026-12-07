@@ -13,8 +13,9 @@ func on_set():
 	for item in MenuMusic.QUEUE:
 		var Q: ThemedButton = $ScrollContainer/VBOX/QI1
 		var DUPE = Q.duplicate()
-		DUPE.text = item.remove_chars(".mp3") 
+		DUPE.text = item.replace(".mp3", "")
 		DUPE.show()
+		
 		DUPE.ID = cursor
 		if cursor == 0:
 			DUPE.button_pressed = true
@@ -26,6 +27,10 @@ func on_set():
 
 func _on_close_pressed() -> void:
 	queue_free()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Escape"):
+		queue_free()
 
 func on_song_toggle(NODE):
 	MenuMusic.IS_PLAYING = false

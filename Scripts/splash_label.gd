@@ -19,7 +19,7 @@ func _ready() -> void:
 		hide()
 	else:
 		animation_player.play("SplashTextLoop")
-		var SplashFile = FileAccess.open("res://Assets/SplashTexts.txt", FileAccess.READ)
+		var SplashFile = FileAccess.open("res://Assets/TextFiles/SplashTexts.txt", FileAccess.READ)
 
 		while not SplashFile.eof_reached():
 			var line = SplashFile.get_line()

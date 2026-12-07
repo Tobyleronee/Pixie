@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://deksvknoo3q7i"]
 
-[ext_resource type="Script" uid="uid://dc4iqw3xtwgg8" path="res://Scenes/editortile.gd" id="1_vjwaa"]
-[ext_resource type="Texture2D" uid="uid://docxkiwnqflhl" path="res://Assets/SliderTile.png" id="2_iial3"]
+[ext_resource type="Script" path="res://Scenes/editortile.gd" id="1_vjwaa"]
+[ext_resource type="Texture2D" uid="uid://docxkiwnqflhl" path="res://Assets/Tiles/SliderTile.png" id="2_iial3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rvq8p"]
 load_path = "res://.godot/imported/TileNoBG.png-8c3f2f8526705dfc32b89ae162ec77f1.ctex"

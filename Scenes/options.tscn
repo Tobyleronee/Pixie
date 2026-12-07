@@ -20,8 +20,12 @@
 [ext_resource type="Script" uid="uid://bca6becyjn3bi" path="res://Scripts/parental_button.gd" id="16_r103k"]
 [ext_resource type="Script" uid="uid://jsw6nijufmwm" path="res://Scripts/changelog.gd" id="19_mgjjt"]
 [ext_resource type="Script" uid="uid://0vyv0gjurekm" path="res://Scripts/checkfor_updates.gd" id="19_ywsft"]
-[ext_resource type="Texture2D" uid="uid://prck88gg7ne5" path="res://Assets/Arrow.png" id="21_ojj2c"]
+[ext_resource type="Texture2D" uid="uid://bk2m5x15qlv1o" path="res://Assets/Textures/YouTubeThing.png" id="21_j18tl"]
+[ext_resource type="Texture2D" uid="uid://prck88gg7ne5" path="res://Assets/Textures/Arrow.png" id="21_ojj2c"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="22_wxr1c"]
+[ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/Textures/DiscordThing.png" id="23_gc10f"]
+[ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Textures/Githubthing.png" id="24_7kgqc"]
+[ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/Misc/LiterallyAFuckingCircle.png" id="25_hmxnl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qcivb"]
 font_size = 128
@@ -578,6 +582,66 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
 text = "Terms of Service"
 
+[node name="CornerSocials" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=267875735]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OpenYouTube" type="TextureButton" parent="GlobalOptionsPanel/OptionsVBox/CornerSocials" unique_id=338508425]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("21_j18tl")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("22_wxr1c")
+Custom = true
+OpenLink = "https://www.youtube.com/channel/UChh3cazYU_LX1bbDS7rpsJQ"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="OpenDiscord" type="TextureButton" parent="GlobalOptionsPanel/OptionsVBox/CornerSocials" unique_id=1344360466]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("23_gc10f")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("22_wxr1c")
+Custom = true
+OpenLink = "https://discord.gg/gF7gEj2BrH"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="OpenGithub" type="TextureButton" parent="GlobalOptionsPanel/OptionsVBox/CornerSocials" unique_id=536635934]
+z_index = 2
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("24_7kgqc")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("22_wxr1c")
+Custom = true
+OpenLink = "https://github.com/Rayyvven/Pixie"
+metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[node name="TextureRect" type="TextureRect" parent="GlobalOptionsPanel/OptionsVBox/CornerSocials/OpenGithub" unique_id=2007407492]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("25_hmxnl")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="HBoxContainer" type="HBoxContainer" parent="GlobalOptionsPanel" unique_id=1535303706]
 layout_mode = 1
 anchors_preset = 7
@@ -612,6 +676,7 @@ text = "Reset to Default"
 [node name="Changelog" type="Panel" parent="GlobalOptionsPanel" unique_id=1509071104]
 unique_name_in_owner = true
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -621,6 +686,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mgjjt")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GlobalOptionsPanel/Changelog" unique_id=1041390569]
+z_index = 5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -632,12 +698,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Header" type="Label" parent="GlobalOptionsPanel/Changelog/VBoxContainer" unique_id=2115787591]
+z_index = 5
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Changelog"
 label_settings = SubResource("LabelSettings_qcivb")
 
 [node name="ChangelogText" type="RichTextLabel" parent="GlobalOptionsPanel/Changelog/VBoxContainer" unique_id=899281914]
+z_index = 5
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
@@ -647,6 +715,7 @@ text = "This will display the changelog."
 selection_enabled = true
 
 [node name="Hide" type="Button" parent="GlobalOptionsPanel/Changelog/VBoxContainer" unique_id=1554496102]
+z_index = 5
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -656,6 +725,7 @@ text = "Hide"
 [node name="Credits" type="Panel" parent="GlobalOptionsPanel" unique_id=1703439151]
 unique_name_in_owner = true
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -19,14 +19,19 @@ func _on_track_editor_ts() -> void:
 	if not Trackcontroller.SelectedTile == null:
 		tile_scale.text = str(Trackcontroller._selected_tile.Scale.x)
 		_rotation.text = str(Trackcontroller._selected_tile.Rotation)
+		v_pos.text = str(Trackcontroller._selected_tile.position.y)
+		hpos.text = str(Trackcontroller._selected_tile.position.x)
 		self.show()
 		bar_hbox.hide()
+		Trackcontroller.SelectedTile.delete.connect(on_tile_deleted)
 		prop_label.text = "Tile Properties of " + Trackcontroller._selected_tile.name
 		#print(Trackcontroller.SelectedTile.name)
 	else:
 		hide()
 		bar_hbox.show()
-
+func on_tile_deleted():
+	hide()
+	bar_hbox.show()
 func _set_rotation(val: float):
 	print("Changed Rotation...")
 	Trackcontroller.SelectedTile.Rotation = _rotation.text
@@ -62,3 +67,12 @@ func _on_back_pressed() -> void:
 func _on_get() -> void:
 	print(Trackcontroller._selected_tile.GetTile())
 	
+
+
+func _on_v_pos_text_changed(new_text: String) -> void:
+	Trackcontroller._selected_tile.position.y = float(new_text)
+	Trackcontroller._selected_tile.UpdateVars()
+
+func _on_hpos_text_changed(new_text: String) -> void:
+	Trackcontroller._selected_tile.position.x = clamp(float(new_text), -50, 1080)
+	Trackcontroller._selected_tile.UpdateVars()

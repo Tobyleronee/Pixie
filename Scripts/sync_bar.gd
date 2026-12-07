@@ -1,0 +1,33 @@
+extends ColorRect
+@onready var track_music: AudioStreamPlayer = %TrackMusic
+
+var Speed = Trackcontroller.TrackSpeed
+var Playing = false
+var Dragging = false
+
+func _ready() -> void:
+	%Play.pressed.connect(on_play)
+	%Pause.pressed.connect(on_pause)
+	$Drag.button_down.connect(on_drag_down)
+	$Drag.button_up.connect(on_drag_up)
+	
+
+
+func on_drag_up():
+	Dragging = false
+func on_drag_down():
+	Dragging = true
+func on_pause():
+	Playing = false
+	track_music.stop()
+func on_play():
+	position.y = %EditorCam.position.y + 1920
+	Playing = true
+	Speed = Trackcontroller.TrackSpeed
+	#track_music.seek(position.y/Speed)
+	track_music.play()
+func _process(delta: float) -> void:
+	if Playing:
+		position.y -= Speed * delta
+	elif Dragging:
+		position.y = get_global_mouse_position().y

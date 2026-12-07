@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdmvjeyt53tkd" path="res://Scripts/track_editor_options.gd" id="1_eosa3"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="1_wakjd"]
-[ext_resource type="Texture2D" uid="uid://cfqdh3ei7bb5h" path="res://Assets/PixieAssets/CurnoxCogWheelWithOutLineThankYouTwin.png" id="2_eosa3"]
+[ext_resource type="Texture2D" uid="uid://cfqdh3ei7bb5h" path="res://Assets/Textures/CurnoxCogWheelWithOutLineThankYouTwin.png" id="2_eosa3"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="3_lyuxr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7vyp"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm3afludol5i5" path="res://Scripts/boot_screen.gd" id="1_2jyem"]
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="1_fpji4"]
-[ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/PixieAssets/PixieLogoReducedKerning.png" id="2_2jyem"]
+[ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/Textures/PixieLogoReducedKerning.png" id="2_2jyem"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_pouvy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yjtq3"]

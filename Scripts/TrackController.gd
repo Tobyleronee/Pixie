@@ -10,7 +10,7 @@ extends Node2D
 @export var EditorRowDistance: float
 @export var TrackLength: float ## Track Length determined by the highest Tile Y
 ## Pos.
-@export var TrackSpeed: float = 100
+@export var TrackSpeed: float = 500 ## Should default to 500
 @export var TotalTiles: int = 0 ## Controls the total amount of tiles in a track.
 ## Will update when told to, via the save system or placing tiles.
 ## WILL NOT BE ACCURATE AFTER A TILE HAS BEEN DELETED OR BEFORE SAVING!! 
@@ -98,9 +98,27 @@ func UpdateLength():
 @onready var layer_02: Node2D = %Layer02
 
 
+@onready var track_music: AudioStreamPlayer = %TrackMusic
+## Setting the song should not be difficult. This function should stream
+## line the process, making it incredibly simple to just change the song,
+## especially when reloading a track multiple times.
+func set_song(file: String):
+	if track_music:
+		var FILE = FileAccess.open(file, FileAccess.READ)
+		var STR
+		STR.data = FILE.get_buffer(FILE.get_length())
+		track_music.stream = STR
+	else:
+		print("Can't set the song: node missing!")
+
+
 func _on_gameplay_toggle_toggled(toggled_on: bool) -> void:
 	layer_01.visible = toggled_on
 
 
 func _on_effect_toggle_toggled(toggled_on: bool) -> void:
 	layer_02.visible = toggled_on
+
+
+func _on_speed_text_changed(new_text: String) -> void:
+	Trackcontroller.TrackSpeed = float(new_text)

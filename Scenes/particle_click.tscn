@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://oq05y0e8gjey"]
 
 [ext_resource type="Script" uid="uid://dn25s85wqkji3" path="res://Scripts/reset.gd" id="1_gg4uj"]
-[ext_resource type="Texture2D" uid="uid://6tawuo2vmlnt" path="res://Assets/glowthing.png" id="1_gxdsr"]
-[ext_resource type="AudioStream" uid="uid://cexhjkvd4obll" path="res://Assets/Button.mp3" id="2_addsm"]
+[ext_resource type="Texture2D" uid="uid://6tawuo2vmlnt" path="res://Assets/Misc/glowthing.png" id="1_gxdsr"]
+[ext_resource type="AudioStream" uid="uid://cexhjkvd4obll" path="res://Assets/Sound/Button.mp3" id="2_addsm"]
 
 [sub_resource type="Curve" id="Curve_gg4uj"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

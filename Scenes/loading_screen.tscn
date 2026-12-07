@@ -25,6 +25,7 @@ script = ExtResource("1_pa1l2")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=121085619]
 
 [node name="BackgroundImage" parent="CanvasLayer" unique_id=827189351 instance=ExtResource("2_fgney")]
+anchors_preset = 8
 
 [node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=2133774221]
 material = SubResource("ShaderMaterial_r7vyp")

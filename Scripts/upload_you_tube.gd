@@ -3,7 +3,6 @@ extends Button
 @onready var file_name: LineEdit = $"../FileName"
 @onready var progress: ProgressBar = $"../../../Progress"
 @onready var panel: Panel = $"../../.."
-
 @onready var link: LineEdit = $"../YouTubeLink"
 func _on_pressed() -> void:
 	if ".com" in link.text or "you.tube" in link.text or "youtube" in link.text or ".be" in link.text:
@@ -26,6 +25,7 @@ func _on_pressed() -> void:
 		print("Download completed !")
 		panel.hide()
 		PopupGlobal.pop("Video Downloaded!", "The video has successfully been downloaded.", canvas_layer)
+		Trackcontroller.set_song("user://music/" + file_name.text)
 	else:
 		PopupGlobal.pop("Invalid Link!", "That link won't work! If you believe this is incorrect, please report the issue on GitHub.", canvas_layer)
 

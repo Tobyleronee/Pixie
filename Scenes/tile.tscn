@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6bhusc2w1uvx"]
 
-[ext_resource type="AudioStream" uid="uid://cexhjkvd4obll" path="res://Assets/Button.mp3" id="3_4kj4d"]
+[ext_resource type="AudioStream" uid="uid://cexhjkvd4obll" path="res://Assets/Sound/Button.mp3" id="3_4kj4d"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rvq8p"]
 load_path = "res://.godot/imported/TileNoBG.png-8c3f2f8526705dfc32b89ae162ec77f1.ctex"

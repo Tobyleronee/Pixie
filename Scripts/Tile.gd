@@ -105,9 +105,11 @@ func _on_button_up() -> void:
 	print("ROW DIST: ", Trackcontroller.EditorRowDistance)
 	if global_position.x > 1080:
 		print("Tile Deleted: ", self)
+		delete.emit()
 		queue_free()
 	elif global_position.x < -100:
 		print("Tile Deleted: ", self)
+		delete.emit()
 		queue_free()
 		
 	global_position.x = closest(global_position.x+Offset, Trackcontroller.EditorRowPositions)-Offset

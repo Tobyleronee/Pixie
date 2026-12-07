@@ -22,8 +22,8 @@ config/description="A work in progress mobile game titled \"Pixie\". Inspired by
 config/version="0.1.1b"
 run/main_scene="uid://bptobiae1wckq"
 config/features=PackedStringArray("4.7", "Mobile")
-boot_splash/bg_color=Color(0.19946826, 0.051528104, 0.29403222, 1)
-boot_splash/show_image=false
+boot_splash/bg_color=Color(0.58750033, 0.26002234, 0.8078312, 1)
+boot_splash/image="uid://ckw0kqiofapb4"
 config/icon="uid://08cgm67lj6fv"
 
 [audio]
@@ -50,6 +50,7 @@ Supabase="*uid://c2jxnerkxxn7h"
 
 window/size/viewport_width=1080
 window/size/viewport_height=1920
+window/size/mode=2
 window/size/borderless=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
@@ -64,7 +65,10 @@ enabled=PackedStringArray("res://addons/godot-yt-dlp/plugin.cfg", "res://addons/
 
 folder_colors={
 "res://Assets/": "red",
+"res://Assets/Misc/": "gray",
+"res://Assets/Sound/": "teal",
 "res://Assets/TextFiles/": "gray",
+"res://Assets/Tiles/": "pink",
 "res://Lilita_One,Montserrat/": "orange",
 "res://Music/": "yellow",
 "res://Resources/": "green",

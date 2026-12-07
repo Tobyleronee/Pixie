@@ -3,14 +3,14 @@
 [ext_resource type="Theme" uid="uid://bm1n35hpxhw8k" path="res://Themes/BaseTheme.tres" id="1_y8t04"]
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="2_5va3r"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_5va3r"]
-[ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/EditorButtonBetter.png" id="3_yofxe"]
+[ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/Textures/EditorButtonBetter.png" id="3_yofxe"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="4_o8iqa"]
-[ext_resource type="Texture2D" uid="uid://bkt5luyfpdxyw" path="res://Assets/TrashIcon.png" id="4_trqyb"]
-[ext_resource type="Texture2D" uid="uid://c4md2mvpcdj3w" path="res://Assets/PixieAssets/PlayButton.png" id="5_8poxd"]
-[ext_resource type="Texture2D" uid="uid://deleq87e5pcbd" path="res://Assets/info.png" id="6_tcbbr"]
-[ext_resource type="Texture2D" uid="uid://dua0pydybqfwb" path="res://Assets/ShareButton.png" id="6_trqyb"]
-[ext_resource type="Texture2D" uid="uid://c4fgxfhqehwme" path="res://Assets/FileBright.png" id="7_8frkh"]
-[ext_resource type="Texture2D" uid="uid://dnb4siussyw46" path="res://Assets/Sync.png" id="8_dttuh"]
+[ext_resource type="Texture2D" uid="uid://bkt5luyfpdxyw" path="res://Assets/Textures/TrashIcon.png" id="4_trqyb"]
+[ext_resource type="Texture2D" uid="uid://c4md2mvpcdj3w" path="res://Assets/Textures/PlayButton.png" id="5_8poxd"]
+[ext_resource type="Texture2D" uid="uid://deleq87e5pcbd" path="res://Assets/Textures/info.png" id="6_tcbbr"]
+[ext_resource type="Texture2D" uid="uid://dua0pydybqfwb" path="res://Assets/Textures/ShareButton.png" id="6_trqyb"]
+[ext_resource type="Texture2D" uid="uid://c4fgxfhqehwme" path="res://Assets/Textures/FileBright.png" id="7_8frkh"]
+[ext_resource type="Texture2D" uid="uid://dnb4siussyw46" path="res://Assets/Textures/Sync.png" id="8_dttuh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yofxe"]
 shader = ExtResource("3_5va3r")
@@ -29,6 +29,7 @@ theme = ExtResource("1_y8t04")
 
 [node name="BackgroundImage" parent="CanvasLayer" unique_id=827189351 instance=ExtResource("2_5va3r")]
 z_index = -99
+anchors_preset = 8
 
 [node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1789207392]
 material = SubResource("ShaderMaterial_yofxe")
