@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bptobiae1wckq"]
 
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="1_iowc7"]
-[ext_resource type="Texture2D" uid="uid://d3hcrw54n06ck" path="res://Assets/Textures/PlayButton.png" id="1_sc02a"]
+[ext_resource type="Texture2D" uid="uid://c4md2mvpcdj3w" path="res://Assets/Textures/PlayButton.png" id="1_sc02a"]
 [ext_resource type="Texture2D" uid="uid://baq0jqdkd2qku" path="res://Assets/Textures/NotAtAllStolenOnlineButton.png" id="3_4eu37"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_45kqk"]
 [ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/Textures/EditorButtonBetter.png" id="3_k3ry7"]
@@ -108,7 +108,7 @@ texture_normal = ExtResource("5_fg10g")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("17_dxlao")
-SceneToLoad = "res://music_controller.tscn"
+SceneToLoad = "res://Scenes/music_controller.tscn"
 OverlaySceneToLoad = true
 Canvas = NodePath("../..")
 metadata/_custom_type_script = "uid://cqb82ns1aktke"

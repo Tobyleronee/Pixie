@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2fwreqfs6edm"]
 
-[ext_resource type="Texture2D" uid="uid://dhbtkl375pbil" path="res://Assets/PixieAssets/TileNoBG.png" id="1_m2xnv"]
+[ext_resource type="Texture2D" uid="uid://dhp85sqxg2sne" path="res://Assets/Tiles/TileNoBG.png" id="1_m2xnv"]
 [ext_resource type="Script" uid="uid://kv24omr8eo6g" path="res://Scripts/Tile.gd" id="2_7e8y3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7vyp"]

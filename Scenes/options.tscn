@@ -21,7 +21,7 @@
 [ext_resource type="Script" uid="uid://jsw6nijufmwm" path="res://Scripts/changelog.gd" id="19_mgjjt"]
 [ext_resource type="Script" uid="uid://0vyv0gjurekm" path="res://Scripts/checkfor_updates.gd" id="19_ywsft"]
 [ext_resource type="Texture2D" uid="uid://bk2m5x15qlv1o" path="res://Assets/Textures/YouTubeThing.png" id="21_j18tl"]
-[ext_resource type="Texture2D" uid="uid://prck88gg7ne5" path="res://Assets/Textures/Arrow.png" id="21_ojj2c"]
+[ext_resource type="Texture2D" uid="uid://dprchw34ysrhp" path="res://Assets/Textures/Arrow.png" id="21_ojj2c"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="22_wxr1c"]
 [ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/Textures/DiscordThing.png" id="23_gc10f"]
 [ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Textures/Githubthing.png" id="24_7kgqc"]
@@ -468,15 +468,6 @@ horizontal_alignment = 1
 layout_mode = 2
 alignment = 1
 
-[node name="Changelog" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox" unique_id=1229194304]
-custom_minimum_size = Vector2(250, 50)
-layout_mode = 2
-tooltip_text = "View the latest updates changelog."
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 32
-text = "Changelog"
-script = ExtResource("19_mgjjt")
-
 [node name="CheckforUpdates" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox" unique_id=882915548]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
@@ -534,25 +525,46 @@ Can be useful for developers, however may not make sense to everyone else."
 theme_override_font_sizes/font_size = 32
 text = "Debug Info"
 
-[node name="MiscHbox2" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=868380634]
-layout_mode = 2
-alignment = 1
-
-[node name="GitHub" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox2" unique_id=1680737030]
-custom_minimum_size = Vector2(250, 50)
-layout_mode = 2
-tooltip_text = "Visit Pixie's GitHub to view files and other useful info"
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 32
-text = "GitHub"
-
-[node name="Feedback" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox2" unique_id=1505809866]
+[node name="Feedback" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox" unique_id=1505809866]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 tooltip_text = "Opens a form in which you can submit feedback directly to the developer of Pixie."
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
 text = "Submit Feedback"
+
+[node name="MiscHboxTextFiles" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=913922013]
+layout_mode = 2
+alignment = 1
+
+[node name="Credits" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles" unique_id=682516691]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "View the credits for the game and who made this possible :)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+
+[node name="TOS" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles" unique_id=8679252]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "View Pixie's TOS, if you're into that kind of stuff."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Terms of Service"
+
+[node name="Changelog" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles" unique_id=1229194304]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "View the latest updates changelog."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Changelog"
+script = ExtResource("19_mgjjt")
+
+[node name="MiscHbox2" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=868380634]
+layout_mode = 2
+alignment = 1
 
 [node name="OpenUserFolder" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox2" unique_id=1545597758]
 custom_minimum_size = Vector2(250, 50)
@@ -561,26 +573,6 @@ tooltip_text = "Opens the User:// directory."
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
 text = "Open User Folder"
-
-[node name="MiscHbox3" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=913922013]
-layout_mode = 2
-alignment = 1
-
-[node name="Credits" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox3" unique_id=682516691]
-custom_minimum_size = Vector2(250, 50)
-layout_mode = 2
-tooltip_text = "View the credits for the game and who made this possible :)"
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 32
-text = "Credits"
-
-[node name="TOS" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox3" unique_id=8679252]
-custom_minimum_size = Vector2(250, 50)
-layout_mode = 2
-tooltip_text = "View Pixie's TOS, if you're into that kind of stuff."
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 32
-text = "Terms of Service"
 
 [node name="CornerSocials" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=267875735]
 custom_minimum_size = Vector2(75, 75)
@@ -784,6 +776,7 @@ text = "Hide"
 [node name="TermsOfService" type="Panel" parent="GlobalOptionsPanel" unique_id=895402481]
 unique_name_in_owner = true
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1002,20 +995,19 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" to="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" method="_on_toggled"]
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" to="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/UpdatedRowCalculation" method="_on_toggled"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/ParentalButton" to="GlobalOptionsPanel/OptionsVBox/ParentalButton" method="_on_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/Changelog" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/Changelog" method="_on_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_pressed"]
 [connection signal="confirmed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates/OutdatedDialog" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_outdated_dialog_confirmed"]
 [connection signal="canceled" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates/UpToDate" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_up_to_date_canceled"]
 [connection signal="canceled" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates/NotConnected" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/CheckforUpdates" method="_on_up_to_date_canceled"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/DebugInfo" to="." method="_on_debug_info_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox2/GitHub" to="." method="_on_git_hub_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox2/Feedback" to="." method="_on_feedback_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox/Feedback" to="." method="_on_feedback_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/TOS" to="." method="_on_tos_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" to="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" method="_on_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox2/OpenUserFolder" to="." method="_on_open_user_folder_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox3/Credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox3/TOS" to="." method="_on_tos_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/HBoxContainer/ApplyChanges" to="GlobalOptionsPanel" method="_on_button_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/HBoxContainer/ResetOptions" to="." method="_on_reset_options_pressed"]
-[connection signal="pressed" from="GlobalOptionsPanel/Changelog/VBoxContainer/Hide" to="GlobalOptionsPanel/OptionsVBox/MiscHbox/Changelog" method="_on_hide_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/Changelog/VBoxContainer/Hide" to="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" method="_on_hide_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/Credits/VBoxContainer/Hide" to="." method="_on_hide_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/TermsOfService/VBoxContainer/Hide" to="." method="_on_tos_hide_pressed"]
 [connection signal="pressed" from="ParentalWindow/HBoxContainer/Submit" to="GlobalOptionsPanel/OptionsVBox/ParentalButton" method="_on_submit_pressed"]

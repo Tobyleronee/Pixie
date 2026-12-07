@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://mpa5pr6wan38"]
+[gd_scene format=3 uid="uid://dvmbac04pxpl4"]
 
 [ext_resource type="PackedScene" uid="uid://b6bhusc2w1uvx" path="res://Scenes/tile.tscn" id="1_wtcfe"]
 [ext_resource type="PackedScene" uid="uid://oq05y0e8gjey" path="res://Scenes/particle_click.tscn" id="2_epypp"]
