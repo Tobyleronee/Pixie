@@ -34,7 +34,7 @@ var Data = {
 	"Tags": "N/A",
 	"Author": "Beta", ## To be used in the future
 	"Song": "N/A",
-	"SongLink": "N/A",
+	"SongLink": "N/A", ## Link to download the song if hosted online.
 	"Artist": "N/A",
 	"SongTitle": "N/A",
 	"VideoFile": "N/A",

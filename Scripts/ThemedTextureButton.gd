@@ -30,7 +30,11 @@ class_name ThemedTextureButton
 @export var PopupText: String
 ## Popup body
 @export var PopupBody: String
+## Time in which the popup stays on screen.
+@export var PopupTime: float = 5.0
+
 var tween := Tween.new()
+
 
 func _ready() -> void:
 	self.mouse_entered.connect(_on_mouse_entered)
@@ -55,7 +59,7 @@ func on_pressed():
 		print("Opening Options")
 	elif ShowPopup:
 		if Canvas:
-			PopupGlobal.pop(PopupText, PopupBody, Canvas)
+			PopupGlobal.pop(PopupText, PopupBody, Canvas, PopupTime)
 		else:
 			print("Canvas cannot be left blank.")
 	elif OpenLink:

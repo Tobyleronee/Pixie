@@ -7,14 +7,15 @@ extends Control
 @export var Header: String = "Header"
 @export var Content: String = "Content"
 
+func pop(TEXT: String, CONTENT: String, CANVAS: CanvasLayer, TIME: float = 5):
 
-func pop(TEXT: String, CONTENT: String, CANVAS: CanvasLayer):
 	var POPUP = load("res://Scenes/popup.tscn").instantiate()
 	CANVAS.add_child(POPUP)
-	POPUP.ShowPopup(TEXT, CONTENT)
+	print("Time To Stay: ", str(TIME))
+	POPUP.ShowPopup(TEXT, CONTENT, TIME)
 	CANVAS.move_child(POPUP, 0)
 
-func ShowPopup(TEXT: String, CONTENT: String):
+func ShowPopup(TEXT: String, CONTENT: String, TIME: float):
 	header.text = TEXT
 	content.text = CONTENT
 	panel.scale = Vector2(0.2, 0.2)
@@ -23,9 +24,9 @@ func ShowPopup(TEXT: String, CONTENT: String):
 	tween.tween_property(panel, "scale", Vector2(1, 1), 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
 	tween.parallel().tween_property(panel, "modulate:a", 1, 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
 	#tween.parallel().tween_method(set_shader_value, 2, 0, 1).set_trans(Tween.TRANS_QUART)
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(TIME).timeout
 	tween = get_tree().create_tween()
-	tween.tween_property(panel, "scale", Vector2(.1, .1), 1).set_trans(Tween.TRANS_QUART)
+	tween.tween_property(panel, "scale", Vector2(0, 0), 1).set_trans(Tween.TRANS_QUART)
 	tween.parallel().tween_property(panel, "modulate:a", 0, 1).set_trans(Tween.TRANS_QUART)
 
 	#tween.parallel().tween_method(set_shader_value, 0, 2, 1).set_trans(Tween.TRANS_QUART)

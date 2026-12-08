@@ -4,6 +4,51 @@ extends Panel
 @onready var gameplay_toggle: Button = $"../../LayerHbox/GameplayToggle"
 
 
+
+@export var TrackName: String = "Track"
+@export var TrackDescription: String = "Track Description"
+@export var TrackDifficulty: int = 0
+@export var TrackTags: String = ""
+@export var Song: String
+@export var Background: String
+@export var BackgroundColor = Color(0.0, 0.0, 0.0, 1.0)
+@export var TrackSongName: String
+@export var TrackSongArtist: String
+@export var TrackSongLink: String ## Optional!
+@export var TrackSpeed: float = 500.0
+@export var TrackBPM: float
+@export var TrackRows: int = 3
+@export var TileScaleOffset: float
+
+func GetCustomizeOptions():
+	var TORETURN = [self.TrackName, self.TrackDescription, self.TrackDifficulty, self.TrackTags,
+	self.Song, self.Background, self.BackgroundColor, self.TrackSongName, self.TrackSongArtist,
+	self.TrackSongLink, self.TrackSpeed, self.TrackBPM, self.TrackRows, self.TileScaleOffset]
+	
+	return TORETURN
+
+func SetCustomizeOptions():
+	self.TrackName = $CustomizeLayerMargins/CustomizeLayerVbox/TrackName.text
+	self.TrackDescription = $CustomizeLayerMargins/CustomizeLayerVbox/TrackDescription.text
+	self.TrackDifficulty = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/DifficultySelect".selected
+	self.TrackTags = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/TagSelect".text ## TODO: UPDATE LATER
+	if %TrackMusic.stream:
+		self.Song = %TrackMusic.stream
+	else:
+		self.Song = ""
+	self.Background = "" ## TODO: SET UP LATER
+	self.BackgroundColor = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/ColorSelect".color
+	self.TrackSongName = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongName".text
+	self.TrackSongArtist = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongArtist".text
+	self.TrackSongLink = "" ##TODO: SET UP LATER
+	self.TrackSpeed = float($"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Speed".text)
+	self.TrackBPM = float($"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/BPM".text)
+	self.TrackRows = int($"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Rows".text)
+	self.TileScaleOffset = float($"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 5/ScaleOffset".text)
+	print(GetCustomizeOptions())
+	PopupGlobal.pop("Saved Options", ":3", $"../../..", 1)
+	
+
 func _on_options_toggled(toggled_on: bool) -> void:
 	customize_layer_node.visible = true
 	if gameplay_toggle.button_pressed:
@@ -11,6 +56,7 @@ func _on_options_toggled(toggled_on: bool) -> void:
 
 
 func _on_apply_button_pressed() -> void:
+	self.SetCustomizeOptions()
 	customize_layer_node.visible = false
 	if gameplay_toggle.button_pressed:
 		layer_01.show()

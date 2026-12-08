@@ -198,6 +198,7 @@ Canvas = NodePath("../../..")
 ShowPopup = true
 PopupText = "Coming soon!"
 PopupBody = "Unfortunately, the play menu is not ready yet. Come back soon!"
+PopupTime = 62.0
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
 [node name="Editor" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=297861726]

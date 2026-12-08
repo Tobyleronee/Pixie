@@ -389,7 +389,6 @@ script = ExtResource("12_iap02")
 metadata/_custom_type_script = "uid://bxbkimorthik8"
 
 [node name="CustomizeLayerNode" type="Control" parent="CanvasLayer/EditorGUI" unique_id=918416614]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -408,6 +407,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CustomizeLayer" type="Panel" parent="CanvasLayer/EditorGUI/CustomizeLayerNode" unique_id=1405077018]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -575,6 +575,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Rows"
 max_length = 1
+
+[node name="Hbox 5" type="HBoxContainer" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1868267628]
+layout_mode = 2
+alignment = 1
+
+[node name="ScaleOffset" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 5" unique_id=759905087]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Default Tile Scale"
 
 [node name="ApplyButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins" unique_id=1494104148]
 custom_minimum_size = Vector2(300, 50)
