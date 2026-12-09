@@ -58,6 +58,8 @@ visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 0.5)
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 64
 toggle_mode = true
@@ -78,9 +80,11 @@ offset_top = -68.0
 offset_right = 424.0
 offset_bottom = -8.0
 grow_vertical = 0
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 48
 text = "Close"
 script = ExtResource("1_o7k1f")
+Custom = true
 metadata/_custom_type_script = "uid://ux56i1yd4sfu"
 
 [connection signal="pressed" from="Close" to="." method="_on_close_pressed"]

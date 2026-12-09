@@ -65,10 +65,6 @@ func UpdateVars():
 func _process(delta: float) -> void:
 	if dragging == true:
 		global_position = get_global_mouse_position() - offset
-	if "+" in self.Rotation:
-		rotation_degrees += float(self.Rotation) * delta
-	elif "-" in self.Rotation:
-		rotation_degrees -= float(self.Rotation) * delta
 
 func closest(my_number:int, my_array:Array)->int:
 	# Initialize
@@ -100,8 +96,10 @@ func _ready() -> void:
 	UpdateVars()
 	Trackcontroller.SelectedTile = self
 	#Trackcontroller.TileSelected()
+	global_position.y = snapped(global_position.y, 100)
 func _on_button_up() -> void:
 	dragging = false
+	global_position.y = snapped(global_position.y, 100)
 	print("ROW DIST: ", Trackcontroller.EditorRowDistance)
 	if global_position.x > 1080:
 		print("Tile Deleted: ", self)

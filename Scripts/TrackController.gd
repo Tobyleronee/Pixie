@@ -34,15 +34,15 @@ var Data = {
 	"Tags": "N/A",
 	"Author": "Beta", ## To be used in the future
 	"Song": "N/A",
-	"SongLink": "N/A", ## Link to download the song if hosted online.
+	"VideoFile": "N/A",
+	"BackgroundColor": Color(),
 	"Artist": "N/A",
 	"SongTitle": "N/A",
-	"VideoFile": "N/A",
-	"VideoLink": "N/A",
-	"BackgroundColor": Color(),
+	"SongLink": "N/A", ## Link to download the song if hosted online.
 	"Difficulty": "Easy",
-	"Length": 200,
 	"Rows": 3,
+	"Length": 200,
+
 	"Version": ProjectSettings.get_setting("application/config/version")
 
 },
@@ -53,30 +53,7 @@ var Data = {
 }
 }
 ### Used to reset the track upon request.
-var DefaultData = {
-	"Track Info": {
-	"ID": -1,
-	"Name": "Unnamed",
-	"Description": "N/A",
-	"Tags": "N/A",
-	"Author": "Dev",
-	"Song": "res://Music/Alone With Me - Good Kid.mp3",
-	"Artist": "N/A",
-	"SongFile": "N/A",
-	"VideoFile": "N/A",
-	"BackgroundColor": Color(),
-	"Difficulty": "Easy",
-	"Dust": 1.0,
-	"Speed": 500,
-	"Length": 0,
-	"Rows": 3,
-	"Version": "0.1.2"
-},
-	"Track Data": {
-
-}
-}
-
+var DefaultData = Data
 
 @onready var row_button: Button = $CanvasLayer/Detached/RowContainer/RowButton
 @onready var area_box: CollisionShape2D = $CanvasLayer/Detached/RowContainer/RowButton/RowArea/AreaBox
@@ -111,6 +88,36 @@ func set_song(file: String):
 	else:
 		print("Can't set the song: node missing!")
 
+@onready var customize_layer: Panel = %CustomizeLayer
+func save_track():
+	save() ## This allows the saving function to work properly in-scene.
+	
+func save():
+	
+	### SAVE PREFERENCES
+	var DICT = DefaultData
+	var i = 0
+	var Properties = customize_layer.GetCustomizeOptions()
+	for item in DICT["Track Info"]:
+		DICT["Track Info"][item] = Properties[i]
+		i += 1
+
+	### SAVE TILES
+	var tile
+	i = 0
+	for child in layer_01.get_children():
+		tile = child.GetTile()
+		DICT["Track Data"][str(i)] = tile
+		i += 1
+	print(DICT)
+	
+	var CFG = ConfigFile.new()
+	var err = CFG.load("user://SavedTracks.cfg")
+	if err != OK:
+		print("The file probably doesn't exist yet, but it's fine because we like ignoring errors around here")
+	CFG.set_value(customize_layer.TrackName, "Data", DICT)
+	CFG.save("user://SavedTracks.cfg")
+	PopupGlobal.pop("Saved Track!", "Your track is now saved. Feel free to close Pixie now.", $CanvasLayer, 3)
 
 func _on_gameplay_toggle_toggled(toggled_on: bool) -> void:
 	layer_01.visible = toggled_on

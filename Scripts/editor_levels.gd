@@ -15,7 +15,7 @@ func _ready() -> void:
 	print("Created Folder: MusicFolder 'user://music'")
 	var Config = ConfigFile.new()
 	
-	var err = Config.load("user://SavedLevels.cfg")
+	var err = Config.load("user://SavedTracks.cfg")
 	print("err: ", err)
 	var i = 0
 	

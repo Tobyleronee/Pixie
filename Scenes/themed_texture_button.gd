@@ -7,7 +7,7 @@ extends ThemedTextureButton
 func _on_pressed() -> void:
 	var Config = ConfigFile.new()
 	
-	var err = Config.load("user://SavedLevels.cfg")
+	var err = Config.load("user://SavedTracks.cfg")
 	if err != OK:
 		return
 	LevelController.LevelData = LevelController.DefaultLevelData ## Fallback

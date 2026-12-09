@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://bptobiae1wckq"]
 
 [ext_resource type="PackedScene" uid="uid://b2mdim6xtjsyw" path="res://Scenes/background.tscn" id="1_iowc7"]
-[ext_resource type="Texture2D" uid="uid://c4md2mvpcdj3w" path="res://Assets/Textures/PlayButton.png" id="1_sc02a"]
-[ext_resource type="Texture2D" uid="uid://baq0jqdkd2qku" path="res://Assets/Textures/NotAtAllStolenOnlineButton.png" id="3_4eu37"]
 [ext_resource type="Shader" uid="uid://b171oioarlfk1" path="res://Shaders/Blur.gdshader" id="3_45kqk"]
-[ext_resource type="Texture2D" uid="uid://cehdnjlk0qwls" path="res://Assets/Textures/EditorButtonBetter.png" id="3_k3ry7"]
 [ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/Misc/LiterallyAFuckingCircle.png" id="3_xut5l"]
 [ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/Textures/PixieLogoReducedKerning.png" id="5_6pc04"]
 [ext_resource type="Texture2D" uid="uid://cmgjbuyxbdsl1" path="res://Assets/Textures/PixMusicNote.png" id="5_fg10g"]
@@ -171,47 +168,6 @@ script = ExtResource("17_w5jns")
 root_node = NodePath("../../../../..")
 libraries/ = SubResource("AnimationLibrary_tp8vw")
 
-[node name="MenuButtons" type="HBoxContainer" parent="CanvasLayer/HomeButtons" unique_id=2053486185]
-visible = false
-layout_mode = 2
-alignment = 1
-
-[node name="Online" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=1958204894]
-custom_minimum_size = Vector2(200, 200)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("3_4eu37")
-ignore_texture_size = true
-stretch_mode = 5
-script = ExtResource("17_dxlao")
-SceneToLoad = "res://online_landing.tscn"
-metadata/_custom_type_script = "uid://cqb82ns1aktke"
-
-[node name="Play" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=574557599 node_paths=PackedStringArray("Canvas")]
-custom_minimum_size = Vector2(200, 200)
-layout_mode = 2
-texture_normal = ExtResource("1_sc02a")
-ignore_texture_size = true
-stretch_mode = 5
-script = ExtResource("17_dxlao")
-Canvas = NodePath("../../..")
-ShowPopup = true
-PopupText = "Coming soon!"
-PopupBody = "Unfortunately, the play menu is not ready yet. Come back soon!"
-PopupTime = 62.0
-metadata/_custom_type_script = "uid://cqb82ns1aktke"
-
-[node name="Editor" type="TextureButton" parent="CanvasLayer/HomeButtons/MenuButtons" unique_id=297861726]
-custom_minimum_size = Vector2(200, 200)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("3_k3ry7")
-ignore_texture_size = true
-stretch_mode = 5
-script = ExtResource("17_dxlao")
-SceneToLoad = "res://Scenes/editor_levels.tscn"
-metadata/_custom_type_script = "uid://cqb82ns1aktke"
-
 [node name="VersionLabel" type="Label" parent="CanvasLayer" unique_id=515740514]
 anchors_preset = 1
 anchor_left = 1.0
@@ -251,7 +207,7 @@ offset_right = 328.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ThemedTextureButton2" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=502421093]
+[node name="ONLINE" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=502421093 node_paths=PackedStringArray("Canvas")]
 custom_minimum_size = Vector2(400, 550)
 layout_mode = 2
 offset_transform_enabled = true
@@ -263,9 +219,13 @@ texture_normal = ExtResource("14_w5jns")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("17_dxlao")
+Canvas = NodePath("../..")
+ShowPopup = true
+PopupText = "Warning"
+PopupBody = "Online functionality has not yet been added. Check back later!"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
-[node name="ThemedTextureButton" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=1662233388 node_paths=PackedStringArray("Canvas")]
+[node name="PLAY" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=1662233388 node_paths=PackedStringArray("Canvas")]
 z_index = 1
 custom_minimum_size = Vector2(500, 750)
 layout_mode = 2
@@ -280,7 +240,7 @@ PopupText = "Warning"
 PopupBody = "The play menu is currently unfinished. Come back later!"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
-[node name="ThemedTextureButton3" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=572060863]
+[node name="EDITOR" type="TextureButton" parent="CanvasLayer/NewMenuButtons" unique_id=572060863]
 custom_minimum_size = Vector2(400, 550)
 layout_mode = 2
 offset_transform_enabled = true

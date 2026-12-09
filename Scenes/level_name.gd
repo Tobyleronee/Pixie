@@ -14,7 +14,7 @@ func _ready() -> void:
 func _on_text_submitted(new_text: String) -> void:
 	print(new_text)
 	var Config = ConfigFile.new()
-	var err = Config.load("user://SavedLevels.cfg")
+	var err = Config.load("user://SavedTracks.cfg")
 	if err != OK:
 		return
 	var Sections = Config.get_sections()
@@ -41,4 +41,4 @@ func _on_text_submitted(new_text: String) -> void:
 		Config.set_value(Underscored, "Level", NM)
 		#Config.set_value(str(s.ID), s.old_text, new_text)
 		s.old_text = text.replacen(" ", "_")
-		Config.save("user://SavedLevels.cfg")
+		Config.save("user://SavedTracks.cfg")

@@ -120,3 +120,4 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=179323154]
 
 [connection signal="pressed" from="VBoxContainer/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="VBoxContainer/Save" to="." method="_on_save_pressed"]
