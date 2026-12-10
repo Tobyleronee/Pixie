@@ -56,3 +56,10 @@ func Fade(val: float):
 		var tween = get_tree().create_tween()
 		tween.tween_property(MenuMusic, "volume_linear", val, 1).set_ease(Tween.EASE_OUT)
 		
+		
+func _notification(what):
+	match what:
+		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
+			MenuMusic.bus = "MenuMusic"
+		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
+			MenuMusic.bus = "LevelMusic"

@@ -3,13 +3,18 @@ extends LineEdit
 @export var ID: int
 @onready var s: LineEdit = $"."
 @onready var canvas_layer: CanvasLayer = $"../../../../.."
+@onready var play_track: ThemedTextureButton = $"../PlayTrack"
 
 func _ready() -> void:
 	s.old_text = text.replacen(" ", "_")
 	print("Old Text:", old_text)
 	print("ID: ", s.ID)
+	play_track.pressed.connect(_play_track)
 	
 
+func _play_track():
+	GlobalTrackScene.Track = ID
+	Load.LoadScene("res://Scenes/play_track.tscn")
 
 func _on_text_submitted(new_text: String) -> void:
 	print(new_text)
@@ -42,3 +47,4 @@ func _on_text_submitted(new_text: String) -> void:
 		#Config.set_value(str(s.ID), s.old_text, new_text)
 		s.old_text = text.replacen(" ", "_")
 		Config.save("user://SavedTracks.cfg")
+		

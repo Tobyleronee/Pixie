@@ -14,9 +14,10 @@ func sign_in(user_mail: String, user_pwd: String):
 	Supabase.auth.sign_in(user_mail, user_pwd)
 func _on_signed_in(user : SupabaseUser):
 	print("Successfully signed as ", user)
+
 func _on_signed_up(user: SupabaseUser):
 	print("omg no way")
 
 func _on_sign_up_pressed() -> void:
-	print("signing in...")
+	print("signing up...")
 	sign_up(email.text, Psw.text)

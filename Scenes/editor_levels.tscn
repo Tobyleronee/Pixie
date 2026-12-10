@@ -204,11 +204,11 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [node name="PlayTrack" type="TextureButton" parent="CanvasLayer/Panel/ScrollContainer/VBoxContainer/TestContainer" unique_id=978008988]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("17_53erp")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("18_24igb")
-Custom = true
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
 [node name="BackButton" type="TextureButton" parent="CanvasLayer" unique_id=507632488]
