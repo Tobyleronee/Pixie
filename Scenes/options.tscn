@@ -574,6 +574,14 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
 text = "Open User Folder"
 
+[node name="DEVGENID" type="Button" parent="GlobalOptionsPanel/OptionsVBox/MiscHbox2" unique_id=1341405862]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+tooltip_text = "If you're seeing this option, then that means there was a huge mistake when pushing the update for Pixie! Oopsies! :3"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "GENERATE ID"
+
 [node name="CornerSocials" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=267875735]
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
@@ -1005,6 +1013,7 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/TOS" to="." method="_on_tos_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" to="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" method="_on_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox2/OpenUserFolder" to="." method="_on_open_user_folder_pressed"]
+[connection signal="pressed" from="GlobalOptionsPanel/OptionsVBox/MiscHbox2/DEVGENID" to="." method="_on_devgenid_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/HBoxContainer/ApplyChanges" to="GlobalOptionsPanel" method="_on_button_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/HBoxContainer/ResetOptions" to="." method="_on_reset_options_pressed"]
 [connection signal="pressed" from="GlobalOptionsPanel/Changelog/VBoxContainer/Hide" to="GlobalOptionsPanel/OptionsVBox/MiscHboxTextFiles/Changelog" method="_on_hide_pressed"]

@@ -7,7 +7,9 @@ var dir_name := "user://music"
 @export var CURR_ID: int
 signal SET
 func play_music(AT = null):
-	if not IS_PLAYING:
+	if !self.finished.is_connected(_on_finished):
+		self.finished.connect(_on_finished)
+	if not MenuMusic.IS_PLAYING:
 		var Strm = AudioStreamMP3.new()
 		var file_names := DirAccess.get_files_at(dir_name)
 		print(file_names)
@@ -47,6 +49,7 @@ func skip():
 
 
 func _on_finished() -> void:
+	print("Song Finished! Advancing...")
 	MenuMusic.IS_PLAYING = false
 	play_music()
 	
@@ -55,11 +58,19 @@ func Fade(val: float):
 		print("Fading Audio")
 		var tween = get_tree().create_tween()
 		tween.tween_property(MenuMusic, "volume_linear", val, 1).set_ease(Tween.EASE_OUT)
-		
-		
+
+
+
 func _notification(what):
 	match what:
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
 			MenuMusic.bus = "MenuMusic"
+			
+			## Will probably move this elsewhere but I figured
+			## it's at least a nice QOL change
+			## I'm also just pushing off doing other shit
+			## God save the queen or sum shi
+			Engine.max_fps = 10
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
 			MenuMusic.bus = "LevelMusic"
+			Engine.max_fps = float(Options.GetOption("Global", "Framerate"))

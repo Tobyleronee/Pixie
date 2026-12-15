@@ -1,6 +1,6 @@
 extends TextureButton
 class_name ThemedTextureButton
-
+@export_category("Scene Loading")
 ## Used only to load a scene on button press. 
 @export var SceneToLoad: String
 ## Overlays the SceneToLoad variable on top of the already existing scene.
@@ -8,6 +8,10 @@ class_name ThemedTextureButton
 ## to show something useful. E.G: "res://Scenes/music_controller.tscn". 
 ## Requires the Canvas variable in order to work properly.
 @export var OverlaySceneToLoad: bool = false
+## For loading scenes, this disables the switch to the loading scene.
+## Instead, it simply loads the scene and switches once entirely finished.
+@export var Synchronous: bool = false
+@export_category("Misc")
 ## The "Custom" bool overrides the SceneToLoad variable. This
 ## is used for buttons that have a custom script (E.G: the
 ## track delete button)
@@ -67,13 +71,14 @@ func on_pressed():
 	elif !Custom:
 		if self.SceneToLoad:
 			if !OverlaySceneToLoad:
-				Load.LoadScene(self.SceneToLoad)
+				Load.LoadScene(self.SceneToLoad, self.Synchronous)
 			else:
 				var TODISPLAY = load(self.SceneToLoad).instantiate()
 				Canvas.add_child(TODISPLAY)
 		else:
 			print("Can't load an empty scene!")
-	
+
+## Allows the back button on mice to change to the previous scene.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		Load.Back()

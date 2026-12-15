@@ -28,7 +28,7 @@ script = ExtResource("1_7bf0p")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 456.0
+offset_right = 711.0
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_00t7n")
 
@@ -46,6 +46,7 @@ anchor_bottom = 1.0
 offset_top = 152.0
 offset_right = 1032.0
 grow_vertical = 2
+horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
 [node name="VBOX" type="VBoxContainer" parent="ScrollContainer" unique_id=2014400361]
@@ -56,6 +57,7 @@ theme_override_constants/separation = 16
 [node name="QI1" type="Button" parent="ScrollContainer/VBOX" unique_id=1388058025]
 visible = false
 custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(750, -1)
 layout_mode = 2
 size_flags_horizontal = 0
 offset_transform_enabled = true

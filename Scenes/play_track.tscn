@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dua0pydybqfwb" path="res://Assets/Textures/ShareButton.png" id="6_trqyb"]
 [ext_resource type="Texture2D" uid="uid://c4fgxfhqehwme" path="res://Assets/Textures/FileBright.png" id="7_8frkh"]
 [ext_resource type="Texture2D" uid="uid://dnb4siussyw46" path="res://Assets/Textures/Sync.png" id="8_dttuh"]
+[ext_resource type="Script" uid="uid://bc5fuf46wg23v" path="res://Scripts/share_track.gd" id="13_8frkh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yofxe"]
 shader = ExtResource("3_5va3r")
@@ -196,7 +197,7 @@ layout_mode = 2
 texture_normal = ExtResource("6_trqyb")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("4_o8iqa")
+script = ExtResource("13_8frkh")
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
 [node name="Back" type="TextureButton" parent="CanvasLayer" unique_id=1115510779]
@@ -208,3 +209,5 @@ texture_normal = ExtResource("5_8poxd")
 script = ExtResource("4_o8iqa")
 SceneToLoad = "res://Scenes/editor_levels.tscn"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/ShareTrack" to="CanvasLayer/HBoxContainer/ShareTrack" method="_on_pressed"]

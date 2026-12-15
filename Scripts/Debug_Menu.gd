@@ -11,7 +11,8 @@ func _process(delta: float) -> void:
 	OS: " + OS.get_name() + "\n
 	Scene History: " + str(Load.SceneHistory) + "\n
 	MUSIC QUEUE: " + str(MenuMusic.QUEUE) + "\n
-	Is Playing:" + str(MenuMusic.IS_PLAYING)
+	Is Playing:" + str(MenuMusic.IS_PLAYING) + "\n
+	Hidden Options: " + str(Options.GetOption("Hidden", "Version"))
 
 func _on_debug_menu_close_requested() -> void:
 	debug_menu.queue_free()

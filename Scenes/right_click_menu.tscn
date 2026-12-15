@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgkiqmqe4rd5p"]
 
 [ext_resource type="Script" uid="uid://b6ie0nmji5l6t" path="res://Scripts/right_click_menu.gd" id="1_f8tan"]
+[ext_resource type="Theme" uid="uid://ci4m1n4fcr547" path="res://Themes/DarkTheme.tres" id="2_eg3pt"]
 
 [node name="RightClickMenu" type="Window" unique_id=1595348829]
 transparent_bg = true
@@ -24,80 +25,82 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=319028779]
 layout_mode = 2
 size_flags_horizontal = 6
+theme = ExtResource("2_eg3pt")
 
-[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2126225623]
+[node name="JumpToStart" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2126225623]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Jump to Start"
 flat = true
 
-[node name="Button2" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1780660427]
+[node name="JumpToEnd" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1780660427]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Jump to End"
 flat = true
 
-[node name="Button3" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=313568305]
+[node name="HideUI" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=313568305]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Hide UI"
 flat = true
 
-[node name="Button4" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=821215784]
+[node name="SaveTrack" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=821215784]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Save Track"
 flat = true
 
-[node name="Button5" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=935226033]
+[node name="PlayTrack" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=935226033]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Play Track"
 flat = true
 
-[node name="Button6" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=73429116]
+[node name="ResetTrack" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=73429116]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Reset Track"
 flat = true
 
-[node name="Button7" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1240479069]
+[node name="ViewHitboxes" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1240479069]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Hitboxes"
 flat = true
 
-[node name="Button8" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=613500055]
+[node name="ReloadSong" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=613500055]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Reload Song"
 flat = true
 
-[node name="Button9" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=677108581]
+[node name="ReloadVideo" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=677108581]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Reload Video"
 flat = true
 
-[node name="Button10" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1765768861]
+[node name="ViewDebugInfo" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1765768861]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Debug Info"
 flat = true
 
-[node name="Button11" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1579112982]
+[node name="ViewDevInfo" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1579112982]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Developer Info"
 flat = true
 
-[node name="Button12" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2147333557]
+[node name="ExportTrack" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2147333557]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Export Track"
 flat = true
 
-[node name="Button13" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1378318571]
+[node name="ShareTrack" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1378318571]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Share Track"

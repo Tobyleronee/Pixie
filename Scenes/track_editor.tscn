@@ -389,6 +389,7 @@ script = ExtResource("12_iap02")
 metadata/_custom_type_script = "uid://bxbkimorthik8"
 
 [node name="CustomizeLayerNode" type="Control" parent="CanvasLayer/EditorGUI" unique_id=918416614]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -661,14 +662,27 @@ script = ExtResource("23_yunqr")
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
-text = "Upload From System"
+text = "Browsed System"
 
-[node name="SystemUpload2" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer" unique_id=319728693]
+[node name="SystemDialog" type="FileDialog" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/SystemUpload" unique_id=2015617630]
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3", "*.ogg")
+use_native_dialog = true
+
+[node name="UserUpload" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer" unique_id=319728693]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "Browse Music Folder"
 autowrap_mode = 2
+
+[node name="UserDialog" type="FileDialog" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload" unique_id=1612897083]
+file_mode = 0
+access = 1
+root_subfolder = "user://music"
+filters = PackedStringArray("*.mp3", "*.ogg")
+use_native_dialog = true
 
 [node name="CancelButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1123079430]
 custom_minimum_size = Vector2(250, 50)
@@ -746,6 +760,7 @@ label_settings = SubResource("LabelSettings_pe04i")
 
 [node name="EditorCam" type="Camera2D" parent="." unique_id=272496739]
 unique_name_in_owner = true
+position = Vector2(0, -1920)
 offset = Vector2(540, 960)
 script = ExtResource("23_nyeq5")
 
@@ -818,4 +833,8 @@ bus = &"LevelMusic"
 [connection signal="text_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Rows" to="RowLayer" method="_on_rows_text_changed"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/ApplyButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_apply_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/SystemUpload" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_upload_pressed"]
+[connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/SystemUpload/SystemDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_dialog_file_selected"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_user_upload_pressed"]
+[connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload/UserDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_dialog_file_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/CancelButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_cancel_button_pressed"]

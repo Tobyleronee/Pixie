@@ -86,5 +86,4 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Return Home"
 
-[connection signal="scene_loaded" from="." to="." method="_on_scene_loaded"]
 [connection signal="pressed" from="CanvasLayer/ReturnHome" to="." method="_on_return_home_pressed"]

@@ -14,6 +14,8 @@ func SaveToOptions(Category: String, Option: String, Value):
 	print_rich("[color=green]Updated CFG with ", Category, " ",  Option, " ", Value)
 
 
+
+
 func ResetCFG():
 	var Options = ConfigFile.new()
 	var err = Options.load("user://options.cfg")
@@ -76,8 +78,8 @@ func _input(event: InputEvent) -> void:
 			queue_free()
 
 func _on_reset_options_pressed() -> void:
-	ResetCFG()
-	queue_free()
+	Options.ResetOptions(3)
+	Load.Refresh()
 
 
 func _on_debug_info_pressed() -> void:
@@ -146,3 +148,10 @@ func _on_tos_pressed() -> void:
 
 func _on_tos_hide_pressed() -> void:
 	%TermsOfService.hide()
+
+
+func _on_devgenid_pressed() -> void:
+	PopupGlobal.pop("GENERATED ID", Options.GenerateUniqueIdentifier(), get_canvas_layer_node())
+	## I would like everyone to know that I (Tobylerone) discovered the function get_canvas_layer_node()
+	## just now. I had no idea this function existed until now. This now means I should go back and update
+	## the Popup.pop logic to use this function instead of taking an argument. Hooray!

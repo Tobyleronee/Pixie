@@ -29,7 +29,7 @@ func _on_pressed() -> void:
 		print("Download completed !")
 		panel.hide()
 		PopupGlobal.pop("Video Downloaded!", "The video has successfully been downloaded.", canvas_layer)
-		track_editor.set_song("user://music/" + file_name.text + ".mp3")
+		track_editor.set_song("user://music/" + file_name.text + ".mp3", %TrackMusic)
 	else:
 		PopupGlobal.pop("Invalid Link!", "That link won't work! If you believe this is incorrect, please report the issue on GitHub.", canvas_layer)
 
@@ -37,3 +37,17 @@ func _on_pressed() -> void:
 
 func _on_cancel_button_pressed() -> void:
 	panel.hide()
+
+@onready var system_dialog: FileDialog = $"../../SystemUpload/SystemDialog"
+@onready var user_dialog: FileDialog = $"../../UserUpload/UserDialog"
+
+func _on_system_upload_pressed() -> void:
+	system_dialog.show()
+
+
+func _on_system_dialog_file_selected(path: String) -> void:
+	Trackcontroller.set_song(path, %TrackMusic)
+
+
+func _on_user_upload_pressed() -> void:
+	user_dialog.show()

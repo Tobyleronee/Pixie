@@ -24,7 +24,7 @@ func GetCustomizeOptions():
 	var TORETURN = [self.TrackName, self.TrackDescription, self.TrackDifficulty, self.TrackTags,
 	self.Song, self.Background, self.BackgroundColor, self.TrackSongName, self.TrackSongArtist,
 	self.TrackSongLink, self.TrackSpeed, self.TrackBPM, self.TrackRows, self.TileScaleOffset]
-	
+	## WARNING: CASE SENSITIVE. I'm aware how stupid this is.
 	return TORETURN
 
 func SetCustomizeOptions():
@@ -33,7 +33,7 @@ func SetCustomizeOptions():
 	self.TrackDifficulty = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/DifficultySelect".selected
 	self.TrackTags = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/TagSelect".text ## TODO: UPDATE LATER
 	if %TrackMusic.stream:
-		self.Song = %TrackMusic.stream
+		self.Song = %TrackMusic.stream.get_path()
 	else:
 		self.Song = ""
 	self.Background = "" ## TODO: SET UP LATER

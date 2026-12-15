@@ -4,14 +4,14 @@ extends Control
 @export var SceneHistory: Array[String]
 @export var progress: Array
 var time_elapsed = 0.0
-signal scene_loaded
 var scene_to_be_loaded = ""
 var Path = ""
 func LoadScene(PathToScene: String, Synchronous = false) -> void:
 	if get_tree().current_scene.scene_file_path != "res://Scenes/boot_screen.tscn":
 		SceneHistory.append(get_tree().current_scene.scene_file_path)
-	print(SceneHistory)
 	if not Synchronous:
+		## Setting Synchronous to true disables the loading screen entirely.
+		## Simply a QOL, have yet to find a use for it yet lmao.
 		get_tree().change_scene_to_file("res://Scenes/loading_screen.tscn")
 	Path = PathToScene
 	time_elapsed = Time.get_ticks_msec()
@@ -40,7 +40,6 @@ func _process(delta: float) -> void:
 			print(time_elapsed)
 			scene_loading = false
 			get_tree().change_scene_to_packed(scene_to_be_loaded)
-			print("Good evning")
 
 
 func _on_return_home_pressed() -> void:

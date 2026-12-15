@@ -75,16 +75,17 @@ func UpdateLength():
 @onready var layer_02: Node2D = %Layer02
 
 
-@onready var track_music: AudioStreamPlayer = %TrackMusic
+
+
 ## Setting the song should not be difficult. This function should stream
 ## line the process, making it incredibly simple to just change the song,
 ## especially when reloading a track multiple times.
-func set_song(file: String):
-	if track_music:
+func set_song(file: String, music: AudioStreamPlayer):
+	if music:
 		var FILE = FileAccess.open(file, FileAccess.READ)
-		var STR
+		var STR = AudioStreamMP3.new()
 		STR.data = FILE.get_buffer(FILE.get_length())
-		track_music.stream = STR
+		music.stream = STR
 	else:
 		print("Can't set the song: node missing!")
 

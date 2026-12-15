@@ -15,19 +15,27 @@ func _ready() -> void:
 
 func on_drag_up():
 	Dragging = false
+	
 func on_drag_down():
 	Dragging = true
+	
 func on_pause():
 	Playing = false
 	track_music.stop()
+	
 func on_play():
 	position.y = %EditorCam.position.y + 1920
 	Playing = true
 	Speed = Trackcontroller.TrackSpeed
-	#track_music.seek(position.y/Speed)
+	
+	print("Attempting to seek to:", str(-position.y/Speed))
 	track_music.play()
+	
+	track_music.seek(-position.y/Speed)
 func _process(delta: float) -> void:
 	if Playing:
 		position.y -= Speed * delta
+		if Options.GetOption("Editor", "FollowSyncBar"):
+			%EditorCam.position.y = position.y - 960
 	elif Dragging:
 		position.y = get_global_mouse_position().y

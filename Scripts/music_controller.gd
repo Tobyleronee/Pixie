@@ -20,6 +20,7 @@ func on_set():
 		if cursor == 0:
 			DUPE.button_pressed = true
 		DUPE.name = item
+		DUPE.tooltip_text = item
 		DUPE.Select.connect(on_song_toggle)
 		print("Added Item: ", DUPE)
 		vbox.add_child(DUPE)
