@@ -24,7 +24,8 @@ extends Node2D
 		print(Trackcontroller._selected_tile)
 	get():
 		return _selected_tile
-
+@export var HotbarSelected: int = 0
+signal HotbarChanged
 @onready var layer_01: Node2D = %Layer01
 @onready var layer_02: Node2D = %Layer02
 

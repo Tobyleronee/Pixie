@@ -1,12 +1,14 @@
 extends Control
 @onready var bar_hbox: HBoxContainer = $"../BarHbox"
 @onready var prop_label: Label = $PropLabel
-@onready var tile_scale: LineEdit = $PropertiesHbox/TileScale
-@onready var _rotation: LineEdit = $PropertiesHbox/Rotation
-@onready var v_pos: LineEdit = $PropertiesHbox/VPos
-@onready var hpos: LineEdit = $PropertiesHbox/Hpos
-@onready var properties_hbox: HBoxContainer = $PropertiesHbox
-@onready var Get: Button = $PropertiesHbox/GET
+@onready var _rotation: LineEdit = $ScrollContainer/PropertiesHbox/Rotation
+@onready var v_pos: LineEdit = $ScrollContainer/PropertiesHbox/VPos
+@onready var hpos: LineEdit = $ScrollContainer/PropertiesHbox/Hpos
+@onready var properties_hbox: HBoxContainer = $ScrollContainer/PropertiesHbox
+@onready var tile_scale: LineEdit = $ScrollContainer/PropertiesHbox/TileScale
+@onready var Get: Button = $ScrollContainer/PropertiesHbox/GET
+
+@onready var vscale: LineEdit = $ScrollContainer/PropertiesHbox/VSCALE
 
 func _ready() -> void:
 	Trackcontroller.TS.connect(_on_track_editor_ts)
@@ -21,6 +23,13 @@ func _on_track_editor_ts() -> void:
 		_rotation.text = str(Trackcontroller._selected_tile.Rotation)
 		v_pos.text = str(Trackcontroller._selected_tile.position.y)
 		hpos.text = str(Trackcontroller._selected_tile.position.x)
+		if Trackcontroller.SelectedTile.TileID == "1":
+			vscale.show()
+			vscale.text_changed.connect(on_v_scale_changed)
+			
+		else:
+			vscale.hide()
+			vscale.text_changed.disconnect(on_v_scale_changed)
 		self.show()
 		bar_hbox.hide()
 		Trackcontroller.SelectedTile.delete.connect(on_tile_deleted)
@@ -36,6 +45,9 @@ func _set_rotation(val: float):
 	print("Changed Rotation...")
 	Trackcontroller.SelectedTile.Rotation = _rotation.text
 	Trackcontroller.SelectedTile.UpdateVars()
+func on_v_scale_changed(new_text):
+	Trackcontroller.SelectedTile.VerticalScale = float(new_text)
+	
 
 func _set_pos(val: float):
 	print("Changed Position...")

@@ -204,18 +204,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_1cyln")
 
-[node name="PropertiesHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=303874946]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=615811578]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 56.0
 grow_horizontal = 2
 grow_vertical = 2
+vertical_scroll_mode = 0
 
-[node name="TileScale" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=1287278575]
+[node name="PropertiesHbox" type="HBoxContainer" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer" unique_id=303874946]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TileScale" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=1287278575]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 text = "1"
 placeholder_text = "Scale"
@@ -224,9 +231,11 @@ max_length = 3
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 
-[node name="Rotation" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=235073944]
+[node name="Rotation" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=235073944]
+custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Rotation"
 alignment = 1
@@ -234,9 +243,11 @@ max_length = 3
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 
-[node name="VPos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=2087739635]
+[node name="VPos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=2087739635]
+custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Vertical Position"
 alignment = 1
@@ -244,9 +255,11 @@ max_length = 10
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 
-[node name="Hpos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=1287656161]
+[node name="Hpos" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=1287656161]
+custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Horizontal Position"
 alignment = 1
@@ -254,9 +267,23 @@ max_length = 5
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 
-[node name="GET" type="Button" parent="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox" unique_id=762866601]
+[node name="GET" type="Button" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=762866601]
+custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+size_flags_vertical = 8
 text = "GET"
+
+[node name="VSCALE" type="LineEdit" parent="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox" unique_id=1151019504]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Vertical Scale"
+alignment = 1
+max_length = 5
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
 
 [node name="PropLabel" type="Label" parent="CanvasLayer/EditorGUI/BottomBar/Properties" unique_id=181166984]
 layout_mode = 1
@@ -741,6 +768,7 @@ mouse_filter = 2
 
 [node name="Layer01" type="Node2D" parent="." unique_id=1448640721]
 unique_name_in_owner = true
+process_mode = 1
 z_index = 1
 
 [node name="Layer02" type="Node2D" parent="." unique_id=1812445729]
@@ -822,10 +850,10 @@ bus = &"LevelMusic"
 [connection signal="toggled" from="CanvasLayer/EditorGUI/LayerHbox/EffectToggle" to="." method="_on_effect_toggle_toggled"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/BottomBar/BarHbox/HotbarShow" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_show_pressed"]
 [connection signal="toggled" from="CanvasLayer/EditorGUI/BottomBar/BarHbox/Options" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_options_toggled"]
-[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/TileScale" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_tile_scale_text_changed"]
-[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/Rotation" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_rotation_text_changed"]
-[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/VPos" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_v_pos_text_changed"]
-[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/PropertiesHbox/Hpos" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_hpos_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox/TileScale" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_tile_scale_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox/Rotation" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_rotation_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox/VPos" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_v_pos_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/EditorGUI/BottomBar/Properties/ScrollContainer/PropertiesHbox/Hpos" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_hpos_text_changed"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/BottomBar/Properties/Back" to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem01" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem02" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]

@@ -5,7 +5,14 @@ class_name HotbarTileItem
 
 func _ready() -> void:
 	self.pressed.connect(_on_pressed)
-
+	Trackcontroller.HotbarChanged.connect(on_hotbar_change)
 func _on_pressed() -> void:
-	
-	print(Trackcontroller.SelectedTile)
+	Trackcontroller.HotbarSelected = self.TileID
+	Trackcontroller.HotbarChanged.emit()
+	print(Trackcontroller.HotbarSelected)
+
+func on_hotbar_change():
+	if Trackcontroller.HotbarSelected == TileID:
+		self_modulate.v = .5
+	else:
+		self_modulate.v = 1

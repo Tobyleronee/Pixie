@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://drssugepc2ilg"]
+
+[ext_resource type="Texture2D" uid="uid://dhp85sqxg2sne" path="res://Assets/Tiles/TileNoBG.png" id="1_rs2hr"]
+[ext_resource type="Script" uid="uid://ba38d21k6ngn6" path="res://Scripts/slidetile.gd" id="2_7ru5s"]
+[ext_resource type="Texture2D" uid="uid://utygqnrt6c2k" path="res://Assets/Tiles/SliderTileBottom.png" id="3_4puhf"]
+[ext_resource type="Texture2D" uid="uid://1quwrunsot66" path="res://Assets/Tiles/SliderTileMiddle.png" id="4_xkjrm"]
+[ext_resource type="Texture2D" uid="uid://dtkgbrkbewir5" path="res://Assets/Tiles/SliderTileTop.png" id="5_a2gyq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7vyp"]
+size = Vector2(212, 433)
+
+[node name="SlideTile" type="TextureButton" unique_id=1684704324 node_paths=PackedStringArray("Area")]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -261.5829
+offset_right = 219.0
+offset_bottom = 261.58362
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+texture_normal = ExtResource("1_rs2hr")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_7ru5s")
+TileID = "1"
+TileName = "Slide Tile"
+Area = NodePath("SnapArea")
+UseCustomProperties = true
+metadata/_custom_type_script = "uid://kv24omr8eo6g"
+
+[node name="SnapArea" type="Area2D" parent="." unique_id=1641976982]
+position = Vector2(216, 264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnapArea" unique_id=1080839685]
+shape = SubResource("RectangleShape2D_r7vyp")
+
+[node name="SlideBottom" type="TextureRect" parent="." unique_id=224786923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = 89.0
+offset_right = 185.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_4puhf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlideMid" type="TextureRect" parent="." unique_id=1510877234]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -185.0
+offset_top = -404.58362
+offset_right = 185.0
+offset_bottom = -151.44019
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+mouse_filter = 2
+texture = ExtResource("4_xkjrm")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="SlideMid" unique_id=1246885123]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+
+[node name="SlideTop" type="TextureRect" parent="." unique_id=1425124507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -279.0
+offset_right = 185.0
+offset_bottom = -89.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_a2gyq")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="area_entered" from="SnapArea" to="." method="_on_snap_area_area_entered"]
+[connection signal="button_down" from="SlideMid/Button" to="." method="_on_button_down"]
+[connection signal="button_up" from="SlideMid/Button" to="." method="_on_button_up"]
