@@ -451,6 +451,7 @@ custom_minimum_size = Vector2(50, 5)
 layout_mode = 2
 
 [node name="TrackName" type="LineEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=1924594116]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -460,6 +461,7 @@ alignment = 1
 max_length = 32
 
 [node name="TrackDescription" type="TextEdit" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox" unique_id=699611484]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(750, 150)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -517,6 +519,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 32
 text = "Song:
 Not Selected"
+text_overrun_behavior = 1
 script = ExtResource("19_k7y2u")
 
 [node name="BackgroundSelect" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=1338230298]
@@ -526,6 +529,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 32
 text = "Background:
 Not Selected"
+text_overrun_behavior = 1
 
 [node name="ColorSelect" type="ColorPickerButton" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=1741847545]
 custom_minimum_size = Vector2(247, 0)
@@ -684,7 +688,7 @@ root_subfolder = "user://music"
 filters = PackedStringArray("*.mp3", "*.ogg")
 use_native_dialog = true
 
-[node name="CancelButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1123079430]
+[node name="ApplyButton" type="Button" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1123079430]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 1
 anchors_preset = 7
@@ -692,14 +696,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -26.5
-offset_top = -23.0
-offset_right = 26.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
-text = "Cancel"
+text = "Apply"
 
 [node name="Progress" type="ProgressBar" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel" unique_id=1018849704]
 layout_mode = 1
@@ -837,4 +841,4 @@ bus = &"LevelMusic"
 [connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/SystemUpload/SystemDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_dialog_file_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_user_upload_pressed"]
 [connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload/UserDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_dialog_file_selected"]
-[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/CancelButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/ApplyButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_cancel_button_pressed"]

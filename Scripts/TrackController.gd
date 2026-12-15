@@ -3,7 +3,7 @@ extends Node2D
 ### This is gonna be the main controller script for all of the
 ### data related to the current track. This is likely a very
 ### sensitive script, so be careful when messing with it!
-
+@export var TrackToLoad: String
 @export var EditorLayer: int = 0 ## Layer 0: Gameplay, Layer 1: Effects
 @export var EditorRows: int = 3
 @export var EditorRowPositions: Array
@@ -25,7 +25,8 @@ extends Node2D
 	get():
 		return _selected_tile
 
-
+@onready var layer_01: Node2D = %Layer01
+@onready var layer_02: Node2D = %Layer02
 
 var Data = {
 	"Track Info": {
@@ -38,14 +39,17 @@ var Data = {
 	"BackgroundColor": Color(),
 	"Artist": "N/A",
 	"SongTitle": "N/A",
-	"SongLink": "N/A", ## Link to download the song if hosted online.
+	#"SongLink": "N/A", ## Link to download the song if hosted online.
+	"Speed": 500.0,
+	"BPM": 0,
 	"Difficulty": "Easy",
 	"Rows": 3,
 	"Length": 200,
-
-	"Version": ProjectSettings.get_setting("application/config/version")
-
 },
+"Hidden": {
+	"Version": ProjectSettings.get_setting("application/config/version")
+},
+
 	"Track Data": { ## 0.1.2 changes the internal names of these
 		## to use "track" instead of "level". Surely I won't regret
 		## This later, right?
@@ -62,6 +66,34 @@ var DefaultData = Data
 signal TS
 
 
+## Loads a track based on the Trackcontroller.TrackToLoad variable.
+## WARNING: this is very sensitive. Scary, I know!!
+func LoadTrack(ToLoad: String):
+	var Config = ConfigFile.new()
+	var err = Config.load("user://SavedTracks.cfg")
+	if err != OK:
+		print(err)
+	Trackcontroller.Data = Config.get_value(ToLoad, "Data")
+	print(Trackcontroller.Data)
+	## Tile Placing
+	for item in Trackcontroller.Data["Track Data"]:
+		var tile = Trackcontroller.Data["Track Data"][item]
+		print("TileToPlace: ", tile)
+		var TileToPlace = load("res://Scenes/basictile.tscn").instantiate()
+		TileToPlace.ID = tile[1]
+		TileToPlace.position.x = tile[2]
+		TileToPlace.position.y = tile[3]
+		TileToPlace.IsPlacedManually = false
+		if layer_01:
+			layer_01.add_child(TileToPlace)
+	## Detail Placing
+	
+	## Properties
+	customize_layer.UpdateCustomizeOptions()
+func _ready() -> void:
+	if Trackcontroller.TrackToLoad:
+		LoadTrack(Trackcontroller.TrackToLoad)
+
 func TileSelected():
 	print("Word")
 	TS.emit()
@@ -71,8 +103,7 @@ func UpdateLength():
 	if %PositionScroll:
 		%PositionScroll.max_value = (Trackcontroller.TrackLength)+1000
 		print("Updated Track Length:", Trackcontroller.TrackLength)
-@onready var layer_01: Node2D = %Layer01
-@onready var layer_02: Node2D = %Layer02
+
 
 
 
@@ -81,13 +112,13 @@ func UpdateLength():
 ## line the process, making it incredibly simple to just change the song,
 ## especially when reloading a track multiple times.
 func set_song(file: String, music: AudioStreamPlayer):
-	if music:
+	if music and file != "":
 		var FILE = FileAccess.open(file, FileAccess.READ)
 		var STR = AudioStreamMP3.new()
 		STR.data = FILE.get_buffer(FILE.get_length())
 		music.stream = STR
 	else:
-		print("Can't set the song: node missing!")
+		print("Can't set the song: node missing or file blank!")
 
 @onready var customize_layer: Panel = %CustomizeLayer
 func save_track():
@@ -99,10 +130,13 @@ func save():
 	var DICT = DefaultData
 	var i = 0
 	var Properties = customize_layer.GetCustomizeOptions()
-	for item in DICT["Track Info"]:
-		DICT["Track Info"][item] = Properties[i]
-		i += 1
-
+	if DICT["Track Info"]["Name"] != "":
+		for item in DICT["Track Info"]:
+			DICT["Track Info"][item] = Properties[i]
+			i += 1
+	else:
+		PopupGlobal.pop("Warning", "Please set a Track Name!", get_canvas_layer_node())
+		return
 	### SAVE TILES
 	var tile
 	i = 0

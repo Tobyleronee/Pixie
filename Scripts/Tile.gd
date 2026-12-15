@@ -19,7 +19,10 @@ class_name Tile
 @export var Scale: Vector2 ## If applicable
 @export var Rotation: String
 @export var CustomProperties: Dictionary
-
+## IsPlacedManually determines whether or not the tile should snap it's position on the X & Y axis.
+## When loading a track, they should not snap their position, especially since it removes a lot of
+## precision.
+@export var IsPlacedManually = true
 
 ### The vast majority of this code is lifted from the old
 ### tile code. This will hopefully allow for easier tile additions
@@ -42,6 +45,9 @@ var data = LevelController.DefaultLevelData
 
 func GetTile():
 	var VarArray = []
+	## ARRAY:
+	## [Tyle Type, Tyle #, X, Y, Rotation, Scale, Custom]
+	VarArray.append(self.TileID)
 	VarArray.append(self.ID)
 	VarArray.append(self.Position.x)
 	VarArray.append(self.Position.y)
@@ -90,13 +96,14 @@ func _ready() -> void:
 	if (-global_position.y)+VbarOffset > Trackcontroller.TrackLength:
 		Trackcontroller.TrackLength = (-global_position.y)+VbarOffset
 		get_tree().current_scene.UpdateLength()
-	global_position.x = closest(global_position.x, Trackcontroller.EditorRowPositions)-Offset
-	global_position.y -= Offset
+	if self.IsPlacedManually:
+		Trackcontroller.SelectedTile = self
+		#Trackcontroller.TileSelected()
+		global_position.y = snapped(global_position.y, 100)
+		global_position.x = closest(global_position.x, Trackcontroller.EditorRowPositions)-Offset
+		global_position.y -= Offset
 	print("Set At: ", global_position.x)
 	UpdateVars()
-	Trackcontroller.SelectedTile = self
-	#Trackcontroller.TileSelected()
-	global_position.y = snapped(global_position.y, 100)
 func _on_button_up() -> void:
 	dragging = false
 	global_position.y = snapped(global_position.y, 100)

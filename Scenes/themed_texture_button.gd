@@ -5,11 +5,5 @@ extends ThemedTextureButton
 @onready var level_name: LineEdit = $"../LevelName"
 
 func _on_pressed() -> void:
-	var Config = ConfigFile.new()
-	
-	var err = Config.load("user://SavedTracks.cfg")
-	if err != OK:
-		return
-	LevelController.LevelData = LevelController.DefaultLevelData ## Fallback
-	LevelController.LevelData = Config.get_value(level_name.text, "Level")
-	Load.LoadScene("res://Scenes/editor.tscn")
+	Trackcontroller.TrackToLoad = level_name.text
+	Load.LoadScene("res://Scenes/track_editor.tscn")

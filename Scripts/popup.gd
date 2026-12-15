@@ -8,7 +8,7 @@ extends Control
 @export var Content: String = "Content"
 
 func pop(TEXT: String, CONTENT: String, CANVAS: CanvasLayer, TIME: float = 5):
-
+	
 	var POPUP = load("res://Scenes/popup.tscn").instantiate()
 	CANVAS.add_child(POPUP)
 	print("Time To Stay: ", str(TIME))

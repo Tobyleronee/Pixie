@@ -40,6 +40,7 @@ func _on_cancel_button_pressed() -> void:
 
 @onready var system_dialog: FileDialog = $"../../SystemUpload/SystemDialog"
 @onready var user_dialog: FileDialog = $"../../UserUpload/UserDialog"
+@onready var song_select: Button = $"../../../../CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/SongSelect"
 
 func _on_system_upload_pressed() -> void:
 	system_dialog.show()
@@ -47,6 +48,8 @@ func _on_system_upload_pressed() -> void:
 
 func _on_system_dialog_file_selected(path: String) -> void:
 	Trackcontroller.set_song(path, %TrackMusic)
+	song_select.text = "Song: \n" + path
+	song_select.tooltip_text = path
 
 
 func _on_user_upload_pressed() -> void:

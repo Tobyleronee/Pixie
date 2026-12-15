@@ -28,8 +28,8 @@ func GetCustomizeOptions():
 	return TORETURN
 
 func SetCustomizeOptions():
-	self.TrackName = $CustomizeLayerMargins/CustomizeLayerVbox/TrackName.text
-	self.TrackDescription = $CustomizeLayerMargins/CustomizeLayerVbox/TrackDescription.text
+	self.TrackName = %TrackName.text
+	self.TrackDescription = %TrackDescription.text
 	self.TrackDifficulty = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/DifficultySelect".selected
 	self.TrackTags = $"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/TagSelect".text ## TODO: UPDATE LATER
 	if %TrackMusic.stream:
@@ -48,7 +48,18 @@ func SetCustomizeOptions():
 	print(GetCustomizeOptions())
 	PopupGlobal.pop("Saved Options", ":3", $"../../..", 1)
 	
-
+func UpdateCustomizeOptions():
+	%TrackName.text = Trackcontroller.Data["Track Info"]["Name"]
+	%TrackDescription.text = Trackcontroller.Data["Track Info"]["Description"]
+	## Diff Later
+	$"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/TagSelect".text = str(Trackcontroller.Data["Track Info"]["Tags"])
+	Trackcontroller.set_song(Trackcontroller.Data["Track Info"]["Song"], %TrackMusic)
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/ColorSelect".color = Trackcontroller.Data["Track Info"]["BackgroundColor"]
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongName".text = Trackcontroller.Data["Track Info"]["SongTitle"]
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongArtist".text = Trackcontroller.Data["Track Info"]["Artist"]
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Speed".text = str(Trackcontroller.Data["Track Info"]["Speed"])
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/BPM".text = str(Trackcontroller.Data["Track Info"]["BPM"])
+	SetCustomizeOptions() ## To Update :3
 func _on_options_toggled(toggled_on: bool) -> void:
 	customize_layer_node.visible = true
 	if gameplay_toggle.button_pressed:
