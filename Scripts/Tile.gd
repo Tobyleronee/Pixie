@@ -17,7 +17,7 @@ class_name Tile
 @export var ID: int ## For selecting logic, may be used later.
 @export var Position: Vector2
 @export var Scale: Vector2 ## If applicable
-@export var Rotation: String
+@export var Rotation: float
 @export var CustomProperties: Dictionary
 ## IsPlacedManually determines whether or not the tile should snap it's position on the X & Y axis.
 ## When loading a track, they should not snap their position, especially since it removes a lot of
@@ -42,8 +42,12 @@ var path = "user://level.json"
 var data = LevelController.DefaultLevelData
 
 
-
+## There is currently an issue with rotated tiles that makes them
+## not function properly. When dragged, they snap to the wrong
+## location, and when saving and reloading, their X position
+## is always extremely innacurate.
 func GetTile():
+	UpdateVars()
 	var VarArray = []
 	## ARRAY:
 	## [Tyle Type, Tyle #, X, Y, Rotation, Scale, Custom]
@@ -63,7 +67,7 @@ func UpdateVars():
 	## saving tracks, or to check precision.
 	self.Position = global_position
 	self.Scale = scale
-	#self.Rotation = str(rotation_degrees)
+	self.Rotation = rotation_degrees
 	self.ID = Trackcontroller.TotalTiles
 	self.Offset = size.x*self.scale.x/2
 
@@ -97,6 +101,7 @@ func _ready() -> void:
 		Trackcontroller.TrackLength = (-global_position.y)+VbarOffset
 		get_tree().current_scene.UpdateLength()
 	if self.IsPlacedManually:
+		print("Manually Placing Tile...")
 		Trackcontroller.SelectedTile = self
 		#Trackcontroller.TileSelected()
 		global_position.y = snapped(global_position.y, 100)
@@ -104,6 +109,7 @@ func _ready() -> void:
 		global_position.y -= Offset
 	print("Set At: ", global_position.x)
 	UpdateVars()
+
 func _on_button_up() -> void:
 	dragging = false
 	global_position.y = snapped(global_position.y, 100)
@@ -120,7 +126,9 @@ func _on_button_up() -> void:
 	global_position.x = closest(global_position.x+Offset, Trackcontroller.EditorRowPositions)-Offset
 
 func _on_button_down() -> void:
+	get_parent().move_child(self, get_parent().get_children().size())
 	Trackcontroller.SelectedTile = $"."
-	offset = get_global_mouse_position() - global_position
+	## Move tile to front
+	offset = get_global_mouse_position() - global_position 
 	dragging = true
 	print("dragging...", global_position)

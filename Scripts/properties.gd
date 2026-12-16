@@ -43,7 +43,7 @@ func on_tile_deleted():
 	bar_hbox.show()
 func _set_rotation(val: float):
 	print("Changed Rotation...")
-	Trackcontroller.SelectedTile.Rotation = _rotation.text
+	Trackcontroller.SelectedTile.Rotation = float(_rotation.text)
 	Trackcontroller.SelectedTile.UpdateVars()
 func on_v_scale_changed(new_text):
 	Trackcontroller.SelectedTile.VerticalScale = float(new_text)

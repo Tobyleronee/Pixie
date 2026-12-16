@@ -5,8 +5,6 @@ extends Node2D
 
 
 func _unhandled_input(event: InputEvent) -> void:
-
-	
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			print("Attempting to place tile at", get_global_mouse_position())

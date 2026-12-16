@@ -80,10 +80,12 @@ func LoadTrack(ToLoad: String):
 	for item in Trackcontroller.Data["Track Data"]:
 		var tile = Trackcontroller.Data["Track Data"][item]
 		print("TileToPlace: ", tile)
-		var TileToPlace = load("res://Scenes/basictile.tscn").instantiate()
+		var TileToPlace = load("res://Assets/Tiles/TileScenes/basictile.tscn").instantiate()
 		TileToPlace.ID = tile[1]
 		TileToPlace.position.x = tile[2]
 		TileToPlace.position.y = tile[3]
+		TileToPlace.rotation = tile[4]
+		TileToPlace.scale = Vector2(tile[5], tile[5])
 		TileToPlace.IsPlacedManually = false
 		if layer_01:
 			layer_01.add_child(TileToPlace)
