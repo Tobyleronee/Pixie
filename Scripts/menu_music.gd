@@ -58,8 +58,27 @@ func Fade(val: float):
 		print("Fading Audio")
 		var tween = get_tree().create_tween()
 		tween.tween_property(MenuMusic, "volume_linear", val, 1).set_ease(Tween.EASE_OUT)
+		await tween.finished
+		stop_music()
 
 
+func Fade_In():
+	MenuMusic.IS_PLAYING = true
+	play()
+	print("Fading Audio in")
+	var tween = get_tree().create_tween()
+	tween.tween_property(MenuMusic, "volume_linear", 1, 1).set_ease(Tween.EASE_OUT)
+		
+
+func Toggle(check, val: float):
+	if check != true:
+		print("Fading Audio")
+		var tween = get_tree().create_tween()
+		tween.tween_property(MenuMusic, "volume_linear", val, 1).set_ease(Tween.EASE_OUT)
+		await tween.finished
+		stop_music()
+	else:
+		Fade_In()
 
 func _notification(what):
 	match what:

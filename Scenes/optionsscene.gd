@@ -31,6 +31,7 @@ func ResetCFG():
 	Options.set_value("Global", "Window", 0)
 	Options.set_value("Global", "Graphics", 0)
 	Options.set_value("Global", "DarkTheme", false)
+	Options.set_value("Global", "MenuMusic", true)
 	Options.set_value("Global", "CustomTheme", null)
 	Options.set_value("Global", "UseCustomTheme", false)
 	Options.set_value("Editor", "FollowSyncBar", false)
@@ -133,25 +134,24 @@ func _switch_page(amount: int) -> void:
 		self.Page = 0
 	get_node(self.Pages[self.Page]).show()
 	
-
 func _on_right_tab_pressed() -> void:
 	_switch_page(1)
 
 func _on_left_tab_pressed() -> void:
 	_switch_page(-1)
 
-
 func _on_tos_pressed() -> void:
 	%TermsOfService.show()
-	
-
 
 func _on_tos_hide_pressed() -> void:
 	%TermsOfService.hide()
-
 
 func _on_devgenid_pressed() -> void:
 	PopupGlobal.pop("GENERATED ID", Options.GenerateUniqueIdentifier(), get_canvas_layer_node())
 	## I would like everyone to know that I (Tobylerone) discovered the function get_canvas_layer_node()
 	## just now. I had no idea this function existed until now. This now means I should go back and update
 	## the Popup.pop logic to use this function instead of taking an argument. Hooray!
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	Options.SetOption("Global", "MenuMusic", toggled_on)
+	MenuMusic.Toggle(toggled_on, 0)

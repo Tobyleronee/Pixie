@@ -1,9 +1,8 @@
 extends TextureButton
 
 func _on_pressed() -> void:
-	var Config = ConfigFile.new()
-	var err = Config.load("user://options.cfg")
-	if Config.get_value("Editor", "LegacyEditor"):
+
+	if Options.GetOption("Editor", "LegacyEditor"):
 		LevelController.LevelData = LevelController.DefaultLevelData
 		LevelController.SavedLevelData = LevelController.DefaultLevelData
 		print("Reset LevelData & SavedLevelData")

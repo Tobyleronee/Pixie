@@ -27,6 +27,7 @@ func _ready() -> void:
 	$OptionsVBox/RandHbox/DisableBGParticle.button_pressed = Options.get_value("Global", "DisableBGParticles")
 	$OptionsVBox/EditorHbox3/LegacyEditor.button_pressed = Options.get_value("Editor", "LegacyEditor")
 	$"OptionsVBox/VideoOptionsHbox2/Dark Theme".button_pressed = Options.get_value("Global", "DarkTheme")
+	$OptionsVBox/AudioExtrasHbox/MenuMusic.button_pressed = Options.get_value("Global", "MenuMusic")
 	$OptionsVBox/VideoOptionsHbox2/CustomTheme.button_pressed = Options.get_value("Global", "UseCustomTheme")
 	var VsyncOpt = [DisplayServer.VSYNC_ENABLED, DisplayServer.VSYNC_DISABLED, DisplayServer.VSYNC_ADAPTIVE, DisplayServer.VSYNC_MAILBOX]
 	DisplayServer.window_set_vsync_mode(VsyncOpt[Options.get_value("Global", "Vsync")])

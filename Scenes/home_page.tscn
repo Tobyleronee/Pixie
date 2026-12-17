@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://ckw0kqiofapb4" path="res://Assets/Textures/PixieLogoReducedKerning.png" id="5_6pc04"]
 [ext_resource type="Texture2D" uid="uid://cmgjbuyxbdsl1" path="res://Assets/Textures/PixMusicNote.png" id="5_fg10g"]
 [ext_resource type="Texture2D" uid="uid://cfqdh3ei7bb5h" path="res://Assets/Textures/CurnoxCogWheelWithOutLineThankYouTwin.png" id="10_45kqk"]
+[ext_resource type="PackedScene" uid="uid://cvwrenauq04io" path="res://Scenes/theme_controller.tscn" id="12_ehacu"]
 [ext_resource type="Texture2D" uid="uid://cxo0h5xw46b2j" path="res://Assets/Textures/MenuCardspng_2.png" id="14_w5jns"]
-[ext_resource type="Script" uid="uid://cko1hsxcs5wrp" path="res://Scripts/theme_controller.gd" id="15_cdtpw"]
 [ext_resource type="Texture2D" uid="uid://crkc36c3jqlpn" path="res://Assets/Textures/MenuCardspng_1.png" id="15_fg10g"]
 [ext_resource type="Texture2D" uid="uid://bgsi0xak0lrui" path="res://Assets/Textures/MenuCardspng_3.png" id="16_nwp2f"]
 [ext_resource type="Script" uid="uid://cqb82ns1aktke" path="res://Scripts/ThemedTextureButton.gd" id="17_dxlao"]
@@ -255,5 +255,4 @@ script = ExtResource("17_dxlao")
 SceneToLoad = "res://Scenes/editor_levels.tscn"
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
-[node name="ThemeController" type="Node" parent="." unique_id=1942505377]
-script = ExtResource("15_cdtpw")
+[node name="ThemeController" parent="." unique_id=1676113089 instance=ExtResource("12_ehacu")]

@@ -3,7 +3,6 @@ extends TextureButton
 ### I am fully aware of a much more efficient way of creating buttons now.
 ### This button will use the old method while I work on fixing the many issues
 ### Pixie currently has. Cheers
-# Called when the node enters the scene tree for the first time.
 
 var tween := Tween.new()
 func _on_mouse_entered() -> void:

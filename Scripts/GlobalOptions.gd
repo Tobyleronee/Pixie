@@ -5,6 +5,7 @@ const OptionsPath = "user://options.cfg"
 var DefaultGlobalOptions = {
 	"MusicVolume": 0,
 	"SFXVolume": 0,
+	"MenuMusic": false,
 	"DisableSplash": false,
 	"DisableBGParticles": false,
 	"OutputDevice": 0,

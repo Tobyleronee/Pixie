@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvwrenauq04io"]
+
+[ext_resource type="Script" uid="uid://cko1hsxcs5wrp" path="res://Scripts/theme_controller.gd" id="1_358y8"]
+
+[node name="ThemeController" type="Node" unique_id=1676113089]
+script = ExtResource("1_358y8")

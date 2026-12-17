@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cjndvhuqi6fic" path="res://Assets/Textures/DiscordThing.png" id="23_gc10f"]
 [ext_resource type="Texture2D" uid="uid://cihahuewh1lhf" path="res://Assets/Textures/Githubthing.png" id="24_7kgqc"]
 [ext_resource type="Texture2D" uid="uid://0tsotac38awb" path="res://Assets/Misc/LiterallyAFuckingCircle.png" id="25_hmxnl"]
+[ext_resource type="PackedScene" uid="uid://cvwrenauq04io" path="res://Scenes/theme_controller.tscn" id="27_gc10f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qcivb"]
 font_size = 128
@@ -178,6 +179,12 @@ theme_override_font_sizes/font_size = 32
 placeholder_text = "Audio Delay"
 max_length = 4
 script = ExtResource("7_o88n5")
+
+[node name="MenuMusic" type="CheckButton" parent="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox" unique_id=278695723]
+layout_mode = 2
+tooltip_text = "Toggle the menu music that shuffles when not in the track editor."
+theme_override_font_sizes/font_size = 32
+text = "Menu Music"
 
 [node name="VideoOptionsHbox" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=1505084600]
 layout_mode = 2
@@ -977,6 +984,8 @@ stretch_mode = 5
 script = ExtResource("22_wxr1c")
 metadata/_custom_type_script = "uid://cqb82ns1aktke"
 
+[node name="ThemeController" parent="." unique_id=1676113089 instance=ExtResource("27_gc10f")]
+
 [connection signal="changed" from="GlobalOptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_changed"]
 [connection signal="drag_ended" from="GlobalOptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="." method="_on_music_volume_drag_ended"]
 [connection signal="drag_ended" from="GlobalOptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" to="GlobalOptionsPanel/OptionsVBox/MusicVolumeHBox/MusicVolume" method="_on_drag_ended"]
@@ -984,6 +993,7 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [connection signal="drag_ended" from="GlobalOptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" to="GlobalOptionsPanel/OptionsVBox/SFXVolumeHBox/SFXVolume" method="_on_drag_ended"]
 [connection signal="item_selected" from="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox/OutputDeviceOptions" to="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox/OutputDeviceOptions" method="_on_item_selected"]
 [connection signal="text_changed" from="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox/AudioDelay" to="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox/AudioDelay" method="_on_text_changed"]
+[connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox/MenuMusic" to="." method="_on_check_button_toggled"]
 [connection signal="text_submitted" from="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" to="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/MaxFramerate" method="_on_text_submitted"]
 [connection signal="item_selected" from="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" to="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/VsyncSel" method="_on_item_selected"]
 [connection signal="item_selected" from="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/Window" to="GlobalOptionsPanel/OptionsVBox/VideoOptionsHbox/Window" method="_on_item_selected"]

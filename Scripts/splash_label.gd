@@ -6,17 +6,15 @@ extends Label
 var SplashList = []
 func _ready() -> void:
 	MenuMusic.play_music()
-	if randi_range(1, 50) == 1:
+	if randi_range(1, 500) == 1:
 		logo.texture = preload("uid://b6oab6ehlosg")
-	var time = Time.get_datetime_dict_from_system()
-	var month = time["month"]
+
+	var month = Time.get_datetime_dict_from_system()["month"]
 	if month < 11:
 		winter_particle.queue_free()
-	var Options = ConfigFile.new()
-	var err = Options.load("user://options.cfg")
-	if err != 0: print("err: ", err)
-	if Options.get_value("Global", "DisableSplash"):
-		hide()
+
+	if Options.GetOption("Global", "DisableSplash"):
+		get_parent().queue_free()
 	else:
 		animation_player.play("SplashTextLoop")
 		var SplashFile = FileAccess.open("res://Assets/TextFiles/SplashTexts.txt", FileAccess.READ)

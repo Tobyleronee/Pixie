@@ -36,3 +36,5 @@ Bug Fixes & Improvements:
 	- Added a "Return Home" button to the loading scene as a fail safe in case an error occurs.
 	- Fixed option button item scale and updated their colors to match the theme.
 	- Moved the corner socials to the options menu, moved the version label to the top right of the home screen.
+	- FPS now limits when unfocused
+	- 
