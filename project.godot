@@ -8,23 +8,16 @@
 
 config_version=5
 
-[accelbyte]
-
-base_url="https://tobylerone-pixie.prod.gamingservices.accelbyte.io"
-namespace="tobylerone-pixie"
-client_id="b34b4348d0c84c5dad774f76c9babb48"
-client_secret=""
-
 [application]
 
 config/name="Pixie"
 config/description="A work in progress mobile game titled \"Pixie\". Inspired by Piano Tiles, this rhythm game will feature elements similar to those of other rhythm games, such as an editor, texture packs, and more!"
 config/version="0.1.2"
-run/main_scene="uid://bptobiae1wckq"
+run/main_scene="uid://bohneq4cqj482"
 config/features=PackedStringArray("4.8", "Mobile")
-boot_splash/bg_color=Color(0.58750033, 0.26002234, 0.8078312, 1)
+boot_splash/bg_color=Color(0.71694905, 0.4447872, 0.92285717, 1)
 boot_splash/image="uid://ckw0kqiofapb4"
-config/icon="uid://08cgm67lj6fv"
+config/icon="uid://flq8xdg7tcd5"
 
 [audio]
 
@@ -52,7 +45,6 @@ Options="*uid://dq21b3dbye7ab"
 window/size/viewport_width=1080
 window/size/viewport_height=1920
 window/size/mode=2
-window/size/borderless=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/handheld/orientation=1

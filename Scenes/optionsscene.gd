@@ -13,9 +13,6 @@ func SaveToOptions(Category: String, Option: String, Value):
 	Options.save("user://options.cfg")
 	print_rich("[color=green]Updated CFG with ", Category, " ",  Option, " ", Value)
 
-
-
-
 func ResetCFG():
 	var Options = ConfigFile.new()
 	var err = Options.load("user://options.cfg")
@@ -47,6 +44,7 @@ func ResetCFG():
 	Options.set_value("Editor", "RowSnapMode", false) ## false: area2d, true: mathematical
 	Options.set_value("Hidden", "Version", ProjectSettings.get_setting("application/config/version"))
 	Options.save("user://options.cfg")
+
 func _ready() -> void:
 	var Options = ConfigFile.new()
 	var err = Options.load("user://options.cfg")

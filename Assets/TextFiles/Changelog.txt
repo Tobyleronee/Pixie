@@ -37,4 +37,4 @@ Bug Fixes & Improvements:
 	- Fixed option button item scale and updated their colors to match the theme.
 	- Moved the corner socials to the options menu, moved the version label to the top right of the home screen.
 	- FPS now limits when unfocused
-	- 
+	- Options now load on launch, as opposed to when the options scene is loaded

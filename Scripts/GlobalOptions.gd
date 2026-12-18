@@ -90,6 +90,7 @@ func ResetOptions(OptionToReset: int):
 				print(item)
 				SetOption("Global", "item", DefaultHiddenOptions.get(item))
 			print("Reset All Options Values.")
+
 func GetOption(Section: String, Value: String):
 	var Options = ConfigFile.new()
 	var err = Options.load(OptionsPath)
@@ -102,3 +103,26 @@ func SetOption(Section: String, Value: String, Set: Variant):
 	if err != 0: print("err: ", err)
 	Options.set_value(Section, Value, Set)
 	Options.save(OptionsPath)
+
+## Function to apply the various settings. Useful for getting options on 
+## game launch, or when refreshing the Options Scene.
+func ApplyOptions():
+	var OptionsCFG = ConfigFile.new()
+	var err = OptionsCFG.load(OptionsPath)
+	if err != 0: print("err: ", err)
+	## AUDIO
+	AudioServer.set_bus_volume_db(3, OptionsCFG.get_value("Global", "MusicVolume"))
+	AudioServer.set_bus_volume_db(2, OptionsCFG.get_value("Global", "SFXVolume"))
+	## OUTPUT
+	var Devices = []
+	for device in AudioServer.get_output_device_list():
+		Devices.append(device)
+	AudioServer.output_device = Devices[OptionsCFG.get_value("Global", "OutputDevice")]
+	## VSYNC
+	var VsyncOpt = [DisplayServer.VSYNC_ENABLED, DisplayServer.VSYNC_DISABLED, DisplayServer.VSYNC_ADAPTIVE, DisplayServer.VSYNC_MAILBOX]
+	DisplayServer.window_set_vsync_mode(VsyncOpt[OptionsCFG.get_value("Global", "Vsync")])
+	## WINDOW
+	DisplayServer.window_set_mode(OptionsCFG.get_value("Global", "Window"))
+	## FRAMERATE
+	Engine.max_fps = int(OptionsCFG.get_value("Global", "Framerate"))
+	
