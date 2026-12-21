@@ -6,4 +6,4 @@ extends ThemedTextureButton
 
 func _on_pressed() -> void:
 	Trackcontroller.TrackToLoad = level_name.text
-	Load.LoadScene("res://Scenes/track_editor.tscn")
+	Load.LoadScene("res://Scenes/track_editor.tscn", false, "Loading Track: " + level_name.text)

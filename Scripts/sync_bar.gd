@@ -39,3 +39,11 @@ func _process(delta: float) -> void:
 			%EditorCam.position.y = position.y - 960
 	elif Dragging:
 		position.y = get_global_mouse_position().y
+
+
+func _on_tile_passthrough(area: Area2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_tile_exit(area: Area2D) -> void:
+	pass # Replace with function body.

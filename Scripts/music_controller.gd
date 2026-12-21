@@ -25,6 +25,7 @@ func on_set():
 		print("Added Item: ", DUPE)
 		vbox.add_child(DUPE)
 		cursor += 1
+		await get_tree().create_timer(.02).timeout
 
 func _on_close_pressed() -> void:
 	queue_free()

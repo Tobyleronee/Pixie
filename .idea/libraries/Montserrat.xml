@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Montserrat">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Assets/Montserrat.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

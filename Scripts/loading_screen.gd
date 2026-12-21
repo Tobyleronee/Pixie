@@ -3,12 +3,17 @@ extends Control
 @onready var loading_blur: ColorRect = $CanvasLayer/LoadingBlur
 @export var SceneHistory: Array[String]
 @export var progress: Array
+@onready var loading_label: Label = $CanvasLayer/LoadingLabel
 var time_elapsed = 0.0
 var scene_to_be_loaded = ""
 var Path = ""
-func LoadScene(PathToScene: String, Synchronous = false) -> void:
+@export var LoadingText = "Loading..."
+func LoadScene(PathToScene: String, Synchronous = false, Text = "Loading...") -> void:
 	if get_tree().current_scene.scene_file_path != "res://Scenes/boot_screen.tscn":
 		SceneHistory.append(get_tree().current_scene.scene_file_path)
+	## Just a QOL feature, allows track loading to have custom loading
+	## text and whatnot.
+	Load.LoadingText = Text
 	if not Synchronous:
 		## Setting Synchronous to true disables the loading screen entirely.
 		## Simply a QOL, have yet to find a use for it yet lmao.
@@ -27,7 +32,6 @@ func Back() -> void:
 		SceneHistory.erase(0)
 	else:
 		Load.LoadScene("res://Scenes/home_page.tscn")
-
 func _process(delta: float) -> void:
 	if scene_loading:
 		progress = []
@@ -37,7 +41,7 @@ func _process(delta: float) -> void:
 			scene_to_be_loaded = ResourceLoader.load_threaded_get(Path)
 			print_rich("[color=pink]Loading Progress: %s" % (progress[0]*100))
 			time_elapsed = Time.get_ticks_msec() - time_elapsed
-			print(time_elapsed)
+			#print(time_elapsed)
 			scene_loading = false
 			get_tree().change_scene_to_packed(scene_to_be_loaded)
 

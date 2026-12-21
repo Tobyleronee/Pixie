@@ -40,12 +40,20 @@ var offset = Vector2(0,0)
 var json = JSON.new()
 var path = "user://level.json"
 var data = LevelController.DefaultLevelData
-
-
+var VbarOffset = 1000
 ## There is currently an issue with rotated tiles that makes them
 ## not function properly. When dragged, they snap to the wrong
-## location, and when saving and reloading, their X position
+## location, and when saving and reloazding, their X position
 ## is always extremely innacurate.
+
+
+## SIZE X: 438
+## SIZE Y: 523.167
+
+## 90:
+## Switch Size X & Y
+
+
 func GetTile():
 	UpdateVars()
 	var VarArray = []
@@ -62,6 +70,14 @@ func GetTile():
 			VarArray.append(item)
 	return VarArray
 
+func GetCenter():
+	## I HATE MATH :(((
+	var SC = size*scale
+	
+	
+	var Center = abs(SC.x * cos(rotation)) + abs(SC.y * sin(rotation))/2
+	return Center
+
 func UpdateVars():
 	## Can be called outside of this script, can particularly be useful in
 	## saving tracks, or to check precision.
@@ -69,13 +85,15 @@ func UpdateVars():
 	self.Scale = scale
 	self.Rotation = rotation_degrees
 	self.ID = Trackcontroller.TotalTiles
-	self.Offset = size.x*self.scale.x/2
-
+	self.Offset = GetCenter()
+	print("Mid Point: ", str(self.Offset))
 
 func _process(delta: float) -> void:
 	if dragging == true:
 		global_position = get_global_mouse_position() - offset
 
+
+## Thank you eod from the Godot form, very cool!
 func closest(my_number:int, my_array:Array)->int:
 	# Initialize
 	var closest_num:int
@@ -91,7 +109,7 @@ func closest(my_number:int, my_array:Array)->int:
 	# Return closest number found
 	return closest_num
 
-var VbarOffset = 1000
+
 func _ready() -> void:
 	Trackcontroller.TotalTiles += 1
 	self.button_up.connect(_on_button_up)
@@ -105,7 +123,7 @@ func _ready() -> void:
 		Trackcontroller.SelectedTile = self
 		#Trackcontroller.TileSelected()
 		global_position.y = snapped(global_position.y, 100)
-		global_position.x = closest(global_position.x, Trackcontroller.EditorRowPositions)-Offset
+		global_position.x = closest(global_position.x-self.Offset, Trackcontroller.EditorRowPositions)-self.Offset
 		global_position.y -= Offset
 	print("Set At: ", global_position.x)
 	UpdateVars()

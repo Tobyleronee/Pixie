@@ -62,6 +62,9 @@ font_size = 32
 [sub_resource type="LabelSettings" id="LabelSettings_pe04i"]
 font_size = 32
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8p7n7"]
+size = Vector2(9999, 10)
+
 [node name="TrackEditor" type="Node2D" unique_id=166133882]
 editor_description = "This is the new and (hopefully!) improved track editor, to replace the outdated editor."
 script = ExtResource("1_dxngn")
@@ -840,6 +843,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 9
 
+[node name="SyncArea" type="Area2D" parent="SyncBar" unique_id=1428554175]
+position = Vector2(5535.5, 0)
+
+[node name="SyncCollider" type="CollisionShape2D" parent="SyncBar/SyncArea" unique_id=2052299197]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_8p7n7")
+
 [node name="TrackMusic" type="AudioStreamPlayer" parent="." unique_id=326785201]
 unique_name_in_owner = true
 bus = &"LevelMusic"
@@ -870,3 +880,5 @@ bus = &"LevelMusic"
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_user_upload_pressed"]
 [connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/UserUpload/UserDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_system_dialog_file_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/ApplyButton" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/VBoxContainer/UploadYouTube" method="_on_cancel_button_pressed"]
+[connection signal="area_entered" from="SyncBar/SyncArea" to="SyncBar" method="_on_tile_passthrough"]
+[connection signal="area_exited" from="SyncBar/SyncArea" to="SyncBar" method="_on_tile_exit"]
