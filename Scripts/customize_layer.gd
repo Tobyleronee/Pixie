@@ -71,3 +71,7 @@ func _on_apply_button_pressed() -> void:
 	customize_layer_node.visible = false
 	if gameplay_toggle.button_pressed:
 		layer_01.show()
+
+
+func _on_scale_offset_text_changed(new_text: String) -> void:
+	Trackcontroller.TileScaleOffset = float(new_text)

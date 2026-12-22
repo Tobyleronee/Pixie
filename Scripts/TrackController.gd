@@ -26,6 +26,7 @@ extends Node2D
 		return _selected_tile
 @export var HotbarSelected: int = 0
 signal HotbarChanged
+@export var TileScaleOffset: float = 1.0
 @onready var layer_01: Node2D = %Layer01
 @onready var layer_02: Node2D = %Layer02
 
@@ -80,15 +81,31 @@ func LoadTrack(ToLoad: String):
 	for item in Trackcontroller.Data["Track Data"]:
 		var tile = Trackcontroller.Data["Track Data"][item]
 		print("TileToPlace: ", tile)
-		var TileToPlace = load("res://Assets/Tiles/TileScenes/basictile.tscn").instantiate()
-		TileToPlace.ID = tile[1]
-		TileToPlace.position.x = tile[2]
-		TileToPlace.position.y = tile[3]
-		TileToPlace.rotation = tile[4]
-		TileToPlace.scale = Vector2(tile[5], tile[5])
-		TileToPlace.IsPlacedManually = false
-		if layer_01:
-			layer_01.add_child(TileToPlace)
+		var TileToPlace
+		match tile[0]:
+			"0":
+					
+				TileToPlace = load("res://Assets/Tiles/TileScenes/basictile.tscn").instantiate()
+				TileToPlace.ID = tile[1]
+				TileToPlace.position.x = tile[2]
+				TileToPlace.position.y = tile[3]
+				TileToPlace.rotation = tile[4]
+				TileToPlace.scale = Vector2(tile[5], tile[5])
+				TileToPlace.IsPlacedManually = false
+				if layer_01:
+					layer_01.add_child(TileToPlace)
+			"1":
+				TileToPlace = load("res://Assets/Tiles/TileScenes/slidetile.tscn").instantiate()
+				TileToPlace.ID = tile[1]
+				TileToPlace.position.x = tile[2]
+				TileToPlace.position.y = tile[3]
+				TileToPlace.rotation = tile[4]
+				TileToPlace.scale = Vector2(tile[5], tile[5])
+
+				TileToPlace.IsPlacedManually = false
+				if layer_01:
+					layer_01.add_child(TileToPlace)
+					TileToPlace.VerticalScale = tile[6]
 	## Detail Placing
 	
 	## Properties

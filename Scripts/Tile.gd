@@ -50,9 +50,6 @@ var VbarOffset = 1000
 ## SIZE X: 438
 ## SIZE Y: 523.167
 
-## 90:
-## Switch Size X & Y
-
 
 func GetTile():
 	UpdateVars()
@@ -73,10 +70,8 @@ func GetTile():
 func GetCenter():
 	## I HATE MATH :(((
 	var SC = size*scale
-	
-	
-	var Center = abs(SC.x * cos(rotation)) + abs(SC.y * sin(rotation))/2
-	return Center
+	#var Center = abs(SC.x * cos(rotation)) + abs(SC.y * sin(rotation))
+	return SC.x / 2.0
 
 func UpdateVars():
 	## Can be called outside of this script, can particularly be useful in
@@ -93,7 +88,7 @@ func _process(delta: float) -> void:
 		global_position = get_global_mouse_position() - offset
 
 
-## Thank you eod from the Godot form, very cool!
+## Thank you eod from the Godot help forums, very cool!
 func closest(my_number:int, my_array:Array)->int:
 	# Initialize
 	var closest_num:int
@@ -111,10 +106,10 @@ func closest(my_number:int, my_array:Array)->int:
 
 
 func _ready() -> void:
+	UpdateVars() ## Update vars once at the start, then again at the end.
 	Trackcontroller.TotalTiles += 1
 	self.button_up.connect(_on_button_up)
 	self.button_down.connect(_on_button_down)
-	var size = Vector2(1080, 1920)
 	if (-global_position.y)+VbarOffset > Trackcontroller.TrackLength:
 		Trackcontroller.TrackLength = (-global_position.y)+VbarOffset
 		get_tree().current_scene.UpdateLength()
@@ -123,8 +118,8 @@ func _ready() -> void:
 		Trackcontroller.SelectedTile = self
 		#Trackcontroller.TileSelected()
 		global_position.y = snapped(global_position.y, 100)
-		global_position.x = closest(global_position.x-self.Offset, Trackcontroller.EditorRowPositions)-self.Offset
-		global_position.y -= Offset
+		global_position.x = closest(global_position.x, Trackcontroller.EditorRowPositions)-self.Offset
+		
 	print("Set At: ", global_position.x)
 	UpdateVars()
 
@@ -141,8 +136,8 @@ func _on_button_up() -> void:
 		delete.emit()
 		queue_free()
 		
-	global_position.x = closest(global_position.x+Offset, Trackcontroller.EditorRowPositions)-Offset
-
+	global_position.x = closest(global_position.x+self.Offset, Trackcontroller.EditorRowPositions)-self.Offset
+	
 func _on_button_down() -> void:
 	get_parent().move_child(self, get_parent().get_children().size())
 	Trackcontroller.SelectedTile = $"."

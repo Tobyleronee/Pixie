@@ -78,7 +78,11 @@ func _input(event: InputEvent) -> void:
 
 func _on_reset_options_pressed() -> void:
 	Options.ResetOptions(3)
-	Load.Refresh()
+	if get_tree().current_scene.name != "TrackEditor":
+		Load.Refresh()
+	else:
+		PopupGlobal.pop("Reload Needed", "The editor may need to be reloaded in order for changes to take effect.", get_canvas_layer_node(), 2)
+		queue_free()
 
 
 func _on_debug_info_pressed() -> void:

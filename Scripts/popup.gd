@@ -28,7 +28,8 @@ func ShowPopup(TEXT: String, CONTENT: String, TIME: float):
 	tween = get_tree().create_tween()
 	tween.tween_property(panel, "scale", Vector2(0, 0), 1).set_trans(Tween.TRANS_QUART)
 	tween.parallel().tween_property(panel, "modulate:a", 0, 1).set_trans(Tween.TRANS_QUART)
-
+	await tween.finished
+	queue_free()
 	#tween.parallel().tween_method(set_shader_value, 0, 2, 1).set_trans(Tween.TRANS_QUART)
 func set_shader_value(value: float):
 	blur.material.set_shader_parameter("blur_amount", value)

@@ -29,6 +29,7 @@ TileName = "Basic Tile"
 metadata/_custom_type_script = "uid://kv24omr8eo6g"
 
 [node name="TileArea" type="Area2D" parent="." unique_id=2113016863]
+visible = false
 position = Vector2(219, 261.584)
 
 [node name="TileCollider" type="CollisionShape2D" parent="TileArea" unique_id=1478107671]
