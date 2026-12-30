@@ -7,6 +7,9 @@ var dir_name := "user://music"
 @export var CURR_ID: int
 signal SET
 func play_music(AT = null):
+	if not Options.GetOption("Global", "MenuMusic"):
+		print("Menu Music is currently disabled.")
+		return
 	if !self.finished.is_connected(_on_finished):
 		self.finished.connect(_on_finished)
 	if not MenuMusic.IS_PLAYING:
@@ -63,8 +66,8 @@ func Fade(val: float):
 
 
 func Fade_In():
+	play_music()
 	MenuMusic.IS_PLAYING = true
-	play()
 	print("Fading Audio in")
 	var tween = get_tree().create_tween()
 	tween.tween_property(MenuMusic, "volume_linear", 1, 1).set_ease(Tween.EASE_OUT)

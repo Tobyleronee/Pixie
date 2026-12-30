@@ -11,3 +11,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				child.queue_free()
 		RightClickMenu.position = event.position
 		add_child(RightClickMenu)
+		RightClickMenu.SaveTrack.connect(on_track_save)
+@onready var track_editor: Node2D = $"../.."
+
+func on_track_save():
+	track_editor.save_track()

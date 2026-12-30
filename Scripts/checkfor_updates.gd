@@ -9,7 +9,7 @@ func _on_pressed() -> void:
 	## Runs GitHub request, gets a JSON with the release details
 	
 	HTTP.request_completed.connect(_on_request_completed)
-	HTTP.request("https://api.github.com/repos/Rayyvven/Pixie/releases/latest")
+	HTTP.request("https://api.github.com/repos/Tobyleronee/Pixie/releases/latest")
 	
 func _on_request_completed(result, response_code, headers, body):
 	## Gets release details

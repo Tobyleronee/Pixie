@@ -38,6 +38,7 @@ func ResetCFG():
 	Options.set_value("Editor", "SnapBPM", false)
 	Options.set_value("Editor", "UpdatedRowCalculation", false)
 	Options.set_value("Editor", "ScrollStrength", 50)
+	Options.set_value("Editor", "PressToScroll", true)
 	Options.set_value("Editor", "BackgroundBlur", 0)
 	Options.set_value("Editor", "ShowTileIDs", false)
 	Options.set_value("Editor", "LegacyEditor", false)
@@ -153,7 +154,12 @@ func _on_devgenid_pressed() -> void:
 	## I would like everyone to know that I (Tobylerone) discovered the function get_canvas_layer_node()
 	## just now. I had no idea this function existed until now. This now means I should go back and update
 	## the Popup.pop logic to use this function instead of taking an argument. Hooray!
+	## UPDATE: I'm just a dumbass I think. I, in fact, cannot just replace the logic.
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Options.SetOption("Global", "MenuMusic", toggled_on)
 	MenuMusic.Toggle(toggled_on, 0)
+
+
+func _on_press_to_scroll_toggled(toggled_on: bool) -> void:
+	Options.SetOption("Editor", "PressToScroll", toggled_on)

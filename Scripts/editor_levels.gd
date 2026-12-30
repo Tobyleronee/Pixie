@@ -18,6 +18,7 @@ func _ready() -> void:
 		var SectionNames = Config.get_sections()
 		print(SectionNames)
 		Dupe.get_child(0).text = SectionNames[i].replacen("_", " ") ## TrackName
+		Dupe.get_child(0).tooltip_text = SectionNames[i].replacen("_", " ") ## TrackName Tooltip
 		Dupe.get_child(1) ## DeleteTrack
 		Dupe.get_child(2).ID = i ## Edit Track
 		Dupe.visible = true

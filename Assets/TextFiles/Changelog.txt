@@ -3,8 +3,8 @@ Additions:
 	- NEW TRACK EDITOR!
 		-> New "Tile Hotbar", where you can easily find and select tiles
 		-> New "Tile Properties" tab, where you can easily change the properties of tiles, rather than using sliders next to the tiles.
-		-> New Gameplay & Effects layers, to seperate effect & gameplay tiles
-		-> New and improved "track options" menu
+		-> New Gameplay & Effects layers, to seperate gameplay & effect tiles
+		-> New and improved "track customizer" menu
 		-> New tags option
 		-> New row feature, takes priority over "updated row calculation"
 		-> New "Upload from YouTube" feature!
@@ -38,3 +38,4 @@ Bug Fixes & Improvements:
 	- Moved the corner socials to the options menu, moved the version label to the top right of the home screen.
 	- FPS now limits when unfocused
 	- Options now load on launch, as opposed to when the options scene is loaded
+	- "Scroll Strength" now applies to mobile scrolling

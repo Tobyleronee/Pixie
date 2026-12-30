@@ -164,6 +164,7 @@ alignment = 1
 
 [node name="OutputDeviceOptions" type="OptionButton" parent="GlobalOptionsPanel/OptionsVBox/AudioExtrasHbox" unique_id=1331032687]
 custom_minimum_size = Vector2(250, 50)
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 tooltip_text = "Select what device you would like to play audio through.
 (Speakers, headphones, etc.)"
@@ -374,6 +375,15 @@ max_length = 4
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 script = ExtResource("7_g5vgl")
+
+[node name="PressToScroll" type="CheckButton" parent="GlobalOptionsPanel/OptionsVBox/EditorHbox2" unique_id=1809535211]
+layout_mode = 2
+tooltip_text = "Drag the screen in the editor using your mouse or finger. 
+Especially useful on mobile, given the lack of a mouse scroll wheel. 
+Scroll strength effects strength."
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Press to Scroll"
 
 [node name="BackgroundBlur" type="HSlider" parent="GlobalOptionsPanel/OptionsVBox/EditorHbox2" unique_id=1469032512]
 custom_minimum_size = Vector2(150, 0)
@@ -1008,6 +1018,7 @@ metadata/_custom_type_script = "uid://cqb82ns1aktke"
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/EditorHbox/SnapX" to="GlobalOptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_snap_x_toggled"]
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/EditorHbox2/SnapY" to="GlobalOptionsPanel/OptionsVBox/EditorHbox2/SnapY" method="_on_toggled"]
 [connection signal="text_changed" from="GlobalOptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" to="GlobalOptionsPanel/OptionsVBox/EditorHbox2/ScrollStrength" method="_on_text_changed"]
+[connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/EditorHbox2/PressToScroll" to="." method="_on_press_to_scroll_toggled"]
 [connection signal="drag_ended" from="GlobalOptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" to="GlobalOptionsPanel/OptionsVBox/EditorHbox2/BackgroundBlur" method="_on_drag_ended"]
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/EditorHbox3/LegacyEditor" to="." method="_on_legacy_editor_toggled"]
 [connection signal="toggled" from="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" to="GlobalOptionsPanel/OptionsVBox/ExperimentalHBox/SnapBPM" method="_on_toggled"]

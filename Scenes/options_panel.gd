@@ -29,7 +29,7 @@ func _ready() -> void:
 	$"OptionsVBox/VideoOptionsHbox2/Dark Theme".set_pressed_no_signal(Options.get_value("Global", "DarkTheme"))
 	$OptionsVBox/AudioExtrasHbox/MenuMusic.set_pressed_no_signal(Options.get_value("Global", "MenuMusic"))
 	$OptionsVBox/VideoOptionsHbox2/CustomTheme.set_pressed_no_signal(Options.get_value("Global", "UseCustomTheme"))
-	
+	$OptionsVBox/EditorHbox2/PressToScroll.set_pressed_no_signal(Options.get_value("Editor", "PressToScroll"))
 func _on_button_pressed() -> void:
 	Options.ApplyOptions()
 	if get_tree().current_scene.name != "TrackEditor":
