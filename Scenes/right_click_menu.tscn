@@ -40,6 +40,7 @@ text = "Jump to End"
 flat = true
 
 [node name="HideUI" type="Button" parent="ScrollContainer/Vbox" unique_id=313568305]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Hide UI"
@@ -53,12 +54,14 @@ text = "Save Track"
 flat = true
 
 [node name="PlayTrack" type="Button" parent="ScrollContainer/Vbox" unique_id=935226033]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Play Track"
 flat = true
 
 [node name="ResetTrack" type="Button" parent="ScrollContainer/Vbox" unique_id=73429116]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
@@ -66,42 +69,49 @@ text = "Reset Track"
 flat = true
 
 [node name="ViewHitboxes" type="Button" parent="ScrollContainer/Vbox" unique_id=1240479069]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Hitboxes"
 flat = true
 
 [node name="ReloadSong" type="Button" parent="ScrollContainer/Vbox" unique_id=613500055]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Reload Song"
 flat = true
 
 [node name="ReloadVideo" type="Button" parent="ScrollContainer/Vbox" unique_id=677108581]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Reload Video"
 flat = true
 
 [node name="ViewDebugInfo" type="Button" parent="ScrollContainer/Vbox" unique_id=1765768861]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Debug Info"
 flat = true
 
 [node name="ViewDevInfo" type="Button" parent="ScrollContainer/Vbox" unique_id=1579112982]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "View Developer Info"
 flat = true
 
 [node name="ExportTrack" type="Button" parent="ScrollContainer/Vbox" unique_id=2147333557]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Export Track"
 flat = true
 
 [node name="ShareTrack" type="Button" parent="ScrollContainer/Vbox" unique_id=1378318571]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Share Track"
@@ -109,4 +119,3 @@ flat = true
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
-[connection signal="pressed" from="ScrollContainer/Vbox/SaveTrack" to="." method="_on_save_track_pressed"]

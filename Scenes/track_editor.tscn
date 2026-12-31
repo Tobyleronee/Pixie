@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bo7m6u8khm2ur" path="res://Scripts/upload_you_tube.gd" id="23_yunqr"]
 [ext_resource type="Script" uid="uid://djcbqvoqg7amf" path="res://Scripts/debug_snap_pos.gd" id="24_1hhiy"]
 [ext_resource type="Script" uid="uid://qw3fveycd86p" path="res://Scripts/row_layer.gd" id="25_335ng"]
+[ext_resource type="Script" uid="uid://bcttdtivg71wp" path="res://Scripts/right_click_manager.gd" id="29_63kj0"]
 [ext_resource type="Script" uid="uid://c131y80ugd6vt" path="res://Scripts/sync_bar.gd" id="29_yunqr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c261t"]
@@ -882,6 +883,9 @@ shape = SubResource("RectangleShape2D_8p7n7")
 [node name="TrackMusic" type="AudioStreamPlayer" parent="." unique_id=326785201]
 unique_name_in_owner = true
 bus = &"LevelMusic"
+
+[node name="RightClickManager" type="Node" parent="." unique_id=267806605]
+script = ExtResource("29_63kj0")
 
 [connection signal="TS" from="." to="CanvasLayer/EditorGUI/BottomBar/Properties" method="_on_track_editor_ts"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/Options" to="CanvasLayer/EditorGUI/Options" method="_on_pressed"]
