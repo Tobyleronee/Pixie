@@ -156,6 +156,7 @@ func _on_devgenid_pressed() -> void:
 	## the Popup.pop logic to use this function instead of taking an argument. Hooray!
 	## UPDATE: I'm just a dumbass I think. I, in fact, cannot just replace the logic.
 
+
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Options.SetOption("Global", "MenuMusic", toggled_on)
 	MenuMusic.Toggle(toggled_on, 0)

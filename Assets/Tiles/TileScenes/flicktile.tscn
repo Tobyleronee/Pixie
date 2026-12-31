@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c3rs77kys2cqr"]
+
+[ext_resource type="Texture2D" uid="uid://dlf1diwi0vpxq" path="res://Assets/Tiles/TileNoDetail.png" id="1_8w010"]
+[ext_resource type="Script" uid="uid://bd8yugwsjf7ms" path="res://Scripts/flicktile.gd" id="2_h1ftm"]
+[ext_resource type="Texture2D" uid="uid://b5ibbtybnygi5" path="res://Assets/Tiles/FlickTileDirection.png" id="3_qei7e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7vyp"]
+size = Vector2(212, 433)
+
+[node name="FlickTile" type="TextureButton" unique_id=1684704324 node_paths=PackedStringArray("Area")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -261.58325
+offset_right = 219.0
+offset_bottom = 261.58325
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_default_cursor_shape = 6
+texture_normal = ExtResource("1_8w010")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_h1ftm")
+TileID = "2"
+TileName = "Fli ck Tile"
+Area = NodePath("SnapArea")
+UseCustomProperties = true
+metadata/_custom_type_script = "uid://kv24omr8eo6g"
+
+[node name="SnapArea" type="Area2D" parent="." unique_id=1641976982]
+position = Vector2(216, 264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnapArea" unique_id=1080839685]
+shape = SubResource("RectangleShape2D_r7vyp")
+
+[node name="Dir" type="TextureButton" parent="." unique_id=651354152]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -99.1423
+offset_right = 87.0
+offset_bottom = 99.1423
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_qei7e")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="area_entered" from="SnapArea" to="." method="_on_snap_area_area_entered"]
+[connection signal="button_down" from="Dir" to="." method="_on_dir_button_down"]
+[connection signal="button_up" from="Dir" to="." method="_on_dir_button_up"]

@@ -15,6 +15,8 @@ func _unhandled_input(event: InputEvent) -> void:
 						TileToPlace = load("res://Assets/Tiles/TileScenes/basictile.tscn").instantiate()
 					1:
 						TileToPlace = load("res://Assets/Tiles/TileScenes/slidetile.tscn").instantiate()
+					2:
+						TileToPlace = load("res://Assets/Tiles/TileScenes/flicktile.tscn").instantiate()
 				TileToPlace.global_position = get_global_mouse_position()
 				TileToPlace.scale *= Vector2(Trackcontroller.TileScaleOffset, Trackcontroller.TileScaleOffset)
 				layer_01.add_child(TileToPlace)

@@ -9,6 +9,7 @@ extends Control
 @onready var Get: Button = $ScrollContainer/PropertiesHbox/GET
 
 @onready var vscale: LineEdit = $ScrollContainer/PropertiesHbox/VSCALE
+@onready var dir: LineEdit = $ScrollContainer/PropertiesHbox/DIR
 
 func _ready() -> void:
 	Trackcontroller.TS.connect(_on_track_editor_ts)
@@ -30,6 +31,12 @@ func _on_track_editor_ts() -> void:
 		else:
 			vscale.hide()
 			vscale.text_changed.disconnect(on_v_scale_changed)
+		if Trackcontroller.SelectedTile.TileID == "2":
+			dir.show()
+			dir.text_changed.connect(on_dir_changed)
+		else:
+			dir.hide()
+			dir.text_changed.disconnect(on_dir_changed)
 		self.show()
 		bar_hbox.hide()
 		Trackcontroller.SelectedTile.delete.connect(on_tile_deleted)
@@ -47,7 +54,9 @@ func _set_rotation(val: float):
 	Trackcontroller.SelectedTile.UpdateVars()
 func on_v_scale_changed(new_text):
 	Trackcontroller.SelectedTile.VerticalScale = float(new_text)
-	
+
+func on_dir_changed(new_text):
+	Trackcontroller.SelectedTile.Direction = float(new_text)
 
 func _set_pos(val: float):
 	print("Changed Position...")

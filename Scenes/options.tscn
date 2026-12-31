@@ -597,7 +597,7 @@ layout_mode = 2
 tooltip_text = "If you're seeing this option, then that means there was a huge mistake when pushing the update for Pixie! Oopsies! :3"
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
-text = "GENERATE ID"
+text = "Dev"
 
 [node name="CornerSocials" type="HBoxContainer" parent="GlobalOptionsPanel/OptionsVBox" unique_id=267875735]
 custom_minimum_size = Vector2(75, 75)
