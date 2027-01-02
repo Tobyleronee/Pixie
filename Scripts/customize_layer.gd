@@ -36,7 +36,7 @@ func SetCustomizeOptions():
 		self.Song = %TrackMusic.stream.get_path()
 	else:
 		self.Song = ""
-	self.Background = "" ## TODO: SET UP LATER
+	self.Background = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/BackgroundSelect/VideoDialog".current_path
 	self.BackgroundColor = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/ColorSelect".color
 	self.TrackSongName = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongName".text
 	self.TrackSongArtist = $"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongArtist".text
@@ -54,7 +54,9 @@ func UpdateCustomizeOptions():
 	## Diff Later
 	$"CustomizeLayerMargins/CustomizeLayerVbox/HBox 1/TagSelect".text = str(Trackcontroller.Data["Track Info"]["Tags"])
 	Trackcontroller.set_song(Trackcontroller.Data["Track Info"]["Song"], %TrackMusic)
+	Trackcontroller.set_background(Trackcontroller.Data["Track Info"]["VideoFile"], %BackgroundVideo)
 	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/ColorSelect".color = Trackcontroller.Data["Track Info"]["BackgroundColor"]
+	
 	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongName".text = Trackcontroller.Data["Track Info"]["SongTitle"]
 	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 3/SongArtist".text = Trackcontroller.Data["Track Info"]["Artist"]
 	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Speed".text = str(Trackcontroller.Data["Track Info"]["Speed"])
@@ -72,6 +74,15 @@ func _on_apply_button_pressed() -> void:
 	if gameplay_toggle.button_pressed:
 		layer_01.show()
 
-
 func _on_scale_offset_text_changed(new_text: String) -> void:
 	Trackcontroller.TileScaleOffset = float(new_text)
+
+func _on_background_select_pressed() -> void:
+	$"CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/BackgroundSelect/VideoDialog".show()
+	
+
+func _on_video_dialog_file_selected(path: String) -> void:
+	Trackcontroller.set_background(path, %BackgroundVideo)
+
+func _on_color_select_color_changed(color: Color) -> void:
+	%BackgroundColor.color = color

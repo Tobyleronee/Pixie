@@ -152,7 +152,20 @@ func set_song(file: String, music: AudioStreamPlayer):
 	else:
 		print("Can't set the song: node missing or file blank!")
 
+
+func set_background(file: String, video: VideoStreamPlayer):
+	if video and file != "":
+		video.set_stream(load(file))
+		video.play()
+		video.stream_position = 1
+		video.stop()
+		print("Set Background video to:", file)
+	else:
+		print("Can't set the video: node missing or file blank!")
+
+
 @onready var customize_layer: Panel = %CustomizeLayer
+
 func save_track():
 	save() ## This allows the saving function to work properly in-scene.
 	

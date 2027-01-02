@@ -60,6 +60,8 @@ font_size = 64
 [sub_resource type="LabelSettings" id="LabelSettings_7gsq2"]
 font_size = 32
 
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_63kj0"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_pe04i"]
 font_size = 32
 
@@ -574,6 +576,12 @@ text = "Background:
 Not Selected"
 text_overrun_behavior = 1
 
+[node name="VideoDialog" type="FileDialog" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/BackgroundSelect" unique_id=1337755237]
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.ogv")
+use_native_dialog = true
+
 [node name="ColorSelect" type="ColorPickerButton" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2" unique_id=1741847545]
 custom_minimum_size = Vector2(247, 0)
 layout_mode = 2
@@ -711,7 +719,7 @@ script = ExtResource("23_yunqr")
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
-text = "Browsed System"
+text = "Browse System"
 
 [node name="SystemDialog" type="FileDialog" parent="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/SongUploadPanel/HBoxContainer/SystemUpload" unique_id=2015617630]
 file_mode = 0
@@ -768,6 +776,7 @@ show_percentage = false
 layer = -1
 
 [node name="BackgroundColor" type="ColorRect" parent="BackgroundLayer" unique_id=1847991945]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -777,12 +786,16 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="BackgroundVideo" type="VideoStreamPlayer" parent="BackgroundLayer" unique_id=1048478709]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+stream = SubResource("VideoStreamTheora_63kj0")
+volume_db = -80.0
+expand = true
 
 [node name="Layer01" type="Node2D" parent="." unique_id=1448640721]
 unique_name_in_owner = true
@@ -904,6 +917,9 @@ script = ExtResource("29_63kj0")
 [connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem04" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/EditorHotbar/HotBarScroll/HotBarHbox/HotbarTileItem05" to="CanvasLayer/EditorGUI/EditorHotbar" method="_on_hotbar_tile_selected"]
 [connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/SongSelect" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/SongSelect" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/BackgroundSelect" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_background_select_pressed"]
+[connection signal="file_selected" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/BackgroundSelect/VideoDialog" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_video_dialog_file_selected"]
+[connection signal="color_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 2/ColorSelect" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_color_select_color_changed"]
 [connection signal="text_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Speed" to="." method="_on_speed_text_changed"]
 [connection signal="text_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 4/Rows" to="RowLayer" method="_on_rows_text_changed"]
 [connection signal="text_changed" from="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer/CustomizeLayerMargins/CustomizeLayerVbox/Hbox 5/ScaleOffset" to="CanvasLayer/EditorGUI/CustomizeLayerNode/CustomizeLayer" method="_on_scale_offset_text_changed"]
